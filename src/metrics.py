@@ -9,6 +9,7 @@ Point metrics
 Paired comparisons (model A vs model B, same seeds / same test examples)
     paired_t_ci(diffs)                 # 95% paired-t interval over seeds (df = n-1)
     paired_bootstrap_ci(a, b)          # 95% percentile bootstrap over TEST EXAMPLES
+    perplexity_bootstrap_ci(a, b, n)   # the same for perplexity, from each text's summed loss
     wilcoxon_signed_rank(diffs)        # exact signed-rank test over seeds
     paired_compare(a_by_seed, b_by_seed)   # all of the above from {seed: value} dicts
 
@@ -116,6 +117,35 @@ def paired_bootstrap_ci(a, b, n_boot: int = N_BOOT, conf: float = CONF,
     p = 2 * min((boots <= 0).mean(), (boots >= 0).mean())
     return {"n_examples": int(n_ex), "n_seeds": int(d.shape[0]), "mean": float(per_ex.mean()),
             "lo": float(lo), "hi": float(hi), "p": float(min(1.0, p)),
+            "n_boot": n_boot, "conf": conf, "seed": seed}
+
+
+def perplexity_bootstrap_ci(a, b, n_tokens, n_boot: int = N_BOOT, conf: float = CONF,
+                            seed: int = BOOT_SEED) -> dict:
+    """Percentile bootstrap over test texts for perplexity(a) - perplexity(b).
+
+    a, b: summed loss per text, (n_seeds, N). n_tokens: target tokens per text, (N,). Every
+    seed uses the same resampled texts, and the differences are averaged over seeds.
+    """
+    a, b, n_tokens = (np.asarray(x, dtype=float) for x in (a, b, n_tokens))
+    if a.shape != b.shape or a.shape[1:] != n_tokens.shape:
+        raise ValueError(f"shape mismatch {a.shape}, {b.shape}, {n_tokens.shape}")
+    n_text = len(n_tokens)
+    rng = np.random.default_rng(seed)
+
+    def difference(counts):
+        total = counts @ n_tokens
+        return (np.exp((counts @ a.T) / total[:, None])
+                - np.exp((counts @ b.T) / total[:, None])).mean(axis=1)
+
+    chunk = max(1, min(n_boot, 2_000_000 // n_text))
+    boots = np.concatenate([
+        difference(rng.multinomial(n_text, np.full(n_text, 1 / n_text), size=min(chunk, n_boot - s))
+                   .astype(float)) for s in range(0, n_boot, chunk)])
+    alpha = (1 - conf) / 2
+    lo, hi = np.quantile(boots, [alpha, 1 - alpha])
+    return {"n_examples": n_text, "n_seeds": int(a.shape[0]),
+            "mean": float(difference(np.ones((1, n_text)))[0]), "lo": float(lo), "hi": float(hi),
             "n_boot": n_boot, "conf": conf, "seed": seed}
 
 

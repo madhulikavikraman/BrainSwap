@@ -1,0 +1,43 @@
+{
+  "dataset": "imdb",
+  "source": "stanford",
+  "source_info": {
+    "raw_url": "https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz",
+    "raw_sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe"
+  },
+  "split_seed": 544,
+  "num_classes": 2,
+  "classes_sha256": "af627d94d1fc9a7755724d00679fac41a46acc82013e7588bc0e3c07dbfd9cfb",
+  "vocab_size": 20000,
+  "vocab_sha256": "13234d23758be58568a151acec9a7329a0e90959eede9036ebea22c1812ac652",
+  "splits": {
+    "train": {
+      "n": 22500,
+      "content_sha256": "2024841c18dd68b320214bb76e1d89dfa695fc35629ab929734c8035022902e9",
+      "ids_sha256": "0306acf82f2f7ee79ad5a898843737271731c22fde3d156a8b4ef7c14dfd05f4"
+    },
+    "val": {
+      "n": 2500,
+      "content_sha256": "2e2c9862c6c3e898eae43678874c49432f1d791d23ae402d118a670fdfd1abc4",
+      "ids_sha256": "c267dcc3c86e68f4fc8f108ac46ef15c527917a3968e1a6ebf05d93f4e26fdc2"
+    },
+    "test": {
+      "n": 25000,
+      "content_sha256": "0d56bd1bc156b656b487dc25bf8e73ede98c78da76d2d220b35ab54956dffdf6",
+      "ids_sha256": "d0387a6f0ca942ba04886f69d8260232ec07a686821522212135cd89bd986f5b"
+    }
+  },
+  "files_sha256": {
+    "config.json": "5c1b251591b131edb2339959dc446af33d0398e9ab76131618a238f57b9ee9a7",
+    "test_ids.pkl": "6ce3e5b36913c6fc12ed86d07936d8374445b41154779a84f1ab3e3d7e18f165",
+    "test_labels.pkl": "b75e73e931e761772b0a5e13c8fee4996ab4b97968491fcce19c5a034bf9eefd",
+    "test_texts.pkl": "1971a19b180b0eb9b5cab24f9f09783524e09ea0fe999da4346feaa1fb2b496c",
+    "train_ids.pkl": "737d374eb19ff8287fb71af43ed9176f02011ba4be0c3bd0c358a685254556b6",
+    "train_labels.pkl": "8f9183866261869cba03bec63b677c9e2c4c3ae79e2e1826f4508c794fcc4aa7",
+    "train_texts.pkl": "72f5c70962ffd9ab4bfd01272c48a57efb6f7c7243680686454f4867b8af5e1f",
+    "val_ids.pkl": "aa6024f9d2b70106c4370b5fc4858231273aa72f782cb672d268984fdaa6a76e",
+    "val_labels.pkl": "a5245753c9468454d41c74c04aaf9799524a8d84c8488c38a2f8c3bede5368c1",
+    "val_texts.pkl": "7f1b8e401636a65807e8464c5e80c34163697de78ec96936c666504900b898f9",
+    "vocab.json": "13234d23758be58568a151acec9a7329a0e90959eede9036ebea22c1812ac652"
+  }
+}

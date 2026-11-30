@@ -8,8 +8,10 @@ early-stopping state. Restoring it continues the run exactly: on CPU, "train N s
 "train N/2, stop, resume, train N/2" give identical metrics (tests/test_resume.py).
 
 Saves are atomic (write to .tmp, then rename), so a kill mid-save never corrupts ckpt.pt.
+Result files use atomic_open() for the same reason: their existence means a job is finished.
 Checkpoints are pickles: only load files this project wrote.
 """
+import contextlib
 import os
 import random
 
@@ -41,6 +43,15 @@ def set_rng_state(s: dict) -> None:
 def atomic_save(obj, path: str) -> None:
     tmp = path + ".tmp"
     torch.save(obj, tmp)
+    os.replace(tmp, path)
+
+
+@contextlib.contextmanager
+def atomic_open(path: str, **kwargs):
+    """Text file that appears at `path` only once it is completely written."""
+    tmp = path + ".tmp"
+    with open(tmp, "w", **kwargs) as f:
+        yield f
     os.replace(tmp, path)
 
 

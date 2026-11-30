@@ -98,6 +98,8 @@ def check(verbose=True):
         cur = sha(os.path.join(ROOT, c["file"]))
         if c["status"] == "unmodified" and cur != c["origin_sha256"]:
             problems.append(f"{c['file']} differs from {c['origin']} but is not marked as modified")
+        elif c["status"] != "unmodified" and cur != c.get("current_sha256"):
+            problems.append(f"{c['file']} changed after it was marked; run `mark` again")
     if verbose:
         print("provenance OK" if not problems else "\n".join(problems))
     return problems

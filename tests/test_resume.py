@@ -33,12 +33,13 @@ def tiny(tmp_path_factory):
     return str(d) + "/"
 
 
-@pytest.mark.parametrize("variant", ["hmem", "baseline"])
+@pytest.mark.parametrize("variant", ["hmem", "baseline", "spiking"])
 def test_classification_resume_is_exact(tiny, tmp_path, variant):
     # 4 batches of 16 per pass over 50 examples: stopping at step 90 is mid-pass, and the
     # resumed half crosses the step-200 memory refresh.
+    steps = "120" if variant == "spiking" else "240"   # the recurrent loop is slow on CPU
     base = ["src/train_lowdata.py", "--variant", variant, "--per_class", "10", "--seed", "27",
-            "--data_dir", tiny, "--max_steps", "240", "--eval_every", "30", "--patience", "100",
+            "--data_dir", tiny, "--max_steps", steps, "--eval_every", "30", "--patience", "100",
             "--batch_size", "16", "--device", "cpu", "--run_tag", "t", *TINY]
     _run(base + ["--results_base", str(tmp_path / "full") + "/"])
     _run(base + ["--results_base", str(tmp_path / "split") + "/", "--stop_after_steps", "90"])
@@ -55,6 +56,20 @@ def test_classification_resume_is_exact(tiny, tmp_path, variant):
     assert not (rd / "ckpt.pt").exists()
 
 
+@pytest.mark.parametrize("variant", ["baseline", "spiking"])
+def test_resume_between_evaluations_is_exact(tiny, tmp_path, variant):
+    base = ["src/train_lowdata.py", "--variant", variant, "--per_class", "0", "--seed", "27",
+            "--data_dir", tiny, "--max_steps", "20", "--eval_every", "10", "--save_every", "3",
+            "--batch_size", "16", "--micro_batch", "8", "--device", "cpu", "--run_tag", "t", *TINY]
+    _run(base + ["--results_base", str(tmp_path / "full") + "/"])
+    _run(base + ["--results_base", str(tmp_path / "split") + "/", "--stop_after_steps", "11"])
+    out = _run(base + ["--results_base", str(tmp_path / "split") + "/", "--resume"])
+    assert "resumed at step 12" in out
+    fd, rd = (tmp_path / x / f"lowdata-{variant}-n0-seed27-t" for x in ("full", "split"))
+    assert (fd / "metrics.jsonl").read_text() == (rd / "metrics.jsonl").read_text()
+    assert _same_weights(fd / "last.pt", rd / "last.pt")
+
+
 def test_generation_resume_is_exact(tiny, tmp_path):
     base = ["src/train_generation.py", "--seed", "27", "--bank_size", "64", "--learn_beta",
             "--data_dir", tiny, "--max_epochs", "3", "--patience", "5", "--num_workers", "0",
@@ -67,6 +82,40 @@ def test_generation_resume_is_exact(tiny, tmp_path):
     strip = lambda p: [{k: v for k, v in json.loads(l).items() if k != "elapsed_s"}
                        for l in p.read_text().splitlines()]
     assert strip(fd / "metrics.jsonl") == strip(rd / "metrics.jsonl")
+    assert _same_weights(fd / "best.pt", rd / "best.pt")
+
+
+def test_resume_after_the_stop_decision_does_not_train_further(tiny, tmp_path):
+    import ckpt
+    base = ["src/train_lowdata.py", "--variant", "baseline", "--per_class", "10", "--data_dir", tiny,
+            "--max_steps", "40", "--eval_every", "10", "--patience", "1", "--device", "cpu",
+            "--run_tag", "t", "--results_base", str(tmp_path) + "/", *TINY]
+    _run(base + ["--stop_after_steps", "10"])
+    rd = tmp_path / "lowdata-baseline-n10-seed27-t"
+    saved = ckpt.load(str(rd))
+    saved["state"]["no_improve"] = 1               # as if killed before writing summary.json
+    ckpt.atomic_save(saved, str(rd / ckpt.CKPT_NAME))
+    _run(base + ["--resume"])
+    assert json.loads((rd / "summary.json").read_text())["steps_trained"] == 10
+
+
+def test_diverged_next_word_run_still_finishes(tiny, tmp_path):
+    _run(["src/train_generation.py", "--recurrent", "analog", "--lr", "1e6", "--max_epochs", "2",
+          "--num_workers", "0", "--data_dir", tiny, "--device", "cpu", "--run_tag", "t",
+          "--results_base", str(tmp_path) + "/", *TINY])
+    rd = tmp_path / "gen-analog-seed27-t"
+    assert (rd / "best.pt").exists() and json.loads((rd / "summary.json").read_text())["best_epoch"] >= 1
+
+
+def test_recall_resume_is_exact(tmp_path):
+    base = ["src/train_recall.py", "--variant", "bank64", "--seed", "27", "--max_steps", "6",
+            "--eval_every", "2", "--eval_texts", "4", "--batch_size", "4", "--device", "cpu",
+            "--run_tag", "t", *TINY]
+    _run(base + ["--results_base", str(tmp_path / "full")])
+    _run(base + ["--results_base", str(tmp_path / "split"), "--stop_after_steps", "2"])
+    assert "resumed at step 2" in _run(base + ["--results_base", str(tmp_path / "split"), "--resume"])
+    fd, rd = (tmp_path / x / "recall-bank64-seed27-t" for x in ("full", "split"))
+    assert (fd / "metrics.jsonl").read_text() == (rd / "metrics.jsonl").read_text()
     assert _same_weights(fd / "best.pt", rd / "best.pt")
 
 

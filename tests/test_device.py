@@ -32,7 +32,7 @@ def _loss(name, device):
     R.fill_random_memory(m, name, 2 * C, C, embed_dim=TINY["embed_dim"])
     g = torch.Generator().manual_seed(1)
     tok = torch.randint(2, V, (6, TINY["max_len"]), generator=g)
-    if R.get(name).family == "cls":
+    if R.get(name).family != "gen":
         pad = torch.zeros_like(tok, dtype=torch.bool); pad[0, -5:] = True; tok[pad] = 0
         y = torch.arange(6) % C
         loss = F.cross_entropy(m(tok.to(device), pad.to(device)), y.to(device))
@@ -46,7 +46,7 @@ def _loss(name, device):
 
 
 @pytest.mark.skipif(not mps_available(), reason="no MPS on this machine")
-@pytest.mark.parametrize("name", R.names("cls") + R.names("gen"))
+@pytest.mark.parametrize("name", R.names("cls") + R.names("gen") + R.names("rnn"))
 def test_mps_matches_cpu(name):
     l_cpu, g_cpu = _loss(name, "cpu")
     l_mps, g_mps = _loss(name, "mps")

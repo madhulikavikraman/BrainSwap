@@ -1,0 +1,8 @@
+# Notes that collect.py adds to the final results. It never overwrites this file.
+#
+# explanations: after the results are in, explain why each task turned out as it did.
+#   H1: "Plain-language explanation, with an analogy if it helps."
+# dropped: tasks dropped under rule P5, with the date and reason.
+#   S3: {date: "YYYY-MM-DD", reason: "Not enough GPU time."}
+explanations: {}
+dropped: {}

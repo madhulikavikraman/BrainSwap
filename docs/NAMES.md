@@ -12,7 +12,7 @@ Every table and figure uses the **plain name**; code names appear only in file n
 | `hmem` | transformer + memory of labeled examples | Looks up the most similar labeled training examples and mixes their labels into the decision. | H1, H3 | ready |
 | `hpool+hmem` | learned-query pooling + memory of labeled examples | Both additions above together. | H1 | ready |
 | `baseline_wide` | wider transformer (size-matched) | Transformer with a wider feed-forward layer so its parameter count matches the largest memory model. | H1 | ready |
-| `hmem_open` | memory of labeled examples, open-label readout | Reads the answer straight off the labels of the retrieved examples, so new labels can be added at test time without retraining. | H2 | planned:stage5 |
+| `hmem_open` | memory of labeled examples, open-label readout | Reads the answer straight off the labels of the retrieved examples, so new labels can be added at test time without retraining. | H2 | ready |
 
 ## Next-word models (memory experiments)
 
@@ -32,8 +32,8 @@ Every table and figure uses the **plain name**; code names appear only in file n
 
 | Code name | Plain name | What is different | Tasks | Status |
 | --- | --- | --- | --- | --- |
-| `spiking` | spiking network | Recurrent network whose units send all-or-nothing pulses (0 or 1). | S1, S2, S3, S4, S5 | planned:stage4 |
-| `analog` | non-spiking twin | Identical recurrent network whose units send a graded value instead of a pulse. | S1, S2, S3, S4, S5 | planned:stage4 |
+| `spiking` | spiking network | Recurrent network whose units send all-or-nothing pulses (0 or 1). | S1, S2, S3, S4, S5 | ready |
+| `analog` | non-spiking twin | Identical recurrent network whose units send a graded value instead of a pulse. | S1, S2, S3, S4, S5 | ready |
 
 ## Controls and reference baselines
 
@@ -41,9 +41,9 @@ Every table and figure uses the **plain name**; code names appear only in file n
 | --- | --- | --- | --- | --- |
 | `knn` | nearest-neighbour lookup on frozen transformer features | Takes a trained transformer, freezes it, and labels each input by its most similar labeled examples (k picked on validation). | H1, H2 | ready |
 | `hopfield_readout` | soft lookup on frozen transformer features | Like nearest-neighbour lookup, but averages all labeled examples weighted by similarity (sharpness picked on validation). | H1 | ready |
-| `prototype` | class-average lookup on frozen transformer features | Labels each input by the closest class average of the labeled examples. | H2 | planned:stage5 |
-| `finetune_k` | transformer fine-tuned on the new examples | Retrains the transformer's output layer on the k examples of each new intent. | H2 | planned:stage5 |
-| `tfidf_lr` | word-frequency features + logistic regression | Classic non-neural baseline: word counts weighted by rarity (TF-IDF), then logistic regression. | H1, S1 | planned:stage2 |
+| `prototype` | class-average lookup on frozen transformer features | Labels each input by the closest class average of the labeled examples. | H2 | ready |
+| `finetune_k` | transformer fine-tuned on the new examples | Adds outputs for the new intents, then briefly trains the whole transformer on new and seen examples. | H2 | ready |
+| `tfidf_lr` | word-frequency features + logistic regression | Classic non-neural baseline: word counts weighted by rarity (TF-IDF), then logistic regression. | H1, S1 | ready |
 
 ## Tasks
 

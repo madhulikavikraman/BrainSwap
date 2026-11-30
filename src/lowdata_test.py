@@ -1,16 +1,12 @@
 """
 Test-set evaluation for the low-label classifiers (run once per frozen configuration).
 
-Phase 2 version of Phase 1's script. Changes:
-  - accuracy AND macro-F1 (fixed label set);
-  - paired comparisons against the transformer (and the size-matched transformer when present):
-    per-seed differences, 95% paired-t interval, Wilcoxon, and a 95% bootstrap over test
-    examples (metrics.py);
-  - variants come from registry.py (includes baseline_wide);
-  - each checkpoint's SHA-256 is checked against its summary.json BEFORE loading;
-  - per-example predictions saved next to the output, for later analyses;
-  - default output is per dataset, so two datasets never overwrite each other;
-  - --device, and the device of every scored run is reported (pairs across hardware flagged).
+  - scores accuracy and macro-F1 over a fixed set of labels;
+  - compares each variant with the transformer, and the size-matched one if present: per-seed
+    differences, 95% paired-t interval, Wilcoxon, and a 95% bootstrap over test examples;
+  - checks each checkpoint's SHA-256 against its summary.json before loading it;
+  - saves each example's prediction, plus firing rates for the spiking network and its twin;
+  - records each run's device and flags pairs that mix hardware.
 
 Usage:
     python src/lowdata_test.py --results_base results/lowdata-banking77/ --data_dir data/banking77/ \
@@ -28,9 +24,11 @@ import torch
 from torch.utils.data import DataLoader
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from data_pipeline import NewsgroupDataset, load_split, load_vocab, load_config  # noqa: E402
-from train_lowdata import refresh_memory  # noqa: E402
-from lowdata_subsets import make_nested_subsets  # noqa: E402
+import ckpt  # noqa: E402
+from data_pipeline import load_split, load_vocab, load_config  # noqa: E402
+from train_lowdata import labeled_subset, refresh_memory  # noqa: E402
+import energy  # noqa: E402
+import text_data  # noqa: E402
 import metrics as M  # noqa: E402
 import registry as R  # noqa: E402
 from device import add_device_arg, get_device  # noqa: E402
@@ -70,27 +68,54 @@ def _load_model(run_dir, vocab_size, num_classes, device):
     return model.to(device).eval(), cfg, sha
 
 
-@torch.no_grad()
-def evaluate_run(run_dir, data_dir, device, test_ds=None):
-    vocab = load_vocab(data_dir)
-    num_classes = load_config(data_dir)["num_classes"]
-    model, cfg, sha = _load_model(run_dir, len(vocab), num_classes, device)
+def run_max_len(cfg):
+    return cfg.get("arch", {}).get("max_len", R.DEFAULT_ARCH["max_len"])
+
+
+def load_run(run_dir, data_dir, device):
+    """Load a finished classifier; a memory model gets its own labeled subset as memory."""
+    vocab, dcfg = load_vocab(data_dir), load_config(data_dir)
+    model, cfg, sha = _load_model(run_dir, len(vocab), dcfg["num_classes"], device)
     if R.get(cfg["variant"]).needs_memory:
         # test-time memory = the run's own labeled subset, no leave-one-out mask
-        tr_t, tr_l, tr_i = load_split(data_dir, "train")
-        pc = cfg["per_class"]
-        sizes = [s for s in [10, 25, 100, 200] if s <= pc] + ([] if pc in (10, 25, 100, 200) else [pc])
-        sub_t, sub_l, _ = make_nested_subsets(tr_t, tr_l, tr_i, per_class_sizes=sizes, seed=cfg["seed"])[pc]
-        refresh_memory(model, NewsgroupDataset(sub_t, sub_l, vocab), device)
-    if test_ds is None:
-        te_t, te_l, _ = load_split(data_dir, "test")
-        test_ds = NewsgroupDataset(te_t, te_l, vocab)
+        sub_t, sub_l = labeled_subset(*load_split(data_dir, "train"), cfg["per_class"], cfg["seed"])
+        refresh_memory(model, text_data.make_dataset(sub_t, sub_l, vocab, dcfg, run_max_len(cfg)),
+                       device)
+    return model, cfg, sha
+
+
+def load_dataset(data_dir, split, max_len=R.DEFAULT_ARCH["max_len"]):
+    texts, labels, _ = load_split(data_dir, split)
+    return text_data.make_dataset(texts, labels, load_vocab(data_dir), load_config(data_dir), max_len)
+
+
+@torch.no_grad()
+def predict(model, dataset, device, batch_size=256, **kwargs):
+    """Predicted and true labels for a whole dataset, as numpy arrays."""
     preds, labels = [], []
-    for tokens, pad_mask, y in DataLoader(test_ds, batch_size=256, shuffle=False):
-        preds.append(model(tokens.to(device), pad_mask.to(device)).argmax(-1).cpu())
+    for tokens, pad_mask, y in DataLoader(dataset, batch_size=batch_size, shuffle=False):
+        preds.append(model(tokens.to(device), pad_mask.to(device), **kwargs).argmax(-1).cpu())
         labels.append(y)
-    p, y = torch.cat(preds).numpy(), torch.cat(labels).numpy()
+    return torch.cat(preds).numpy(), torch.cat(labels).numpy()
+
+
+def evaluate_run(run_dir, data_dir, device, test_ds=None):
+    model, cfg, sha = load_run(run_dir, data_dir, device)
+    num_classes = load_config(data_dir)["num_classes"]
+    max_len = run_max_len(cfg)
+    if test_ds is None or max_len != R.DEFAULT_ARCH["max_len"]:
+        test_ds = load_dataset(data_dir, "test", max_len)
+    extra, kwargs = {}, {}
+    if R.get(cfg["variant"]).family == "rnn":
+        kwargs["meter"] = energy.FiringRateMeter()
+    p, y = predict(model, test_ds, device, cfg.get("micro_batch") or 256, **kwargs)
+    if kwargs:
+        # every layer sees the same real tokens, so layer 1's slots give the token count
+        tokens = kwargs["meter"].slots["layer1"] / cfg["arch"]["embed_dim"]
+        extra = {"activity_rates": kwargs["meter"].rates(), "mean_tokens": tokens / len(y),
+                 "arch": cfg["arch"]}
     return {
+        **extra,
         "acc": M.accuracy(y, p), "macro_f1": M.macro_f1(y, p, num_classes=num_classes),
         "correct": int((p == y).sum()), "total": int(len(y)),
         "ckpt_sha256": sha, "run_dir": run_dir, "device_name": cfg.get("device_name", cfg.get("device")),
@@ -118,10 +143,8 @@ def _paired(a_runs, b_runs):
 
 def collect_results(seeds, per_class_sizes, results_base, data_dir, device, variants=None,
                     run_tag=None, preds_dir=None):
-    variants = variants or R.names("cls")
-    vocab = load_vocab(data_dir)
-    te_t, te_l, _ = load_split(data_dir, "test")
-    test_ds = NewsgroupDataset(te_t, te_l, vocab)
+    variants = variants or R.names("cls") + R.names("rnn")
+    test_ds = load_dataset(data_dir, "test")
     output = {}
     for pc in per_class_sizes:
         runs = {}
@@ -177,7 +200,7 @@ def main():
     results = collect_results(args.seeds, args.per_class_sizes, args.results_base, args.data_dir,
                               device, args.variants, args.run_tag, preds_dir)
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
-    with open(out_path, "w") as f:
+    with ckpt.atomic_open(out_path) as f:
         json.dump({"data_dir": args.data_dir, "results_base": args.results_base, "split": "test",
                    "by_per_class": results}, f, indent=2)
     print(f"\nResults saved to {out_path}")

@@ -33,9 +33,11 @@ from torch.utils.data import DataLoader
 sys.path.insert(0, os.path.dirname(__file__))
 from data_pipeline import NewsgroupDataset, load_split, load_vocab, load_config
 from generation_models import RetrievalDecoder, build_decoder
+import recurrent_models as RM
 from model import count_params
 
 VAL_BATCH_SIZE = 64   # fits an 8 GB GPU
+HUGE_GRAD_NORM = 1e6   # PIVOTS.md rule P2
 
 
 def sha256_file(path):
@@ -44,6 +46,15 @@ def sha256_file(path):
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def perplexity(total_nll, n_tokens):
+    """exp(mean loss); infinite if the loss is not finite or too large."""
+    mean = total_nll / max(n_tokens, 1)
+    try:
+        return math.exp(mean) if math.isfinite(mean) else float("inf")
+    except OverflowError:
+        return float("inf")
 
 
 def compute_perplexity(model, loader, device, vocab_size, unk_id=1, pad_id=0):
@@ -85,8 +96,8 @@ def compute_perplexity(model, loader, device, vocab_size, unk_id=1, pad_id=0):
                 nonunk_nll += nll_nu.item()
                 nonunk_toks += non_unk_mask.sum().item()
 
-    ppl = math.exp(total_nll / max(total_toks, 1))
-    nu_ppl = math.exp(nonunk_nll / max(nonunk_toks, 1))
+    ppl = perplexity(total_nll, total_toks)
+    nu_ppl = perplexity(nonunk_nll, nonunk_toks)
     return ppl, nu_ppl
 
 
@@ -109,7 +120,7 @@ def train(args):
     from device import get_device
     from runinfo import collect_run_info, log_header
 
-    variant = _variant_name(args.bank_size, args.learn_beta, args.steps,
+    variant = args.recurrent or _variant_name(args.bank_size, args.learn_beta, args.steps,
                             args.force_hopfield, args.hopfield_init)
     job_id = args.run_tag or os.environ.get("SLURM_JOB_ID", "local")
     run_dir = os.path.join(
@@ -147,7 +158,15 @@ def train(args):
     torch.manual_seed(args.seed)
     # Pass vocab_size as an attribute for build_decoder
     args.vocab_size = len(vocab)
-    model = build_decoder(args).to(device)
+    if args.recurrent:
+        import registry as R
+        for name in ("theta", "slope", "truncation"):
+            if getattr(args, name) is None:
+                setattr(args, name, getattr(RM, name.upper()))
+        model = R.build(variant, vocab_size=len(vocab),
+                        **{k: getattr(args, k) for k in R.RNN_ARCH_KEYS}).to(device)
+    else:
+        model = build_decoder(args).to(device)
     n_params = count_params(model)
     print(f"[gen-{variant}] seed={args.seed}, params={n_params:,}, device={device}")
 
@@ -182,12 +201,15 @@ def train(args):
         print(f"  resumed after epoch {st['epoch']} (best val ppl {st['best_val_ppl']:.2f})")
     elif os.path.exists(metrics_path):
         os.remove(metrics_path)
-    with open(cfg_path, "w") as f:
+    with CK.atomic_open(cfg_path) as f:
         json.dump(run_cfg, f, indent=2)
 
-    finished = False
+    finished = st["no_improve"] >= args.patience   # interrupted after the stop decision
     for epoch in range(st["epoch"] + 1, args.max_epochs + 1):
+        if finished:
+            break
         model.train()
+        grad_norms, nonfinite_losses = [], 0
         t0 = time.time()
         total_loss = 0.0
         n_batches = 0
@@ -198,10 +220,14 @@ def train(args):
             logits = model(inp)
             loss = criterion(logits.reshape(-1, logits.size(-1)), tgt.reshape(-1))
             loss.backward()
-            nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
+            grad_norm = nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
             optimizer.step()
             total_loss += loss.item()
             n_batches += 1
+            if args.recurrent:
+                grad_norms.append(grad_norm.item())
+                nonfinite_losses += not math.isfinite(loss.item())
+                st.setdefault("initial_loss", loss.item())
 
         avg_loss = total_loss / max(n_batches, 1)
         val_ppl, val_nu_ppl = compute_perplexity(model, val_loader, device, len(vocab))
@@ -212,11 +238,19 @@ def train(args):
         row = {"epoch": epoch, "train_loss": avg_loss,
                "val_ppl": val_ppl, "val_nonunk_ppl": val_nu_ppl,
                "elapsed_s": elapsed}
+        if args.recurrent:
+            finite = [x for x in grad_norms if math.isfinite(x)]
+            row.update(initial_loss=st["initial_loss"], window_steps=n_batches,
+                       nonfinite_losses=nonfinite_losses,
+                       grad_norm_mean=sum(finite) / len(finite) if finite else None,
+                       grad_norm_max=max(finite) if finite else None,
+                       huge_grad_steps=sum(not x <= HUGE_GRAD_NORM for x in grad_norms))
         with open(metrics_path, "a") as f:
             f.write(json.dumps(row) + "\n")
 
         torch.save(model.state_dict(), os.path.join(run_dir, "last.pt"))
-        if val_ppl < st["best_val_ppl"]:
+        # the first epoch always saves, so a diverged run still finishes
+        if val_ppl < st["best_val_ppl"] or epoch == 1:
             st["best_val_ppl"] = val_ppl
             CK.atomic_save(model.state_dict(), os.path.join(run_dir, "best.pt"))
             st["no_improve"] = 0
@@ -239,7 +273,7 @@ def train(args):
     best_epoch = min(rows, key=lambda r: r["val_ppl"])["epoch"]
     best_sha = sha256_file(os.path.join(run_dir, "best.pt"))
     last_sha = sha256_file(os.path.join(run_dir, "last.pt"))
-    with open(os.path.join(run_dir, "summary.json"), "w") as f:
+    with CK.atomic_open(os.path.join(run_dir, "summary.json")) as f:
         json.dump({"best_val_ppl": st["best_val_ppl"], "variant": variant,
                    "best_pt_sha256": best_sha, "last_pt_sha256": last_sha,
                    "best_epoch": best_epoch, "epochs_trained": st["epoch"],
@@ -265,6 +299,11 @@ def main():
                          "fixed beta, 1 step (the bank0 control)")
     ap.add_argument("--hopfield_init", choices=["xavier", "mha"], default="xavier",
                     help="xavier = what earlier runs used; mha = PyTorch attention's init")
+    ap.add_argument("--recurrent", choices=["spiking", "analog"], default=None,
+                    help="train the spiking network or its non-spiking twin instead")
+    ap.add_argument("--theta", type=float, default=None, help="spike threshold")
+    ap.add_argument("--slope", type=float, default=None, help="surrogate slope")
+    ap.add_argument("--truncation", type=int, default=None, help="tokens between gradient cuts")
     ap.add_argument("--max_epochs", type=int, default=20)
     ap.add_argument("--patience", type=int, default=2)
     ap.add_argument("--batch_size", type=int, default=64)

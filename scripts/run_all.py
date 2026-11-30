@@ -1,6 +1,6 @@
 """
 One launcher for every platform (laptop, Colab). It loops over a stage's experiments,
-skips finished runs (summary.json present), resumes partial ones (ckpt.pt present), and refuses
+skips finished work (summary.json or an up-to-date result file), resumes partial ones (ckpt.pt present), and refuses
 to mix hardware inside one comparison group.
 
     python scripts/run_all.py --stage 1 --list                  # what will run, and what is done
@@ -9,6 +9,8 @@ to mix hardware inside one comparison group.
     python scripts/run_all.py --stage 1 --part score            # test scoring (after training)
     python scripts/run_all.py --stage 1 --part compare          # reproduction report vs Phase 1
     python scripts/run_all.py --stage 1 --part cls --shard 2/8  # this machine's share (k of n)
+    python scripts/run_all.py --stage 5 --task H1 H2 S2         # only these Stage 5 tasks
+    python scripts/run_all.py --stage 1 --pivots                # reruns from decide_pivot.py
 
 Safe to stop and rerun at any time: rerunning the same command continues where it stopped.
 Splitting work across people/machines: give each a different --shard k/n with the same n,
@@ -26,99 +28,14 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SRC = os.path.join(ROOT, "src")
+sys.path.insert(0, HERE)
 sys.path.insert(0, SRC)
 
+import stage_jobs  # noqa: E402
 from paths import add_paths_arg, load_paths  # noqa: E402
 
-RUN_TAG = "p2"
-CLS_DATASETS = ["banking77", "20ng"]
-CLS_VARIANTS = ["baseline", "hpool", "hmem", "hpool+hmem"]
-SEEDS = [27, 28, 29]
-EXTRA_SEEDS = [30, 31]            # baseline vs hmem headline only
-EXTRA_VARIANTS = ["baseline", "hmem"]
-SIZES = [10, 25]
-GEN_STAGE1 = ["attn", "bank0+beta", "bank64"]   # the three Phase 1 generation configs
-
-SMOKE_CLS = ["--max_steps", "20", "--eval_every", "10", "--embed_dim", "32", "--num_layers", "1",
-             "--ffn_dim", "64"]
-SMOKE_GEN = ["--max_epochs", "1", "--embed_dim", "32", "--num_layers", "1", "--ffn_dim", "64",
-             "--num_workers", "0"]
-
-
-class Job:
-    def __init__(self, part, name, cmd, run_dir=None, group=None, needs=None, datasets=()):
-        self.part, self.name, self.cmd, self.run_dir, self.group = part, name, cmd, run_dir, group
-        self.datasets = tuple(datasets)   # prepared data this job reads
-        self.needs = needs or []   # run dirs that must be complete first (scoring)
-
-    def status(self):
-        if self.run_dir is None:
-            return "todo"
-        if os.path.exists(os.path.join(self.run_dir, "summary.json")):
-            return "done"
-        if os.path.exists(os.path.join(self.run_dir, "ckpt.pt")):
-            return "partial"
-        return "todo"
-
-
-def stage1_jobs(P, device, smoke=False):
-    py = sys.executable
-    jobs = []
-    for ds in CLS_DATASETS:
-        data = P.dataset_dir(ds) + "/"
-        base = P.results(f"lowdata-{ds}") + "/"
-        combos = [(s, n, v) for s in SEEDS for n in SIZES for v in CLS_VARIANTS]
-        combos += [(s, n, v) for s in EXTRA_SEEDS for n in SIZES for v in EXTRA_VARIANTS]
-        for s, n, v in combos:
-            rd = os.path.join(base, f"lowdata-{v}-n{n}-seed{s}-{RUN_TAG}")
-            cmd = [py, os.path.join(SRC, "train_lowdata.py"), "--variant", v, "--seed", str(s),
-                   "--per_class", str(n), "--data_dir", data, "--results_base", base,
-                   "--run_tag", RUN_TAG, "--resume", "--device", device] + (SMOKE_CLS if smoke else [])
-            jobs.append(Job("cls", f"{ds}/{os.path.basename(rd)}", cmd, rd, group=base, datasets=[ds]))
-    import registry as R
-    data = P.dataset_dir("20ng") + "/"
-    base = P.results("gen-20ng") + "/"
-    for v in GEN_STAGE1:
-        for s in SEEDS:
-            rd = os.path.join(base, f"gen-{v}-seed{s}-{RUN_TAG}")
-            cmd = [py, os.path.join(SRC, "train_generation.py"), "--seed", str(s), *R.train_flags(v),
-                   "--data_dir", data, "--results_base", base, "--run_tag", RUN_TAG, "--resume",
-                   "--device", device] + (SMOKE_GEN if smoke else [])
-            jobs.append(Job("gen", f"20ng/{os.path.basename(rd)}", cmd, rd, group=base, datasets=["20ng"]))
-    out = P.results("stage1")
-    for ds in CLS_DATASETS:
-        needs = [j.run_dir for j in jobs if j.part == "cls" and j.group.endswith(f"lowdata-{ds}/")]
-        cmd = [py, os.path.join(SRC, "lowdata_test.py"), "--results_base", P.results(f"lowdata-{ds}") + "/",
-               "--data_dir", P.dataset_dir(ds) + "/", "--seeds", *map(str, SEEDS + EXTRA_SEEDS),
-               "--per_class_sizes", *map(str, SIZES), "--run_tag", RUN_TAG, "--device", device,
-               "--output", os.path.join(out, f"lowdata-test-{ds}.json")]
-        jobs.append(Job("score", f"score/lowdata-test-{ds}", cmd, os.path.join(out, f"lowdata-test-{ds}.json"),
-                        needs=needs, datasets=[ds]))
-    needs = [j.run_dir for j in jobs if j.part == "gen"]
-    cmd = [py, os.path.join(SRC, "generation_test.py"), "--results_base", P.results("gen-20ng") + "/",
-           "--data_dir", P.dataset_dir("20ng") + "/", "--seeds", *map(str, SEEDS), "--device", device,
-           "--output", os.path.join(out, "generation-test-20ng.json")]
-    jobs.append(Job("score", "score/generation-test-20ng", cmd, os.path.join(out, "generation-test-20ng.json"),
-                    needs=needs, datasets=["20ng"]))
-    cmd = [py, os.path.join(HERE, "compare.py"), "--results_dir", P["results_dir"], "--tag", RUN_TAG,
-           "--out", os.path.join(out, "REPRO_REPORT.md")]
-    jobs.append(Job("compare", "compare/REPRO_REPORT", cmd, None))
-    return jobs
-
-
-STAGES = {1: stage1_jobs}
-
-
-def _score_status(job):
-    """Scoring outputs are files, not run dirs: done if the file is newer than every input run."""
-    if job.part not in ("score",):
-        return job.status()
-    if not os.path.exists(job.run_dir):
-        return "todo"
-    t = os.path.getmtime(job.run_dir)
-    newer = [d for d in job.needs if os.path.exists(os.path.join(d, "summary.json"))
-             and os.path.getmtime(os.path.join(d, "summary.json")) > t]
-    return "stale" if newer else "done"
+PARTS = ["all", "check", "cls", "gen", "recall", "control", "score", "diagnostic", "bench",
+         "compare", "report"]
 
 
 def _device_name(device):
@@ -129,7 +46,7 @@ def _device_name(device):
 
 def _group_devices(group):
     names = set()
-    for cfg in glob.glob(os.path.join(group, f"*-{RUN_TAG}", "run_config.json")):
+    for cfg in glob.glob(os.path.join(group, f"*-{stage_jobs.RUN_TAG}*", "run_config.json")):
         try:
             names.add(json.load(open(cfg)).get("device_name"))
         except (OSError, json.JSONDecodeError):
@@ -151,8 +68,13 @@ def _check_data(P, datasets, prepare):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--stage", type=int, required=True, choices=sorted(STAGES))
-    ap.add_argument("--part", default="all", choices=["all", "cls", "gen", "score", "compare"])
+    ap.add_argument("--stage", type=int, required=True, choices=sorted(stage_jobs.STAGES))
+    ap.add_argument("--part", default="all", choices=PARTS)
+    ap.add_argument("--task", nargs="+", default=None,
+                    choices=stage_jobs.REQUIRED_TASKS + stage_jobs.EXTRA_TASKS,
+                    help="Stage 5 only: restrict to these tasks")
+    ap.add_argument("--pivots", action="store_true",
+                    help="run this stage's reruns from results/pivots.json instead")
     ap.add_argument("--dataset", nargs="*", default=None, help="restrict cls/score jobs to these datasets")
     ap.add_argument("--shard", default="1/1", help="k/n: run every n-th job starting at k (1-based)")
     ap.add_argument("--device", default="auto", choices=["auto", "cuda", "mps", "cpu"])
@@ -169,19 +91,30 @@ def main():
     k, n = (int(x) for x in a.shard.split("/"))
     if not 1 <= k <= n:
         ap.error("--shard must be k/n with 1 <= k <= n")
-    jobs = STAGES[a.stage](P, a.device, smoke=a.smoke)
+    if a.task and a.stage != 5:
+        ap.error("--task only applies to --stage 5")
+    jobs = stage_jobs.jobs_for(a.stage, P, a.device, smoke=a.smoke)
+    if a.pivots:
+        decisions = P.results("pivots.json")
+        if not os.path.exists(decisions):
+            ap.error("no results/pivots.json yet: run python scripts/decide_pivot.py first")
+        with open(decisions) as f:
+            jobs = stage_jobs.pivot_jobs(jobs, json.load(f)["reruns"])
+    if a.task:
+        jobs = [j for j in jobs if j.task in a.task]
     if a.part != "all":
         jobs = [j for j in jobs if j.part == a.part]
     if a.dataset:
         jobs = [j for j in jobs if not j.datasets or set(j.datasets) & set(a.dataset)]
-    train = [j for j in jobs if j.part in ("cls", "gen")]
-    mine = set(id(j) for j in train[k - 1::n]) | set(id(j) for j in jobs if j.part not in ("cls", "gen"))
+    train = [j for j in jobs if j.part in stage_jobs.TRAIN_PARTS]
+    mine = set(id(j) for j in train[k - 1::n]) | set(
+        id(j) for j in jobs if j.part not in stage_jobs.TRAIN_PARTS)
     jobs = [j for j in jobs if id(j) in mine]
 
     if a.list or a.dry_run:
         counts = {}
         for j in jobs:
-            s = _score_status(j)
+            s = j.status()
             counts[s] = counts.get(s, 0) + 1
             print(f"  [{s:7s}] {j.name}" + (f"\n            {shlex.join(j.cmd)}" if a.dry_run else ""))
         print(f"\nstage {a.stage}, part {a.part}, shard {k}/{n}, profile {P.profile}: "
@@ -194,13 +127,13 @@ def main():
     os.makedirs(logs, exist_ok=True)
     failed, t_start = [], time.time()
     for i, j in enumerate(jobs, 1):
-        s = _score_status(j)
+        s = j.status()
         if s == "done":
             print(f"[{i}/{len(jobs)}] skip (done)  {j.name}")
             continue
-        if j.part in ("score",) and any(not os.path.exists(os.path.join(d, "summary.json")) for d in j.needs):
-            left = sum(not os.path.exists(os.path.join(d, "summary.json")) for d in j.needs)
-            print(f"[{i}/{len(jobs)}] wait         {j.name}: {left} training runs not finished yet")
+        left = sum(not stage_jobs.is_finished(d) for d in j.needs)
+        if left:
+            print(f"[{i}/{len(jobs)}] wait         {j.name}: {left} inputs not finished yet")
             continue
         if j.group and not a.allow_mixed_hardware:
             seen = _group_devices(j.group) - {dev_name}

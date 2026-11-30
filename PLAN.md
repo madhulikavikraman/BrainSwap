@@ -18,20 +18,22 @@ Phase 2 is finished when every required task has:
 
 ## Plans at a glance
 
-Work on one plan at a time. Report the result and get approval before starting the next. "Stage" is the number used by `run_all.py`, `smoke.py` and `registry.py`.
+Work on one plan at a time. "Stage" is the number used by `run_all.py`, `smoke.py` and `registry.py`.
 
 | Plan | Outcome | Stage | Status |
 | --- | --- | --- | --- |
-| 1. Make training safe on the laptop | Interrupted GPU runs resume, and training fits in 8 GB | 0–1 | Code done; GPU check on the laptop pending |
-| 2. Reproduce Phase 1 and score it on the test set | Final memory-model results | 1 | Runs can be launched; table, figure and pivot script not built |
-| 3. Add controls and separate memory from sharpness | Fair memory comparisons, and task H5 | 2 and part of 5 | Partly built |
-| 4. Explain the memory results | Diagnostics | 3 | Not built |
-| 5. Build and test the spiking network | Tasks S1 and S5 | 4 and part of 5 | Firing-rate and energy tools only |
-| 6. Run the remaining required tasks | CLINC150 (H1), H2 and S2 | Part of 5 | Not built |
-| 7. Run the extra tasks if time allows | H3, H4, S3 and S4, in that order | Part of 5 | Not built |
-| 8. Measure efficiency and collect the results | Final tables, figures and summary | 6–7 | Benchmark and energy tools only |
+| 1. Make training safe on the laptop | Interrupted GPU runs resume, and training fits in 8 GB | 0 | Code done; GPU check on the laptop pending |
+| 2. Reproduce Phase 1 and score it on the test set | Final memory-model results | 1 | Code and review done; runs pending |
+| 3. Add controls and separate memory from sharpness | Fair memory comparisons, and task H5 | 2 | Code done; runs pending |
+| 4. Explain the memory results | Diagnostics | 3 | Code done; runs pending |
+| 5. Build and test the spiking network | Tasks S1 and S5 | 4 | Code done and learning check passed on CPU; GPU learning check, AG News check and runs pending |
+| 6. Run the remaining required tasks | CLINC150 (H1), H2 and S2 | 5 | Code done; runs pending |
+| 7. Run the extra tasks if time allows | H3, H4, S3 and S4, in that order | 5 | Code done; runs pending |
+| 8. Measure efficiency and collect the results | Final tables, figures and summary | 6–7 | Code done; runs pending |
 
-**If time runs short:** H1, H2, H5, S1, S2 and S5 are required. Plan 7 can be dropped; Plan 8 can't. Log each drop and its reason under rule P5 in `PIVOTS.md`.
+The code for all eight plans is built and tested before any real training starts. [`docs/LAPTOP_RUN.md`](docs/LAPTOP_RUN.md) tells Claude on the laptop how to do the real runs and write the final summary. Claude can go from one plan to the next without asking, except at the stop points listed there. Each plan's "Done when" list still applies.
+
+**If time runs short:** H1, H2, H5, S1, S2 and S5 are required. Plan 7 can be dropped; Plan 8 can't. Record each drop, with its date and reason, in `docs/report_notes.yaml`. `collect.py` adds it to `PLANNED_VS_COMPLETED.md` (rule P5).
 
 **Promised in the midterm report:**
 
@@ -48,9 +50,11 @@ Plans 2, 3, 5 and 8 cover these. The rest explains the results or responds to th
 | --- | --- |
 | `docs/PREDICTIONS.md` | Setup, predictions, controls and decision rules for H1–H5 and S1–S5 |
 | `docs/PIVOTS.md` | What to do when a run fails or a result meets a fixed rule |
+| `scripts/stage_jobs.py` | Every experiment in each stage, with its training limits |
 | `src/registry.py` | Model names, settings and plain names; it generates `docs/NAMES.md` |
 | `docs/PROVENANCE.md` | Sources for the code and data, and the spiking model's parameter breakdown |
 | `docs/spiking-work-log.pdf` | Original spiking design and AG News results |
+| `docs/report_notes.yaml` | Your explanations and any dropped tasks |
 | `docs/midterm-report.pdf` | Hypotheses, reported results and promised work |
 | `phase1/` | Read-only Phase 1 code and results used by the tests and reproduction report |
 
@@ -133,19 +137,24 @@ Plans 2, 3, 5 and 8 cover these. The rest explains the results or responds to th
 **Needs:** Plan 1's GPU check passing on the laptop.
 
 **Work**
-- Complete a high-effort review of the Stage 1 code and fix any problems.
+- Before training, finish a high-effort code review and fix any problems.
 - Run the 77 Stage 1 jobs:
   - 64 classification runs: 48 for the four Phase 1 models and 16 for the two extra seeds;
   - 9 next-word runs: `attn`, `bank0+beta` and `bank64`, with three seeds each;
   - 3 test-scoring jobs and 1 reproduction report.
-- While training runs, add `scripts/decide_pivot.py` to apply the rules in `PIVOTS.md`. Later plans add the rules for their own tasks.
-- Add the Stage 1 results table and figure, including macro-F1 and paired intervals.
-- Apply the pivot rules, including reruns for models that reached their training limit.
+- Run `decide_pivot.py` to apply the rules in `PIVOTS.md`, then run any reruns it lists.
+- Run `collect.py` to create the H1 table and figure, including macro-F1 and paired intervals.
 
 **Done when**
 - All 77 jobs finish, and each comparison uses one type of hardware.
 - `REPRO_REPORT.md` explains every failed check. A check passes if the mean is within the larger of 1 SD or 1 percentage point for classification, or 1 SD or 2% for perplexity.
 - Test scores, the table, the figure and all pivot decisions are saved.
+
+**Learnings**
+- Small changes to the order of calculations can change a model's weights even when its scores stay the same. The tests that compare weights with Phase 1 catch this, so keep them passing.
+- Give each scoring command its model names and run tag. Otherwise it can pick up reruns or later models.
+- A run with invalid (NaN) losses must still save its summary, or the rerun rules can't see that it failed.
+- A run can be interrupted after it decides to stop early but before it saves its summary. When it resumes, it must not train further.
 
 ## Plan 3: Add controls and separate memory from sharpness
 
@@ -209,6 +218,12 @@ Plans 2, 3, 5 and 8 cover these. The rest explains the results or responds to th
 
 **Done when:** all checks pass before S1 or S5 starts, any AG News result outside the reference range is explained, and both tasks have test results, verdicts and diagnostics.
 
+**Learnings**
+- Matching the work log's token counts is the best check of AG News preparation. `PROVENANCE.md` has the exact steps.
+- Without gradient cuts, the non-spiking twin's first-step gradient norm on 128 AG News examples was about 3.7e13, close to the logged 1.1e13. The other eight versions we tried stayed below 1e9.
+- Use a class-balanced batch for the 128-example learning check. The first 128 training rows are 56% one class.
+- The rebuilt models learn the 128 examples more slowly than the log says, so check the AG News result before starting S1 or S5. `PROVENANCE.md` has the details.
+
 ## Plan 6: Run the remaining required tasks
 
 **Outcome:** finish H1, H2 and S2, the remaining required tasks.
@@ -220,12 +235,19 @@ Plans 2, 3, 5 and 8 cover these. The rest explains the results or responds to th
 - **H2, new categories without retraining:** on Banking77, train on 50 categories and hold out 27. Add 1, 5 or 10 examples of each held-out category to memory.
   - Build `hmem_open`, which can predict labels added to memory after training.
   - Build the `prototype` and `finetune_k` controls. Compare them with nearest-neighbor lookup at each k.
+  - Each intent's vote is the average weight of its stored examples. In training, an example's hidden memory doesn't count towards that average.
+  - The fixed setup details are under Amendments in `PREDICTIONS.md`.
   - Report seen, unseen and harmonic-mean accuracy, plus the rank of retrieved examples from new categories.
-- **S2, accuracy vs estimated energy:** prepare SST-2 and IMDB, then run the comparison and θ ∈ {0.5, 1, 1.5, 2}. Use the work-log optimizer settings. Before training, record the training limit, stopping rule and threshold-sweep seeds in `PREDICTIONS.md`.
+- **S2, accuracy vs estimated energy:** prepare SST-2 and IMDB, then run the comparison and θ ∈ {0.5, 1, 1.5, 2}. Use the work-log optimizer settings. The training limit, stopping rule and threshold-sweep seed are under Amendments in `PREDICTIONS.md`.
   - Label every energy value as an estimate.
   - Keep the energy calculation unchanged. `PREDICTIONS.md` explains why this design can save at most about 15%.
 
 **Done when:** H1, H2 and S2 each have test results, controls, diagnostics and a verdict.
+
+**Learnings**
+- Check that a method isn't favoured just because it has more stored examples. Adding up the votes in H2 gave 0% on new intents in tests on made-up data.
+- Long runs need checkpoints between evaluations. Result files must be written in one step, because a half-written file would make an unfinished job look done.
+- After a rerun, the headline numbers, scores, diagnostics and energy estimates must all come from the same runs.
 
 ## Plan 7: Run the extra tasks if time allows
 
@@ -241,6 +263,10 @@ Plans 2, 3, 5 and 8 cover these. The rest explains the results or responds to th
 
 **Done when:** each task is complete with a verdict, or logged as dropped with a reason. Test that the H3 text changes are repeatable.
 
+**Learnings**
+- S3 accuracy training may take too long at 2k and 4k tokens, so measure the time per step first.
+- H4 processes each batch of 64 in pieces of 32 for every model, so the largest one should fit in 8 GB. The GPU test still needs to confirm this.
+
 ## Plan 8: Measure efficiency and collect the results
 
 **Outcome:** final results ready for the report.
@@ -250,11 +276,11 @@ Plans 2, 3, 5 and 8 cover these. The rest explains the results or responds to th
 **Work**
 - Benchmark every model used in the final results on one GPU. Record parameter count, examples per second and peak memory. Use batch size 64, one warm-up pass and the mean of three timed passes.
 - Create a firing-rate and estimated-energy table.
-- Add `scripts/collect.py` to create these files in `final-results/`:
+- Run `scripts/collect.py` to create these files in `final-results/`:
   - one table and one figure per task;
   - one main table with each task's prediction, result, difference and interval, and verdict;
   - `RESULTS_SUMMARY.md`, with a plain-language explanation, control, diagnostic and source file for each task. Say what was tested, what happened and why, and add an analogy where helpful;
   - `PLANNED_VS_COMPLETED.md`, including every dropped task and the reason.
-- Make `collect.py` reject comparisons that mix hardware or use validation scores as headline results.
+- `collect.py` rejects comparisons that mix hardware or use validation scores as headline results.
 
 **Done when:** one command recreates every final table and figure from saved results, and each reported number links to its source file. Freeze the results before writing the report.

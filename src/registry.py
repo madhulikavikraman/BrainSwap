@@ -15,7 +15,8 @@ patterns and plain-language names from here, so a name can't drift between scrip
 Families
     cls      transformer classifiers (Hopfield experiments H1-H3; transformer in S1)
     gen      decoders (H4, H5; transformer in S5)
-    rnn      spiking network / non-spiking twin (S1-S5)           -> built in Stage 4
+    rnn      spiking network / non-spiking twin (S1-S5); classifier if num_classes is given,
+             next-word model otherwise
     control  non-trainable or post-hoc baselines (kNN, prototype, TF-IDF, ...)
 
 status "ready" = constructible now; "planned:<stage>" = name reserved, built in that stage.
@@ -33,6 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 DEFAULT_ARCH = dict(embed_dim=256, num_heads=4, num_layers=4, ffn_dim=1024,
                     max_len=128, dropout=0.1)
+RNN_ARCH_KEYS = ("embed_dim", "num_layers", "max_len", "theta", "slope", "truncation")
 PARAM_MATCH_TOL = 0.001          # baseline_wide must be within 0.1% of its target
 WIDE_TARGET = "hpool+hmem"       # the largest Hopfield classifier
 
@@ -72,7 +74,7 @@ _V: List[Variant] = [
             flags={"ffn_dim": "match:" + WIDE_TARGET}, tasks=("H1",)),
     Variant("hmem_open", "cls", "hopfield", "memory of labeled examples, open-label readout",
             "Reads the answer straight off the labels of the retrieved examples, so new labels can be added at test time without retraining.",
-            status="planned:stage5", tasks=("H2",), needs_memory=True),
+            tasks=("H2",), needs_memory=True),
 
     # ── generation (Hopfield experiments) ────────────────────────────────────
     Variant("attn", "gen", "none", "transformer",
@@ -101,13 +103,13 @@ _V: List[Variant] = [
             "Looks up twice per layer, so the result can settle on one stored pattern (iterated retrieval).",
             flags={"bank_size": 64, "steps": 2}, tasks=("H4", "H5")),
 
-    # ── spiking experiments (built in Stage 4) ───────────────────────────────
+    # ── spiking experiments ─────────────────────────────────────────────────
     Variant("spiking", "rnn", "spiking", "spiking network",
             "Recurrent network whose units send all-or-nothing pulses (0 or 1).",
-            flags={"mode": "spike"}, status="planned:stage4", tasks=("S1", "S2", "S3", "S4", "S5")),
+            flags={"mode": "spike"}, tasks=("S1", "S2", "S3", "S4", "S5")),
     Variant("analog", "rnn", "none", "non-spiking twin",
             "Identical recurrent network whose units send a graded value instead of a pulse.",
-            flags={"mode": "analog"}, status="planned:stage4", tasks=("S1", "S2", "S3", "S4", "S5")),
+            flags={"mode": "analog"}, tasks=("S1", "S2", "S3", "S4", "S5")),
 
     # ── controls (no new trainable model) ────────────────────────────────────
     Variant("knn", "control", "none", "nearest-neighbour lookup on frozen transformer features",
@@ -118,13 +120,13 @@ _V: List[Variant] = [
             tasks=("H1",)),
     Variant("prototype", "control", "none", "class-average lookup on frozen transformer features",
             "Labels each input by the closest class average of the labeled examples.",
-            status="planned:stage5", tasks=("H2",)),
+            tasks=("H2",)),
     Variant("finetune_k", "control", "none", "transformer fine-tuned on the new examples",
-            "Retrains the transformer's output layer on the k examples of each new intent.",
-            status="planned:stage5", tasks=("H2",)),
+            "Adds outputs for the new intents, then briefly trains the whole transformer on new and seen examples.",
+            tasks=("H2",)),
     Variant("tfidf_lr", "control", "none", "word-frequency features + logistic regression",
             "Classic non-neural baseline: word counts weighted by rarity (TF-IDF), then logistic regression.",
-            status="planned:stage2", tasks=("H1", "S1")),
+            tasks=("H1", "S1")),
 ]
 
 REGISTRY: Dict[str, Variant] = {v.name: v for v in _V}
@@ -180,14 +182,14 @@ def _require_ready(v: Variant):
 
 # ── constructors ─────────────────────────────────────────────────────────────
 
-def matched_ffn_dim(vocab_size: int, num_classes: int, target: str = WIDE_TARGET,
-                    **arch) -> int:
-    """ffn_dim that brings the baseline to `target`'s parameter count (rounded)."""
+def matched_ffn_dim(vocab_size: int, num_classes: Optional[int], target: str = WIDE_TARGET,
+                    base: str = "baseline", **arch) -> int:
+    """ffn_dim that brings `base` (the transformer) to `target`'s parameter count (rounded)."""
     a = {**DEFAULT_ARCH, **arch}
-    base = count_params("baseline", vocab_size=vocab_size, num_classes=num_classes, **a)
+    start = count_params(base, vocab_size=vocab_size, num_classes=num_classes, **a)
     tgt = count_params(target, vocab_size=vocab_size, num_classes=num_classes, **a)
     per_unit = a["num_layers"] * (2 * a["embed_dim"] + 1)   # W1 column + b1 + W2 row
-    return a["ffn_dim"] + round((tgt - base) / per_unit)
+    return a["ffn_dim"] + round((tgt - start) / per_unit)
 
 
 def _build_cls(v: Variant, vocab_size: int, num_classes: int, **arch) -> nn.Module:
@@ -216,6 +218,8 @@ def _build_cls(v: Variant, vocab_size: int, num_classes: int, **arch) -> nn.Modu
         return TL.HMemClassifier(enc, H, E, num_classes)
     if v.name == "hpool+hmem":
         return TL.HPoolMemClassifier(enc, H, E, num_classes)
+    if v.name == "hmem_open":
+        return TL.HMemOpenClassifier(enc, H, E, num_classes)
     raise NotImplementedError(v.name)
 
 
@@ -223,6 +227,14 @@ def _build_gen(v: Variant, vocab_size: int, **arch) -> nn.Module:
     from generation_models import RetrievalDecoder
     a = {**DEFAULT_ARCH, **arch}
     return RetrievalDecoder(vocab_size=vocab_size, **a, **v.flags)
+
+
+def _build_rnn(v: Variant, vocab_size: int, num_classes: Optional[int], **arch) -> nn.Module:
+    import recurrent_models as RM
+    a = {k: x for k, x in {**DEFAULT_ARCH, **arch}.items() if k in RNN_ARCH_KEYS}
+    if num_classes is None:
+        return RM.RecurrentDecoder(vocab_size, **a, **v.flags)
+    return RM.RecurrentClassifier(vocab_size, num_classes, **a, **v.flags)
 
 
 def build(name: str, vocab_size: int, num_classes: Optional[int] = None, **arch) -> nn.Module:
@@ -235,6 +247,8 @@ def build(name: str, vocab_size: int, num_classes: Optional[int] = None, **arch)
         return _build_cls(v, vocab_size, num_classes, **arch)
     if v.family == "gen":
         return _build_gen(v, vocab_size, **arch)
+    if v.family == "rnn":
+        return _build_rnn(v, vocab_size, num_classes, **arch)
     raise NotImplementedError(f"{name!r} ({v.family}) has no model constructor")
 
 
@@ -248,7 +262,7 @@ def count_params(name: str, vocab_size: int, num_classes: Optional[int] = None, 
 
 # ── CLI flags and run folders ────────────────────────────────────────────────
 
-def train_flags(name: str) -> List[str]:
+def train_flags(name: str, classifier: bool = False) -> List[str]:
     """Flags for the training script that produces `name` (train_lowdata / train_generation).
 
     baseline_wide needs no width flag: the training script builds it through build(), which
@@ -256,8 +270,10 @@ def train_flags(name: str) -> List[str]:
     """
     v = get(name)
     _require_ready(v)
-    if v.family == "cls":
+    if v.family == "cls" or (v.family == "rnn" and classifier):
         return ["--variant", name]
+    if v.family == "rnn":
+        return ["--recurrent", name]
     if v.family == "gen":
         f = v.flags
         out = ["--bank_size", str(f.get("bank_size", 0))]
@@ -276,11 +292,11 @@ def train_flags(name: str) -> List[str]:
 def run_prefix(name: str, seed: int, per_class: Optional[int] = None) -> str:
     """Run-folder name without the job id (Phase 1 naming, unchanged)."""
     v = get(name)
-    if v.family == "cls":
-        if per_class is None:
-            raise ValueError("classification runs need per_class")
+    if v.family == "cls" and per_class is None:
+        raise ValueError("classification runs need per_class")
+    if v.family == "cls" or (v.family == "rnn" and per_class is not None):
         return f"lowdata-{name}-n{per_class}-seed{seed}"
-    if v.family == "gen":
+    if v.family in ("gen", "rnn"):
         return f"gen-{name}-seed{seed}"
     raise NotImplementedError(f"no run-folder convention for {v.family!r} yet")
 
@@ -292,15 +308,16 @@ def run_glob(name: str, results_base: str, seed: int, per_class: Optional[int] =
 # ── inputs for benchmarking / smoke tests ────────────────────────────────────
 
 def example_batch(name: str, batch_size: int, seq_len: int, vocab_size: int,
-                  device="cpu", generator: Optional[torch.Generator] = None):
+                  device="cpu", generator: Optional[torch.Generator] = None,
+                  classifier: bool = False):
     """A full-length random batch (cost does not depend on token values)."""
     v = get(name)
     g = generator or torch.Generator().manual_seed(0)
-    if v.family == "cls":
+    if v.family == "cls" or (v.family == "rnn" and classifier):
         tok = torch.randint(2, vocab_size, (batch_size, seq_len), generator=g)
         pad = torch.zeros(batch_size, seq_len, dtype=torch.bool)
         return tok.to(device), pad.to(device)
-    if v.family == "gen":
+    if v.family in ("gen", "rnn"):
         tok = torch.randint(2, vocab_size, (batch_size, seq_len - 1), generator=g)
         return (tok.to(device),)
     raise NotImplementedError(v.family)

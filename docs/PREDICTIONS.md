@@ -206,4 +206,50 @@ If accuracy doesn't move under these, the model is not using its memory, whateve
 
 ## Amendments
 
-*(none yet; append dated entries below, never edit the text above)*
+Append dated entries below. Never edit the text above.
+
+### 2026-11-30: setup details fixed before any Phase 2 result
+
+No Phase 2 model had been trained on real data for a result. These entries fill in details left open above. They don't change any prediction, tie margin or verdict rule.
+
+**All tasks**
+- Bootstrap intervals are given where both sides are scored on the same test examples. There is no bootstrap for gain differences between datasets, energy ratios, or time and memory measurements.
+- For perplexity, the bootstrap resamples whole test articles.
+
+**H1 and H5 diagnostics**
+- "Memory zeroed" sets every stored vector to 0, so every stored example gets the same weight. Stored labels stay the same.
+- Labels are shuffled with seed 544. Label swaps are averaged over 10 random class pairs (seed 544) and scored on test examples from those two classes.
+- A next-word memory slot is "unused" if it gets less than 10% of an equal share of its layer's slot attention.
+
+**H2**
+- Models use the full Banking77 vocabulary (2,260 words). It was built from all the training text, including unseen intents. It contains words only, not labels, and is the same for every method.
+- In `hmem_open`, each intent's vote is the mean attention weight of its stored examples, and the votes are scaled to sum to 1. Memory holds 25 examples of each seen intent but only 1, 5 or 10 of each unseen one, so adding up the weights would favour seen intents just because they have more examples. In a synthetic check with untrained weights, adding them up gave exactly 0% on unseen intents. With 25 examples of each intent, that bias went away.
+- The number of neighbours for nearest-neighbour lookup is chosen separately for each seed and number of new examples. It's the value from {1, 3, 5, 10, 20} with the best harmonic mean on the 77-intent validation set. This favours the control, because no other method uses unseen-intent validation examples.
+- Each `finetune_k` step uses all the new examples, plus the same number of random seen-class examples. It trains the whole model with AdamW (weight decay 0.01) and gradient clip 1.0. The new outputs start from a normal distribution with standard deviation 0.02.
+- The main comparisons test unseen-intent accuracy against 0.
+
+**H3**
+- Damage is applied to the tokens the model sees (at most 128). Higher damage levels affect the same words, plus more.
+- Deleting or swapping letters in a one-letter word replaces the letter instead, so a word is never empty. Word dropout always keeps at least one word. A random replacement can occasionally match the original letter.
+
+**H4**
+- Each text asks for min(number of pairs, 16) keys. There are 512 possible keys and 512 possible values, with no repeated keys within a text.
+- Each model trains on all four list sizes in rotation for 4,000 steps. The other settings are the H1 optimizer settings, batch 64 processed in pieces of 32, and an evaluation every 200 steps without early stopping. The checkpoint with the best mean validation accuracy is scored on 512 test texts per list size. Seeds are 27–29.
+
+**S1 and the spiking model check**
+- Before S1 and S5, both modes must reach 100% accuracy on 128 AG News training examples. Both are then trained on AG News for 5 epochs with seed 27 and compared with the original results. This check has no verdict, and no rerun rules apply to it.
+
+**S2**
+- The transformer, spiking network and non-spiking twin train on the full training split for up to 5 epochs. They use AdamW, learning rate 3e-4, weight decay 0.01, batch 64 and gradient clip 1.0.
+- They are evaluated once per epoch and stop after 2 epochs without improvement. The checkpoint with the best validation accuracy is scored on the test set. Seeds are 27–29.
+- The threshold sweep retrains the spiking network at θ = 0.5, 1.5 and 2 with seed 27. θ = 1 is the main run. It doesn't affect the verdict.
+
+**S3**
+- Cost is measured on one full training step (forward and backward) with batch 4 at every length: one warm-up step, then three timed repeats. A fixed batch size is needed to see how memory grows with length. Time slopes use an interval over the three repeats, while each memory slope is a single value.
+- The transformer's slope predictions count as supported if it runs out of memory between 1k and 4k tokens. A recurrent model that runs out there is "not supported".
+- Accuracy is descriptive. Each model trains for one epoch with seed 27 and an effective batch of 64. Micro-batches are 32, 16, 8 and 4 at lengths 512, 1k, 2k and 4k. Out-of-memory runs are recorded.
+
+**S4**
+- The first p% of a text is its first ⌈p·L⌉ real tokens. Banking77 uses the 25-per-class S1 and H1 checkpoints, and IMDB uses the S2 checkpoints.
+- Cost is measured on full 128-token inputs, using batch 64, one warm-up pass and three timed passes of 10 decisions. The 10% prefix is 13 tokens. Each recurrent decision starts from the saved state just before that point.
+- Measured time and operation counts are separate main comparisons, and both must be supported.

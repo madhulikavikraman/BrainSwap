@@ -7,7 +7,7 @@ import registry as R
 TINY = dict(embed_dim=32, num_heads=4, num_layers=1, ffn_dim=64, max_len=16, dropout=0.1)
 
 
-@pytest.mark.parametrize("name", ["baseline", "hmem", "attn", "bank64"])
+@pytest.mark.parametrize("name", ["baseline", "hmem", "spiking", "attn", "bank64"])
 def test_bench_variant_fields(name):
     r = B.bench_variant(name, vocab_size=50, num_classes=5, device="cpu", batch_size=8,
                         seq_len=16, n_examples=20, per_class=2, **TINY)

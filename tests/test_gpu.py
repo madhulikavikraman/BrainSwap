@@ -1,4 +1,4 @@
-"""GPU checks to run before real training: resume works, and the largest model fits in memory.
+"""GPU checks to run before real training: resume works, and the largest models fit in memory.
 
 Run on the training machine:  python -m pytest tests/test_gpu.py -v -s
 """
@@ -14,6 +14,7 @@ import torch.nn.functional as F
 import ckpt
 import registry
 import train_generation
+import train_recall
 from conftest import ROOT
 from device import mps_available, peak_memory_mib, reset_peak_memory
 from make_tiny_data import make
@@ -21,6 +22,7 @@ from make_tiny_data import make
 _DEVICE = "cuda" if torch.cuda.is_available() else "mps" if mps_available() else None
 _TINY = ("--embed_dim", "32", "--num_heads", "4", "--num_layers", "1", "--ffn_dim", "64")
 _VOCAB_SIZE, _SEQ_LEN, _TRAIN_BATCH = 20000, 128, 64
+_MEMORY_LIMIT = 0.8   # share of the GPU's memory
 
 pytestmark = pytest.mark.skipif(_DEVICE is None, reason="no GPU on this machine")
 
@@ -41,6 +43,13 @@ def _run(args):
      ("--bank_size", "64", "--learn_beta", "--max_epochs", "3", "--patience", "5",
       "--num_workers", "0"),
      ("--stop_after_epochs", "1"), "gen-bank64+beta-seed27-t"),
+    ("train_lowdata.py",
+     ("--variant", "spiking", "--per_class", "0", "--max_steps", "8", "--eval_every", "2",
+      "--patience", "100", "--batch_size", "16"),
+     ("--stop_after_steps", "4"), "lowdata-spiking-n0-seed27-t"),
+    ("train_generation.py",
+     ("--recurrent", "spiking", "--max_epochs", "2", "--patience", "5", "--num_workers", "0"),
+     ("--stop_after_epochs", "1"), "gen-spiking-seed27-t"),
 ])
 def test_stopped_run_resumes_on_gpu(tmp_path, script, flags, stop, run_name):
     data = tmp_path / "data"
@@ -63,10 +72,33 @@ def test_gpu_random_state_is_restored(tmp_path):
     assert torch.equal(torch.rand(8, device=_DEVICE), expected[1])
 
 
-@pytest.mark.skipif(_DEVICE != "cuda", reason="peak memory is only measured on CUDA")
-def test_largest_decoder_fits_in_memory():
+def test_stopped_recall_run_resumes_on_gpu(tmp_path):
+    base = ["src/train_recall.py", "--variant", "bank64+steps2", "--seed", "27", "--max_steps", "4",
+            "--eval_every", "2", "--eval_texts", "4", "--batch_size", "4", "--run_tag", "t",
+            "--device", _DEVICE, "--results_base", f"{tmp_path}/", *_TINY]
+    _run(base + ["--stop_after_steps", "2"])
+    assert "resumed at step 2" in _run(base + ["--resume"])
+    summary = tmp_path / "recall-bank64+steps2-seed27-t" / "summary.json"
+    assert json.loads(summary.read_text())["resumes"] == 1
+
+
+def _check_peak(name):
+    peak = peak_memory_mib(_DEVICE)
+    total = torch.cuda.get_device_properties(_DEVICE).total_memory / 2**20
+    print(f"\n{name}: peak GPU memory {peak:.0f} of {total:.0f} MiB")
+    assert peak < _MEMORY_LIMIT * total
+
+
+@pytest.fixture
+def clean_gpu():
+    torch.cuda.empty_cache()
     reset_peak_memory(_DEVICE)
-    model = registry.build("bank256", vocab_size=_VOCAB_SIZE).to(_DEVICE).train()
+
+
+@pytest.mark.skipif(_DEVICE != "cuda", reason="peak memory is only measured on CUDA")
+@pytest.mark.parametrize("name", ["bank256", "spiking", "analog"])
+def test_largest_decoders_fit_in_memory(name, clean_gpu):
+    model = registry.build(name, vocab_size=_VOCAB_SIZE).to(_DEVICE).train()
     optimizer = torch.optim.AdamW(model.parameters())
     tokens = torch.randint(2, _VOCAB_SIZE, (_TRAIN_BATCH, _SEQ_LEN), device=_DEVICE)
     for _ in range(2):
@@ -76,7 +108,18 @@ def test_largest_decoder_fits_in_memory():
         optimizer.step()
     batch = torch.randint(2, _VOCAB_SIZE, (train_generation.VAL_BATCH_SIZE, _SEQ_LEN))
     train_generation.compute_perplexity(model, [(batch, None, None)], _DEVICE, _VOCAB_SIZE)
-    peak = peak_memory_mib(_DEVICE)
-    total = torch.cuda.get_device_properties(_DEVICE).total_memory / 2**20
-    print(f"\npeak GPU memory: {peak:.0f} of {total:.0f} MiB")
-    assert peak < 0.8 * total
+    _check_peak(name)
+
+
+@pytest.mark.skipif(_DEVICE != "cuda", reason="peak memory is only measured on CUDA")
+def test_largest_recall_model_fits_in_memory(clean_gpu):
+    model, _ = train_recall.build_model("bank64+steps2", max_len=train_recall.MAX_LEN)
+    model = model.to(_DEVICE).train()
+    optimizer = torch.optim.AdamW(model.parameters())
+    tokens, is_answer = train_recall.make_batch(_TRAIN_BATCH, max(train_recall.PAIR_COUNTS),
+                                                torch.Generator().manual_seed(0))
+    for _ in range(2):
+        optimizer.zero_grad()
+        train_recall.backward(model, tokens.to(_DEVICE), is_answer.to(_DEVICE))
+        optimizer.step()
+    _check_peak("bank64+steps2 recall")

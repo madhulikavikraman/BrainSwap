@@ -1,10 +1,13 @@
 """
-CPU smoke test on tiny synthetic data. Must pass (and finish in < 15 min) before any real run.
+CPU smoke test on tiny synthetic data. Must pass before any real run, and the tested stage (not the
+stages it needs) must finish in < 15 min.
 
     python scripts/smoke.py --stage 0          # setup: unit tests + every Phase 1 script end to end
     python scripts/smoke.py --stage 0 --keep   # keep the temp folder to inspect outputs
+    python scripts/smoke.py --stage 5          # tiny versions of the stages it needs, then Stage 5
+    python scripts/smoke.py --stage 7          # the whole project: Stages 1-7
 
-Each later stage adds its own block here. The numbers produced mean nothing; the smoke test
+Stages 2-7 train in parallel shards to save time. The numbers produced mean nothing; the smoke test
 only shows that every script runs, finds its inputs and writes its outputs.
 """
 import argparse
@@ -27,6 +30,7 @@ BUDGET_S = 15 * 60
 class Smoke:
     def __init__(self, work):
         self.work, self.t0, self.rows = work, time.time(), []
+        self.budget_start = self.t0   # later stages reset this after the stages they need
 
     def run(self, label, cmd, cwd=None, expect=None):
         t = time.time()
@@ -67,10 +71,10 @@ def stage0(s: Smoke):
            "--seeds", "27", "--per_class_sizes", "10", "--output", os.path.join(w, "results", "lowdata-test-tiny.json")],
           expect=[os.path.join(w, "results", "lowdata-test-tiny.json")])
     base_dir = glob.glob(os.path.join(res_cls, "lowdata-baseline-n10-seed27-*"))[0]
-    s.run("lowdata_controls.py: kNN + Hopfield readout",
+    s.run("lowdata_controls.py: kNN, soft lookup, TF-IDF",
           [PY, "src/lowdata_controls.py", "--baseline_dir", base_dir, "--seed", "27", "--per_class", "10",
            "--data_dir", data + "/", "--results_base", os.path.join(w, "results", "controls-tiny") + "/"],
-          expect=[os.path.join(w, "results", "controls-tiny", "*", "controls_val.json")])
+          expect=[os.path.join(w, "results", "controls-tiny", "*", "summary.json")])
     import registry as R
     for v in ("attn", "bank0", "bank64+beta"):
         s.run(f"train_generation.py: {v}, 1 epoch",
@@ -97,17 +101,107 @@ def stage0(s: Smoke):
     s.run("gen_names.py --check", [PY, "scripts/gen_names.py", "--check"])
 
 
+SHARDS = 4
+# earlier stages whose runs each stage reads
+NEEDS = {2: (1,), 3: (1, 2), 4: (), 5: (1, 2, 4), 6: (), 7: (1, 2, 3, 4, 5, 6)}
+
+
+def _write_paths(w):
+    cfg = os.path.join(w, "paths.yaml")
+    with open(cfg, "w") as f:
+        dirs = {"data_dir": "data", "results_dir": "results", "logs_dir": "logs",
+                "hf_cache": "hf_cache", "final_results_dir": "final-results"}
+        f.write("".join(f"{k}: {os.path.join(w, v)}\n" for k, v in dirs.items()))
+    return cfg
+
+
+def _make_all_data(w):
+    import prepare_data
+    from make_tiny_data import make
+    data = lambda name: os.path.join(w, "data", name)
+    for ds, classes in (("banking77", 6), ("20ng", 4), ("agnews", 4), ("clinc150", 5),
+                        ("sst2", 2), ("imdb", 2)):
+        make(data(ds), num_classes=classes, per_class_train=40)
+    prepare_data.derive_imdb_bytes(data("imdb"), data("imdb-bytes"))
+    prepare_data.derive_banking77_seen(data("banking77"), data("banking77-seen"), num_unseen=2)
+
+
+def _run_shards(s, stage, cfg):
+    """Train one stage's runs in parallel, one CPU thread per shard."""
+    t = time.time()
+    env = {**os.environ, "OMP_NUM_THREADS": "1", "CUDA_VISIBLE_DEVICES": ""}
+    ok = True
+    for part in ("cls", "gen", "recall"):
+        procs = [subprocess.Popen(
+            [PY, "scripts/run_all.py", "--stage", str(stage), "--paths", cfg, "--device", "cpu",
+             "--smoke", "--part", part, "--shard", f"{k}/{SHARDS}"], cwd=ROOT, env=env,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            for k in range(1, SHARDS + 1)]
+        for p in procs:
+            out, _ = p.communicate()
+            if p.returncode:
+                ok = False
+                print(out[-2000:])
+    label = f"stage {stage}: training runs in {SHARDS} shards"
+    s.rows.append((label, ok, time.time() - t))
+    print(f"[{'PASS' if ok else 'FAIL'}] {label:55s} {time.time() - t:6.1f}s", flush=True)
+    if not ok:
+        raise SystemExit(f"smoke failed at: {label}")
+
+
+def later_stage(s: Smoke, stage: int):
+    import stage_jobs
+    from paths import load_paths
+    cfg = _write_paths(s.work)
+    _make_all_data(s.work)
+    P = load_paths(cfg)
+    for n in (*NEEDS[stage], stage):
+        s.budget_start = time.time()
+        jobs = stage_jobs.jobs_for(n, P, "cpu", smoke=True)
+        cmd = [PY, "scripts/run_all.py", "--stage", str(n), "--paths", cfg, "--device", "cpu", "--smoke"]
+        if n == 4:
+            _check_stage4_waits(s, cmd, P)
+        if any(j.part in stage_jobs.TRAIN_PARTS for j in jobs):
+            _run_shards(s, n, cfg)
+        s.run(f"stage {n}: everything else", cmd, expect=[j.run_dir for j in jobs if j.run_dir])
+    out = s.run(f"stage {stage} again: finished work is skipped", cmd)
+    repeatable = sum(j.run_dir is not None for j in jobs)
+    if out.stdout.count("skip (done)") != repeatable:
+        raise SystemExit(f"expected {repeatable} skips:\n{out.stdout[-2000:]}")
+    if stage == 7:
+        _check_final_results(P)
+
+
+def _check_stage4_waits(s, cmd, P):
+    """Stage 4 training waits for its two checks; then this runs them."""
+    out = s.run("stage 4: training waits for the checks", cmd + ["--part", "cls"])
+    if "run  " in out.stdout or glob.glob(P.results("lowdata-agnews", "*")):
+        raise SystemExit("Stage 4 training started before the learning check passed")
+    s.run("stage 4: learning check", cmd + ["--part", "check"])
+    s.run("stage 4: AG News check", cmd + ["--dataset", "agnews"],
+          expect=[P.results("stage4", "lowdata-test-agnews.json")])
+
+
+def _check_final_results(P):
+    import results_analysis
+    pending = [(task, c["label"]) for task, report in results_analysis.analyse(P).items()
+               # CPUs have no peak-memory counter, so S3's memory slopes stay pending
+               for c in report["cells"] if c["verdict"] == results_analysis.PENDING
+               and "peak memory slope" not in c["label"]]
+    if pending:
+        raise SystemExit(f"comparisons with no result: {pending}")
+    for task in results_analysis.TASKS:
+        if not os.path.exists(P.final_results(f"{task}.png")):
+            raise SystemExit(f"no figure for {task}")
+
+
 def stage1(s: Smoke):
     """run_all.py end to end on tiny data: train all 73 runs, score, compare, skip, guard."""
     from make_tiny_data import make
     w = s.work
     for ds, nc in (("banking77", 6), ("20ng", 4)):
         make(os.path.join(w, "data", ds), num_classes=nc, per_class_train=30)
-    cfg = os.path.join(w, "paths.yaml")
-    with open(cfg, "w") as f:
-        dirs = {"data_dir": "data", "results_dir": "results", "logs_dir": "logs",
-                "hf_cache": "hf_cache", "final_results_dir": "final-results"}
-        f.write("".join(f"{k}: {os.path.join(w, v)}\n" for k, v in dirs.items()))
+    cfg = _write_paths(w)
     ra = [PY, "scripts/run_all.py", "--stage", "1", "--paths", cfg, "--device", "cpu", "--smoke"]
     s.run("run_all --list (77 jobs)", ra + ["--list"])
     s.run("run_all cls, shard 1/2 (half the classification runs)", ra + ["--part", "cls", "--shard", "1/2"])
@@ -143,7 +237,7 @@ def stage1(s: Smoke):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", type=int, default=0, choices=[0, 1])
+    ap.add_argument("--stage", type=int, default=0, choices=range(8))
     ap.add_argument("--keep", action="store_true")
     a = ap.parse_args()
     sys.path.insert(0, SRC)
@@ -151,14 +245,17 @@ def main():
     work = tempfile.mkdtemp(prefix="brainswap-smoke-")
     s = Smoke(work)
     try:
-        {0: stage0, 1: stage1}[a.stage](s)
+        if a.stage in NEEDS:
+            later_stage(s, a.stage)
+        else:
+            {0: stage0, 1: stage1}[a.stage](s)
     finally:
-        total = time.time() - s.t0
+        total, timed = time.time() - s.t0, time.time() - s.budget_start
         print(f"\n{sum(ok for _, ok, _ in s.rows)}/{len(s.rows)} steps passed in {total:.0f}s "
-              f"(budget {BUDGET_S}s); work dir {work}{'' if a.keep else ' (deleted)'}")
+              f"({timed:.0f}s of it counts towards the {BUDGET_S}s budget); work dir {work}{'' if a.keep else ' (deleted)'}")
         if not a.keep:
             shutil.rmtree(work, ignore_errors=True)
-    if total > BUDGET_S:
+    if timed > BUDGET_S:
         raise SystemExit("smoke test exceeded the 15-minute budget")
 
 

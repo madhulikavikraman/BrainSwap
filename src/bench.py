@@ -28,6 +28,7 @@ import time
 import torch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ckpt  # noqa: E402
 import registry as R  # noqa: E402
 from device import add_device_arg, get_device, peak_memory_mib, reset_peak_memory, sync  # noqa: E402
 from model import count_params  # noqa: E402
@@ -63,11 +64,13 @@ def bench_variant(name: str, vocab_size: int, num_classes=None, device="cpu",
                   seed: int = 27, **arch) -> dict:
     device = torch.device(device)
     torch.manual_seed(seed)
+    classifier = num_classes is not None
     model = R.build(name, vocab_size=vocab_size, num_classes=num_classes, **arch).to(device)
     if R.get(name).needs_memory:
         R.fill_random_memory(model, name, per_class * num_classes, num_classes,
                              embed_dim=arch.get("embed_dim", R.DEFAULT_ARCH["embed_dim"]))
-    batch = R.example_batch(name, batch_size, seq_len, vocab_size, device=device)
+    batch = R.example_batch(name, batch_size, seq_len, vocab_size, device=device,
+                            classifier=classifier)
     n_batches = max(1, math.ceil(n_examples / batch_size))
     reset_peak_memory(device)
     times = time_passes(model, batch, n_batches, device, warmup, reps)
@@ -88,9 +91,17 @@ def bench_variant(name: str, vocab_size: int, num_classes=None, device="cpu",
     }
 
 
+def count_outputs(family, num_classes):
+    """Next-word models have no classes; this also decides which recurrent model is built."""
+    if family == "cls" and num_classes is None:
+        raise ValueError("--family cls needs --num_classes")
+    return num_classes if family == "cls" else None
+
+
 def bench_table(family: str, out_csv: str = None, variants=None, **kw):
+    kw["num_classes"] = count_outputs(family, kw.get("num_classes"))
     rows = []
-    for name in (variants or R.names(family)):
+    for name in (variants or R.names(family) + R.names("rnn")):
         r = bench_variant(name, **kw)
         print(f"  {name:15s} params={r['n_params']:>11,}  {r['examples_per_s']:9.1f} ex/s  "
               f"peak={r['peak_mem_mib']}  [{r['device_name']}]", flush=True)
@@ -99,7 +110,7 @@ def bench_table(family: str, out_csv: str = None, variants=None, **kw):
         raise RuntimeError("benchmark rows ran on different devices; refuse to tabulate")
     if out_csv:
         os.makedirs(os.path.dirname(out_csv) or ".", exist_ok=True)
-        with open(out_csv, "w", newline="") as f:
+        with ckpt.atomic_open(out_csv, newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
             w.writeheader()
             for r in rows:

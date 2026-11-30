@@ -25,8 +25,9 @@ def test_split_sizes_and_manifest(ds):
         t, l, _ = load_split(d, s)
         assert content_hash(t, l) == man["splits"][s]["content_sha256"]
     # splits are disjoint (ids index the original train file for train/val)
-    tr, va = set(load_split(d, "train")[2]), set(load_split(d, "val")[2])
-    assert not (tr & va)
+    if ds != "clinc150":                                # official files number their own rows
+        tr, va = set(load_split(d, "train")[2]), set(load_split(d, "val")[2])
+        assert not (tr & va)
 
 
 def test_banking77_source_is_the_one_phase1_used():

@@ -116,7 +116,7 @@ def _train_few_steps(model, name, ds, steps=4):
     opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
     model.train()
     for s in range(steps):
-        if R.get(name).family == "cls":
+        if R.get(name).family in ("cls", "rnn"):
             if R.get(name).needs_memory:
                 refresh_memory(model, ds, "cpu")
             idx = torch.arange(s * 8, s * 8 + 8) % len(ds)
@@ -131,7 +131,7 @@ def _train_few_steps(model, name, ds, steps=4):
     return loss.item()
 
 
-@pytest.mark.parametrize("name", R.names("cls") + R.names("gen"))
+@pytest.mark.parametrize("name", R.names("cls") + R.names("gen") + R.names("rnn"))
 def test_round_trip_train_save_load_test(name, tmp_path):
     from train_lowdata import refresh_memory
     ds = _tiny_cls_data()
@@ -150,19 +150,19 @@ def test_round_trip_train_save_load_test(name, tmp_path):
         refresh_memory(m, ds, "cpu"); refresh_memory(m2, ds, "cpu")
     tok, pad, _ = ds.tensors
     with torch.no_grad():
-        out1 = m(tok, pad) if R.get(name).family == "cls" else m(tok[:, :-1])
-        out2 = m2(tok, pad) if R.get(name).family == "cls" else m2(tok[:, :-1])
+        out1 = m(tok, pad) if R.get(name).family != "gen" else m(tok[:, :-1])
+        out2 = m2(tok, pad) if R.get(name).family != "gen" else m2(tok[:, :-1])
     assert torch.equal(out1, out2)
     assert R.count_params(name, vocab_size=V, num_classes=C, **TINY) == sum(
         p.numel() for p in m2.parameters() if p.requires_grad)
 
 
-@pytest.mark.parametrize("name", R.names("cls") + R.names("gen"))
+@pytest.mark.parametrize("name", R.names("cls") + R.names("gen") + R.names("rnn"))
 def test_example_batch_and_random_memory_run(name):
     torch.manual_seed(0)
     m = R.build(name, vocab_size=V, num_classes=C, **TINY).eval()
     R.fill_random_memory(m, name, memory_size=2 * C, num_classes=C, embed_dim=TINY["embed_dim"])
-    b = R.example_batch(name, 3, TINY["max_len"], V)
+    b = R.example_batch(name, 3, TINY["max_len"], V, classifier=True)
     with torch.no_grad():
         out = R.forward(m, b)
     assert out.shape[0] == 3 and torch.isfinite(out).all()

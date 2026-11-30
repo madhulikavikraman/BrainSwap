@@ -27,8 +27,8 @@
       "origin": "phase1/code_update/generation_test.py",
       "origin_sha256": "493749ea91c80b5c18e821c636a12783b1d095e1082d49f3c68a597080ad0916",
       "stage0_sha256": "493749ea91c80b5c18e821c636a12783b1d095e1082d49f3c68a597080ad0916",
-      "status": "modified: stage1: device, run tag, exact resume, run metadata, registry, test-set statistics (training behaviour verified identical to Phase 1 in tests/test_resume.py)",
-      "current_sha256": "2400822f3a31a3d90cc14562ee5e3626dd00ffef8767032534ba16d9693c9441"
+      "status": "modified: supports the recurrent models, new datasets and test scoring; see PLAN.md",
+      "current_sha256": "3cc1a14ccb7647cae383a820c11a680222a4cdbd1fc9acee40731ae255e7fd4b"
     },
     {
       "file": "src/hopfield_layers.py",
@@ -42,7 +42,8 @@
       "origin": "phase1/code/lowdata_controls.py",
       "origin_sha256": "524aa3a5639ba60a93a1f3631f85655b9cc02382072f58d36457b4476d9b8bc5",
       "stage0_sha256": "524aa3a5639ba60a93a1f3631f85655b9cc02382072f58d36457b4476d9b8bc5",
-      "status": "unmodified"
+      "status": "modified: supports the recurrent models, new datasets and test scoring; see PLAN.md",
+      "current_sha256": "67e5a65c477ac1984cc2f58a5d268440d643eaa8ffc63cf085e14765aaaf859d"
     },
     {
       "file": "src/lowdata_subsets.py",
@@ -56,8 +57,8 @@
       "origin": "phase1/code/lowdata_test.py",
       "origin_sha256": "e85ad560595d46f64abd28fe7e6347c3d0045c259c0a6add766b92cd002ee760",
       "stage0_sha256": "e85ad560595d46f64abd28fe7e6347c3d0045c259c0a6add766b92cd002ee760",
-      "status": "modified: stage1: device, run tag, exact resume, run metadata, registry, test-set statistics (training behaviour verified identical to Phase 1 in tests/test_resume.py)",
-      "current_sha256": "bc9fede4da7bcba3bc4c82d55d8883fa7efae3363faee28d1362af92b4727dc3"
+      "status": "modified: supports the recurrent models, new datasets and test scoring; see PLAN.md",
+      "current_sha256": "ccc33b21df21e0144c9a7614aa92f7e0b8a711475b909f0f9aa592ec825905b1"
     },
     {
       "file": "src/model.py",
@@ -85,16 +86,16 @@
       "origin": "phase1/code_update/train_generation.py",
       "origin_sha256": "2097a88a386e3050f33d2069cb4e6a4e9fed31e73aeb8ade1606c7fb1127a872",
       "stage0_sha256": "2097a88a386e3050f33d2069cb4e6a4e9fed31e73aeb8ade1606c7fb1127a872",
-      "status": "modified: stage1: device, run tag, exact resume, run metadata, registry, test-set statistics (training behaviour verified identical to Phase 1 in tests/test_resume.py); resume checkpoints load on CPU, validation batch 64",
-      "current_sha256": "5f85c3ec99cb3e279a350b2e290e5e626262fa02888599b0fb587b5928805fbe"
+      "status": "modified: supports the recurrent models, new datasets and test scoring; see PLAN.md",
+      "current_sha256": "97f2e05fd90af3271fb5dcd4186882fd78ba39f3676f0facb83ed30e5a20243f"
     },
     {
       "file": "src/train_lowdata.py",
       "origin": "phase1/code/train_lowdata.py",
       "origin_sha256": "7b40db6907eb0cc3cf8eba836aeb30d596f7ca33475bf214d15b9a3373d330c8",
       "stage0_sha256": "7b40db6907eb0cc3cf8eba836aeb30d596f7ca33475bf214d15b9a3373d330c8",
-      "status": "modified: stage1: device, run tag, exact resume, run metadata, registry, test-set statistics (training behaviour verified identical to Phase 1 in tests/test_resume.py); resume checkpoints load on CPU",
-      "current_sha256": "bfd1559a9797201d83398ce0b34f3bf5eb5cd53e28c123bb191a401fb5750ba4"
+      "status": "modified: supports the recurrent models, new datasets and test scoring; see PLAN.md",
+      "current_sha256": "581a413cd5313e62c51f9e1ce6c1c7c266badaac1e107d6796e669f978f3a35e"
     },
     {
       "file": "tests/test_bank_zero.py",

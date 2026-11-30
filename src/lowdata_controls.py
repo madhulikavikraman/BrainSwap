@@ -1,171 +1,129 @@
 """
-Post-hoc controls for Track A (no extra training required).
+Low-label controls that need no neural training (H1, S1), tuned on validation, scored on test.
 
-Loads the baseline checkpoint, extracts embeddings, and runs:
-  knn           – cosine kNN (k chosen on val from {1,3,5,10,20})
-  hopfield_ro   – softmax(β * cosine) readout (β chosen on val)
+  knn               cosine nearest neighbours on frozen transformer features (k picked on val)
+  hopfield_readout  softmax(beta * cosine) vote over the same features (beta picked on val)
+  tfidf_lr          TF-IDF word features + logistic regression (scikit-learn defaults)
 
-Usage:
-    python src/lowdata_controls.py \\
-        --baseline_dir results/lowdata-baseline-n25-seed27-<jobid>/ \\
-        --seed 27 --per_class 25 \\
-        --data_dir data/ --results_base results/
+All three use the same labeled subset as the transformer run they are paired with.
 
-Outputs results/lowdata-controls-n25-seed27-<jobid>/summary.json
+    python src/lowdata_controls.py --baseline_dir results/lowdata-20ng/lowdata-baseline-n25-seed27-p2 \\
+        --seed 27 --per_class 25 --data_dir data/20ng/ --results_base results/controls-20ng/
+
+Writes controls-n<size>-seed<seed>-<tag>/summary.json and test_predictions.npz.
 """
 import argparse
 import json
-import math
 import os
 import sys
 
+import numpy as np
 import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-sys.path.insert(0, os.path.dirname(__file__))
-from data_pipeline import NewsgroupDataset, load_split, load_vocab, load_config
-from model import TransformerEncoder, count_params
-from lowdata_subsets import make_nested_subsets, make_val_subset
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ckpt  # noqa: E402
+import lowdata_test  # noqa: E402
+import metrics  # noqa: E402
+import text_data  # noqa: E402
+from data_pipeline import load_config, load_split, load_vocab  # noqa: E402
+from device import add_device_arg, get_device  # noqa: E402
+from lowdata_subsets import make_val_subset  # noqa: E402
+from train_lowdata import VAL_PER_CLASS, labeled_subset  # noqa: E402
 
-VAL_PER_CLASS = 200
+K_OPTIONS = (1, 3, 5, 10, 20)
+BETA_OPTIONS = (0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0)
 
 
-def _extract_embeddings(model, ds, device, batch_size=256):
-    loader = DataLoader(ds, batch_size=batch_size, shuffle=False)
-    embs, labels_list = [], []
+@torch.no_grad()
+def extract_embeddings(model, dataset, device, batch_size=256):
+    """Pooled features and labels, on CPU."""
+    features, labels = [], []
     model.eval()
-    with torch.no_grad():
-        for tokens, pad_mask, labels in loader:
-            tokens, pad_mask = tokens.to(device), pad_mask.to(device)
-            z = model.encode(tokens, pad_mask)
-            embs.append(z.cpu())
-            labels_list.append(labels)
-    return torch.cat(embs, 0), torch.cat(labels_list, 0)
+    for tokens, pad_mask, y in DataLoader(dataset, batch_size=batch_size, shuffle=False):
+        features.append(model.get_embeddings(tokens.to(device), pad_mask.to(device)).cpu())
+        labels.append(y)
+    return torch.cat(features), torch.cat(labels)
 
 
-def _cosine_sim(q: torch.Tensor, k: torch.Tensor) -> torch.Tensor:
-    """(Q, d) and (N, d) → (Q, N) cosine similarity matrix."""
-    q_n = F.normalize(q, dim=-1)
-    k_n = F.normalize(k, dim=-1)
-    return q_n @ k_n.T
+def cosine_similarity(queries, memory):
+    """(Q, d) and (N, d) -> (Q, N)."""
+    return F.normalize(queries, dim=-1) @ F.normalize(memory, dim=-1).T
 
 
 def knn_predict(train_emb, train_lbl, query_emb, num_classes, k):
-    """Similarity-weighted vote; returns predicted labels (Q,)."""
-    sim = _cosine_sim(query_emb, train_emb)   # (Q, N)
-    topk_sim, topk_idx = sim.topk(k, dim=-1)  # (Q, k)
-    # Weighted vote
-    topk_lbl = train_lbl[topk_idx]            # (Q, k)
-    votes = torch.zeros(query_emb.shape[0], num_classes)
-    for q in range(query_emb.shape[0]):
-        for i in range(k):
-            votes[q, topk_lbl[q, i]] += topk_sim[q, i].item()
-    return votes.argmax(-1)
+    """Similarity-weighted vote of the k most similar labeled examples."""
+    top_sim, top_idx = cosine_similarity(query_emb, train_emb).topk(min(k, len(train_emb)), dim=-1)
+    votes = torch.zeros(len(query_emb), num_classes)
+    return votes.scatter_add_(1, train_lbl[top_idx], top_sim).argmax(-1)
 
 
 def hopfield_readout_predict(train_emb, train_lbl, query_emb, num_classes, beta):
-    """softmax(β * cosine) over one-hot memory labels."""
-    sim = _cosine_sim(query_emb, train_emb)   # (Q, N)
-    w = torch.softmax(beta * sim, dim=-1)     # (Q, N)
-    one_hot = F.one_hot(train_lbl, num_classes).float()  # (N, C)
-    logits = w @ one_hot                      # (Q, C)
-    return logits.argmax(-1)
+    """softmax(beta * cosine) vote over every labeled example."""
+    weights = torch.softmax(beta * cosine_similarity(query_emb, train_emb), dim=-1)
+    return (weights @ F.one_hot(train_lbl, num_classes).float()).argmax(-1)
 
 
-def accuracy(pred, true):
-    return (pred == true).float().mean().item()
+def pick(options, score):
+    """The option with the best validation score; the first one wins ties."""
+    scores = [score(option) for option in options]
+    best = max(range(len(options)), key=lambda i: scores[i])
+    return options[best], scores[best]
 
 
-def run_controls(
-    baseline_dir: str,
-    seed: int,
-    per_class: int,
-    data_dir: str,
-    results_base: str,
-):
-    job_id = os.environ.get("SLURM_JOB_ID", "local")
-    run_dir = os.path.join(
-        results_base,
-        f"lowdata-controls-n{per_class}-seed{seed}-{job_id}"
-    )
+def tfidf_predict(train_texts, train_labels, *query_texts):
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    vectorizer = TfidfVectorizer()
+    model = LogisticRegression(max_iter=1000)
+    model.fit(vectorizer.fit_transform(train_texts), train_labels)
+    return [model.predict(vectorizer.transform(texts)) for texts in query_texts]
+
+
+def run_controls(baseline_dir, seed, per_class, data_dir, results_base, device, run_tag):
+    run_dir = os.path.join(results_base, f"controls-n{per_class}-seed{seed}-{run_tag}")
     os.makedirs(run_dir, exist_ok=True)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-    vocab = load_vocab(data_dir)
-    dcfg = load_config(data_dir)
+    vocab, dcfg = load_vocab(data_dir), load_config(data_dir)
     num_classes = dcfg["num_classes"]
+    model, cfg, sha = lowdata_test.load_run(baseline_dir, data_dir, device)
+    if (cfg["variant"], cfg["seed"], cfg["per_class"]) != ("baseline", seed, per_class):
+        raise ValueError(f"{baseline_dir} is not the transformer for seed {seed}, n={per_class}")
 
-    train_texts, train_labels, train_ids = load_split(data_dir, "train")
-    val_texts, val_labels, val_ids = load_split(data_dir, "val")
+    texts, labels = {}, {}
+    texts["train"], labels["train"] = labeled_subset(*load_split(data_dir, "train"), per_class, seed)
+    texts["val"], labels["val"], _ = make_val_subset(*load_split(data_dir, "val"),
+                                                     per_class=VAL_PER_CLASS)
+    texts["test"], labels["test"], _ = load_split(data_dir, "test")
+    emb, lbl = {}, {}
+    for split in texts:
+        dataset = text_data.make_dataset(texts[split], labels[split], vocab, dcfg,
+                                         lowdata_test.run_max_len(cfg))
+        emb[split], lbl[split] = extract_embeddings(model, dataset, device)
 
-    # Labeled subset (same as the training run)
-    sizes_needed = [s for s in [10, 25, 100, 200] if s <= per_class]
-    if per_class not in sizes_needed:
-        sizes_needed.append(per_class)
-    subsets = make_nested_subsets(
-        train_texts, train_labels, train_ids,
-        per_class_sizes=sizes_needed, seed=seed,
-    )
-    sub_texts, sub_labels, _ = subsets[per_class]
+    results, predictions = {}, {}
+    for name, predict, options, setting in (
+            ("knn", knn_predict, K_OPTIONS, "k"),
+            ("hopfield_readout", hopfield_readout_predict, BETA_OPTIONS, "beta")):
+        def run(split, option):
+            return predict(emb["train"], lbl["train"], emb[split], num_classes, option)
+        best, val_acc = pick(options, lambda o: metrics.accuracy(lbl["val"], run("val", o)))
+        predictions[name] = run("test", best).numpy()
+        results[name] = {setting: best, "val_acc": val_acc}
+    val_pred, predictions["tfidf_lr"] = tfidf_predict(
+        texts["train"], labels["train"], texts["val"], texts["test"])
+    results["tfidf_lr"] = {"val_acc": metrics.accuracy(labels["val"], val_pred)}
 
-    val_sub_texts, val_sub_labels, _ = make_val_subset(
-        val_texts, val_labels, val_ids, per_class=VAL_PER_CLASS
-    )
-
-    # Load baseline encoder
-    torch.manual_seed(seed)
-    encoder = TransformerEncoder(
-        vocab_size=len(vocab), embed_dim=256, num_heads=4,
-        num_layers=4, ffn_dim=1024, max_len=128, dropout=0.1,
-        num_classes=num_classes,
-    ).to(device)
-    ckpt = os.path.join(baseline_dir, "best.pt")
-    state = torch.load(ckpt, map_location=device)
-    # Baseline checkpoint is saved from BaselineClassifier; strip "encoder." prefix
-    enc_state = {k.removeprefix("encoder."): v for k, v in state.items()
-                 if k.startswith("encoder.")}
-    encoder.load_state_dict(enc_state)
-    encoder.eval()
-
-    subset_ds = NewsgroupDataset(sub_texts, sub_labels, vocab)
-    val_ds = NewsgroupDataset(val_sub_texts, val_sub_labels, vocab)
-
-    print(f"Extracting embeddings …")
-    train_emb, train_lbl = _extract_embeddings(encoder, subset_ds, device)
-    val_emb, val_lbl = _extract_embeddings(encoder, val_ds, device)
-
-    results = {}
-
-    # ── kNN ──────────────────────────────────────────────────────────────────
-    K_OPTIONS = [1, 3, 5, 10, 20]
-    best_k, best_k_acc = None, -1.0
-    for k in K_OPTIONS:
-        k_eff = min(k, len(train_emb))
-        pred = knn_predict(train_emb, train_lbl, val_emb, num_classes, k_eff)
-        acc = accuracy(pred, val_lbl)
-        if acc > best_k_acc:
-            best_k_acc, best_k = acc, k_eff
-    results["knn"] = {"best_k": best_k, "val_acc": best_k_acc}
-    print(f"kNN best k={best_k}, val_acc={best_k_acc:.4f}")
-
-    # ── Hopfield readout ──────────────────────────────────────────────────────
-    BETA_OPTIONS = [0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0]
-    best_beta, best_beta_acc = None, -1.0
-    for beta in BETA_OPTIONS:
-        pred = hopfield_readout_predict(train_emb, train_lbl, val_emb, num_classes, beta)
-        acc = accuracy(pred, val_lbl)
-        if acc > best_beta_acc:
-            best_beta_acc, best_beta = acc, beta
-    results["hopfield_readout"] = {"best_beta": best_beta, "val_acc": best_beta_acc}
-    print(f"Hopfield readout best beta={best_beta}, val_acc={best_beta_acc:.4f}")
-
-    # Save
-    with open(os.path.join(run_dir, "controls_val.json"), "w") as f:
-        json.dump({"seed": seed, "per_class": per_class,
-                   "baseline_dir": baseline_dir, **results}, f, indent=2)
-
-    print(f"Controls done. Results in {run_dir}")
+    truth = np.asarray(labels["test"])
+    for name, predicted in predictions.items():
+        results[name].update(acc=metrics.accuracy(truth, predicted),
+                             macro_f1=metrics.macro_f1(truth, predicted, num_classes=num_classes))
+        print(f"  {name}: {results[name]}", flush=True)
+    np.savez_compressed(os.path.join(run_dir, "test_predictions.npz"), labels=truth, **predictions)
+    with ckpt.atomic_open(os.path.join(run_dir, "summary.json")) as f:
+        json.dump({"seed": seed, "per_class": per_class, "baseline_dir": baseline_dir,
+                   "baseline_sha256": sha, "device_name": cfg.get("device_name"),
+                   "split": "test", "controls": results}, f, indent=2)
     return results
 
 
@@ -176,11 +134,11 @@ def main():
     ap.add_argument("--per_class", type=int, default=25)
     ap.add_argument("--data_dir", default="data/")
     ap.add_argument("--results_base", default="results/")
-    args = ap.parse_args()
-    run_controls(
-        args.baseline_dir, args.seed, args.per_class,
-        args.data_dir, args.results_base,
-    )
+    ap.add_argument("--run_tag", default="local")
+    add_device_arg(ap)
+    a = ap.parse_args()
+    run_controls(a.baseline_dir, a.seed, a.per_class, a.data_dir, a.results_base,
+                 get_device(a.device), a.run_tag)
 
 
 if __name__ == "__main__":

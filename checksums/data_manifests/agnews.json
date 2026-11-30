@@ -1,0 +1,46 @@
+{
+  "dataset": "agnews",
+  "source": "csv",
+  "source_info": {
+    "raw_url": "https://raw.githubusercontent.com/mhjabreel/CharCnn_Keras/master/data/ag_news_csv/{}.csv",
+    "raw_sha256": {
+      "train": "76a0a2d2f92b286371fe4d4044640910a04a803fdd2538e0f3f29a5c6f6b672e",
+      "test": "521465c2428ed7f02f8d6db6ffdd4b5447c1c701962353eb2c40d548c3c85699"
+    }
+  },
+  "split_seed": 544,
+  "num_classes": 4,
+  "classes_sha256": "52f60fe2bd45b056e1a71dab082ef52ad5cbc93016f018b6d85794d6284c394b",
+  "vocab_size": 20000,
+  "vocab_sha256": "9c833334a6ff29b9ffaddc374f1a463cb2b0593dc6461ce581a4615baf001e63",
+  "splits": {
+    "train": {
+      "n": 108000,
+      "content_sha256": "9dd84690cc6ba2375a38b1f971af9151c17e6921667cf773291238e91ac6b744",
+      "ids_sha256": "e75766b9542eb9cda3024a8399d277b00fba33fe6b2e8c7b16282289a3e8cbc2"
+    },
+    "val": {
+      "n": 12000,
+      "content_sha256": "4cdf68dc5fb2304959b4dbf683828bb63d0530f97e483094ea45ea2baa682db4",
+      "ids_sha256": "18567e5cdad8db4fb099192f6735915565158153c5b8c3f5203ee549a5cbfe10"
+    },
+    "test": {
+      "n": 7600,
+      "content_sha256": "d49857a5907356e275dd43db5a2076c6a7fecda83cc68d97cce1a6cf9fae578d",
+      "ids_sha256": "a5c17608b257f9226e74dd560643675c901c8f8496c8c465c023bfdf430a61b1"
+    }
+  },
+  "files_sha256": {
+    "config.json": "87cbe3ce942625af070b8ad941a676b4d9345c2d0cf6e8c18da6ea8c3482e82b",
+    "test_ids.pkl": "ea69fbaf04e4f73d69a7e8c3eb4175708c0828bd27d1027defc3b0263110874a",
+    "test_labels.pkl": "52d4466463d880ef4e7d4d80381cd291eef55ef10bc079fe6e1d90eefa1193b5",
+    "test_texts.pkl": "0b0edf4076e45241dd246f9a70a1502ec7dd792a21e89315777d886cfe62fa19",
+    "train_ids.pkl": "ecbc0be7d108862f1f893aa480840ca4a1e58811dbfa3795d3edee6a06fef2f0",
+    "train_labels.pkl": "83ac59b47796914318a94e4ff4eb8a0a3cc5b435b071c9b18ecd68133e600697",
+    "train_texts.pkl": "7176741c310a5a9c8e922a594d43bf2d81ca71fc9fa5745a62179b8c8396ecf6",
+    "val_ids.pkl": "9630febdf9fc5aebc55d8727c6a2bd0bb2f6617c93524095757fb70c857d603b",
+    "val_labels.pkl": "55043801ac4523133a3e5604d8ce626348095bd301b98eda303a560d7d67d6eb",
+    "val_texts.pkl": "107f58a23efc302e95b53bc2f2922d43b4b8a45763946b64265176f83be62254",
+    "vocab.json": "9c833334a6ff29b9ffaddc374f1a463cb2b0593dc6461ce581a4615baf001e63"
+  }
+}

@@ -6,7 +6,8 @@ Run metadata recorded in every run_config.json and printed at the top of every l
     log_header(info)                    # prints one block at the top of a log
 
 Fields: device, gpu_name (torch, cross-checked with nvidia-smi), hostname, git hash +
-dirty flag, platform, python / torch / numpy versions, Slurm job id, Colab flag, UTC time.
+dirty flag (uncommitted code or settings; results don't count), platform, python / torch /
+numpy versions, Slurm job id, Colab flag, UTC time.
 """
 import datetime as _dt
 import json
@@ -18,6 +19,7 @@ import sys
 
 import torch
 
+CODE_PATHS = ("src", "scripts", "configs", "requirements.txt")
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # git runs from here
 
 
@@ -31,7 +33,8 @@ def _run(cmd, cwd=None):
 
 def git_info(repo_dir: str = ROOT_DIR) -> dict:
     sha = _run(["git", "rev-parse", "HEAD"], cwd=repo_dir)
-    status = _run(["git", "status", "--porcelain", "--", "."], cwd=repo_dir)
+    # saved results must not mark later runs as dirty
+    status = _run(["git", "status", "--porcelain", "--", *CODE_PATHS], cwd=repo_dir)
     return {
         "git_hash": sha,
         "git_dirty": None if status is None else bool(status),
