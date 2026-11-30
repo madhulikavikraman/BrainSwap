@@ -1,8 +1,0 @@
-# USC CARC (optional). BRAINSWAP_ROOT comes from env.sh; set it there, not here.
-# Phase 1 ran from /project2/xiangren_1987/athota/brainswap-p2 (a teammate's folder):
-# read old checkpoints from there by absolute path, never write into it.
-data_dir: ${BRAINSWAP_ROOT}/data
-results_dir: ${BRAINSWAP_ROOT}/results
-final_results_dir: ${BRAINSWAP_ROOT}/final-results
-logs_dir: ${BRAINSWAP_ROOT}/logs
-hf_cache: ${BRAINSWAP_ROOT}/.hf_cache

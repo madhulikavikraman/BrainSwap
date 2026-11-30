@@ -1,7 +1,0 @@
-# Local machine (e.g. the Apple M4 laptop). Relative paths are relative to phase2/.
-# data/ and *.pt are git-ignored; results JSON/metrics are small and can be committed.
-data_dir: data
-results_dir: results
-final_results_dir: final-results
-logs_dir: logs
-hf_cache: .hf_cache
