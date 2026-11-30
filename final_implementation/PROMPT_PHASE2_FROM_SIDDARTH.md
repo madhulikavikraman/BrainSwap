@@ -1,7 +1,10 @@
 # Prompt: Phase 2, built on Siddarth's code
 
 Paste the block below into a new Claude Code session opened at `~/Desktop/CS544-NLP/BrainSwap`.
-Suggested: Opus, high effort, plan mode first, **one stage per session** ("do Stage N only, then stop").
+Suggested: **Opus 5.5, high effort**, plan mode first, **one stage per session** (add "Do Stage N only, then stop." at the end).
+- Use xhigh only for a bug it can't fix. Sonnet 5.5 (medium) is fine for small mechanical edits (README, table formatting).
+- Turn on `/fast` for speed; the model stays the same.
+- After each stage, run `/code-review high` before training anything for real.
 Answer the checklist at the bottom first and fill in the `<<...>>` slots.
 
 ```
@@ -61,8 +64,19 @@ No new mechanisms beyond: an optional k-winners-take-all FFN sparsity sweep and 
 DATA
 HF datasets: banking77, clinc_oos (plus), sst2 (GLUE), imdb, LRA text (cite source and version). Same tokenizer rules as the fact sheet (lowercase [a-z]+ / punct, digits dropped, 20k vocab from train only, pad 0 / unk 1); max_len 128 except S3. Fixed val splits (stratified 10%, seed 544) where none exist. Log split sizes and a hash per dataset.
 
-COMPUTE
-Classification: CARC CPU partition or local (Apple M4, MPS/CPU). Generation, S3 and benchmarks: CARC GPU. Never mix hardware within a paired comparison; record device, hostname and git hash in every run_config.json and at the top of every sbatch log. Classification seeds 27–29 (27–31 for baseline/hmem headline); same make_nested_subsets, budgets (cls: ≤1,500 steps, eval 50, patience 10; gen: ≤20 epochs, patience 2) and run-folder naming conventions.
+COMPUTE (one codebase, any platform)
+Primary platforms: Google Colab GPU (generation, spiking, H4, S2–S3, benchmarks) and my Mac (Apple M4, MPS/CPU; small classification runs). CARC is optional.
+- ONE codebase. Never keep platform-specific copies of training code.
+- Device auto-detect: cuda → mps → cpu, overridable with --device. Check that MPS gives the same loss as CPU on a tiny batch, and fall back to CPU for any op MPS lacks.
+- All paths come from flags or a config (configs/paths_{local,colab,carc}.yaml); nothing is hard-coded.
+- scripts/run_all.py: one launcher that loops over a stage's experiments, skips completed runs (summary.json present) and resumes partial ones.
+- Thin launchers only: notebooks/colab_runner.ipynb (clone repo, pip install, mount Drive, results/checkpoints on Drive, call run_all.py), sbatch/*.sbatch (call run_all.py), and a plain local command.
+- Resume support in EVERY training script (save model + optimizer + scheduler + RNG + step/epoch + early-stop state every eval/epoch; --resume continues exactly). Test: train N steps vs train N/2 + resume + N/2 give identical metrics on CPU.
+- Never mix hardware within a paired comparison. Record device, GPU name (nvidia-smi), hostname and git hash in every run_config.json and at the top of every log. Benchmarks: one GPU type for all models. Classification seeds 27–29 (27–31 for baseline/hmem headline); same make_nested_subsets, budgets (cls: ≤1,500 steps, eval 50, patience 10; gen: ≤20 epochs, patience 2) and run-folder naming conventions.
+
+FEEDBACK FROM THE MIDTERM (shape every output accordingly)
+1. "Not novel enough." The contribution is: WHERE brain-inspired mechanisms help and where they don't, using matched comparisons on standard tasks AND on tasks designed to need the mechanism (new information at test time, noise, recall; compute saved by sparse firing). Every result's write-up states which side of that line it falls on.
+2. "Too much jargon." Every table and figure uses plain names (e.g. "transformer", "memory of labeled examples", "learned memory slots", "spiking network", "non-spiking twin"). A NAMES.md maps code names (hpool+hmem, bank64+beta...) to plain names, and collect.py applies it automatically. RESULTS_SUMMARY.md: per task, one plain-English sentence of what was tested, one with the result, one with why (from the diagnostic), and one analogy where helpful. No undefined acronyms. Keep technical detail in an appendix section.
 
 RULES
 Test numbers only in headline tables. Never cite the old "27% better" result. Capability tasks (H2–H4, S2–S4) are labelled as targeted capability tests, reported alongside, not instead of, the standard benchmarks. Checkpoints are pickles: load only our own. Results freeze before any write-up.
@@ -71,7 +85,7 @@ VERIFY
 pytest: bank-zero 6 checks, spiking unit tests, metrics vs scipy, registry round-trip (train → save → load → test for every variant), split sizes, corruption scripts are deterministic. CPU smoke test of every stage on tiny data in under 15 minutes; run it and fix failures before writing sbatch. Run /code-review high on phase2/ before the first CARC submission.
 
 DELIVERABLES
-phase2/README.md: layout, smoke command, ordered CARC commands with job counts and estimated CPU/GPU hours per stage. At the end of each stage tell me: what passed, the exact sbatch commands, what's pending, and any checklist item still unresolved.
+phase2/README.md: layout, smoke command, and for each stage the exact Colab / local (and optional CARC) commands, with run counts and estimated GPU/CPU hours. At the end of each stage tell me: what passed, the exact sbatch commands, what's pending, and any checklist item still unresolved.
 ```
 
 ---
