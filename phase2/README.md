@@ -13,7 +13,7 @@ The comparisons are matched, and they cover two kinds of task: standard benchmar
 | Stage | What | Status |
 | --- | --- | --- |
 | 0 | Setup: code overlay, shared modules, data, tests, predictions | **done** |
-| 1 | Reproduce + test-score Phase 1 (48 classification + 3×3 generation runs, seeds 30/31) | next |
+| 1 | Reproduce + test-score Phase 1 (48 classification + 3×3 generation runs, seeds 30/31) | **code ready to run** (see below) |
 | 2 | Controls (kNN / soft lookup, TF-IDF, size-matched transformer, generation 2×2) | |
 | 3 | Diagnostics (retrieval analysis, memory ablations, slot usage) | |
 | 4 | Spiking network + non-spiking twin (rebuilt from Roshan's spec) | |
@@ -40,15 +40,19 @@ phase2/
 │   ├── metrics.py    # accuracy, macro-F1, paired-t / bootstrap intervals, Wilcoxon, verdict rule
 │   ├── bench.py      # params, examples/s (batch 64, 1 warm-up + mean of 3), peak memory
 │   ├── energy.py     # firing rates -> estimated energy (MAC 4.6 pJ / AC 0.9 pJ, Horowitz 2014)
+│   ├── ckpt.py       # exact-resume checkpoints (model, optimizer, every RNG, data position)
 │   ├── device.py     # cuda -> mps -> cpu, --device override, sync, peak memory
 │   ├── runinfo.py    # device, GPU name, hostname, git hash -> every run_config.json / log header
 │   └── paths.py      # loads configs/paths_*.yaml
 ├── scripts/
+│   ├── run_all.py        # THE launcher: skips finished runs, resumes partial ones, --shard, hardware guard
+│   ├── compare.py        # Stage 1: reproduced vs original Phase 1 runs -> REPRO_REPORT.md
 │   ├── prepare_data.py   # prepare + verify a dataset, write data_manifest.json
 │   ├── smoke.py          # CPU smoke test per stage (< 15 min)
 │   ├── make_tiny_data.py gen_names.py provenance.py
-├── tests/                # pytest: 105 checks (see "Tests")
-├── notebooks/colab_runner.ipynb   # thin launcher: clone, install, mount Drive, call scripts
+├── tests/                # pytest: 111 checks (see "Tests")
+├── notebooks/colab_runner.ipynb   # thin launcher: clone, install, mount Drive, call run_all.py
+├── sbatch/               # thin CARC launchers: submit_stage1.sh + stage1_{cls,gen,score}.sbatch
 └── provenance/           # provenance.json, reference data manifests
 ```
 
@@ -85,8 +89,9 @@ $PY phase2/scripts/prepare_data.py --dataset banking77 --paths carc
 
 ```bash
 cd phase2
-../.venv/bin/python -m pytest                    # 105 checks, ~15 s
-../.venv/bin/python scripts/smoke.py --stage 0   # every Phase 1 script end to end on tiny data, CPU, ~4 min
+../.venv/bin/python -m pytest                    # 111 checks, ~2 min
+../.venv/bin/python scripts/smoke.py --stage 0   # every script end to end on tiny data, CPU, ~5 min
+../.venv/bin/python scripts/smoke.py --stage 1   # run_all.py end to end: 73 tiny runs, scoring, skip, guard, ~5 min
 ```
 
 What `pytest` checks:
@@ -103,15 +108,71 @@ What `pytest` checks:
 - path profiles;
 - data: split sizes, and that freshly prepared data is identical to the reference manifests;
 - provenance: the read-only Phase 1 folders are unchanged;
-- `NAMES.md` is in sync with the registry, and the `PIVOTS.md` YAML parses.
+- `NAMES.md` is in sync with the registry, and the `PIVOTS.md` YAML parses;
+- resume is exact: train N steps vs train part, stop, resume and finish give identical metrics and weights, for classification (mid-pass, across a memory refresh) and generation;
+- the Phase 2 training scripts give bit-identical results to the original Phase 1 / handoff scripts on the same inputs.
+
+## Stage 1: how to run (for whoever runs it)
+
+What runs: 77 jobs. **64 classification** (Banking77 + 20 Newsgroups × 10/25 per class × seeds 27–29 × the 4 Phase 1 variants, plus seeds 30/31 for the transformer and the memory model), **9 generation** (transformer, no slots + learned sharpness, 64 slots × seeds 27–29), then **test scoring** and a **reproduction report** against Phase 1.
+
+Rules that keep the comparison fair:
+- **Pick one hardware type for all 64 classification runs, and one GPU type for all 9 generation runs.** The launcher refuses to mix (`REFUSED ...`). Classification and generation may use different hardware.
+- Never edit run folders by hand. To redo a run, delete its folder and rerun the same command.
+- Every command is **safe to stop and rerun**: finished runs are skipped, interrupted runs resume exactly from their last evaluation (classification) or epoch (generation).
+- Check progress any time: `python scripts/run_all.py --stage 1 --list` (add `--paths colab` / `--paths carc`).
+
+**Before the first real run, on the machine that will run it:**
+```bash
+python -m pytest                       # must say 111 passed (skips are fine where data is not prepared)
+python scripts/smoke.py --stage 1      # must end with 6/6 steps passed
+```
+
+### Option A: a Mac (Apple silicon)
+```bash
+cd BrainSwap && python3.12 -m venv .venv && .venv/bin/pip install -r phase2/requirements.txt
+cd phase2 && source env.sh            # sets the MPS fallback; the CARC TODOs don't matter here
+../.venv/bin/python scripts/prepare_data.py --dataset 20ng
+../.venv/bin/python scripts/prepare_data.py --dataset banking77
+../.venv/bin/python scripts/run_all.py --stage 1 --part cls --device mps   # or --device cpu (pick one, keep it)
+../.venv/bin/python scripts/run_all.py --stage 1 --part gen --device mps   # slow on a laptop; Colab is better
+../.venv/bin/python scripts/run_all.py --stage 1 --part score --device mps
+../.venv/bin/python scripts/run_all.py --stage 1 --part compare
+```
+Keep the laptop awake (`caffeinate -i ../.venv/bin/python scripts/run_all.py ...`). Classification ≈ 10 h on MPS or ≈ 21 h on CPU (M4).
+
+### Option B: Google Colab (GPU)
+Open `notebooks/colab_runner.ipynb` (File → Open notebook → GitHub, branch `phase2-implementation`), choose a GPU runtime, and run the cells in order: setup → data + tests → Stage 1 cells. Results and checkpoints go to `MyDrive/brainswap/`. Generation ≈ 1 GPU-hour; classification on GPU ≈ 3–5 GPU-hours (not measured yet; the first runs will tell).
+
+### Option C: CARC (optional)
+```bash
+# once: edit the 4 TODO lines in phase2/env.sh (BRAINSWAP_ROOT, PY, SLURM_ACCOUNT; partitions/GPU if needed)
+source phase2/env.sh && brainswap_require_carc_config
+$PY -m pip install -r phase2/requirements.txt          # if PY is a new venv
+$PY phase2/scripts/prepare_data.py --dataset 20ng --paths carc        # login node (needs internet)
+$PY phase2/scripts/prepare_data.py --dataset banking77 --paths carc
+(cd phase2 && $PY -m pytest -q && $PY scripts/smoke.py --stage 1)    # on a compute node: salloc first
+bash phase2/sbatch/submit_stage1.sh      # 16-task CPU array + 1 GPU job, then scoring after both
+```
+Run counts: 16 CPU tasks × 4 runs (≤ 6 h each, 8 CPUs), 1 GPU job (9 runs, ≈ 45 min on a P100), 1 scoring job.
+
+### Splitting work between people
+Give each person the same `n` and a different `k`: `--shard 1/2` and `--shard 2/2`. Both must use the **same hardware type** and write to the **same results folder** (e.g. a shared Drive folder). Otherwise, split by part (one person does `--part cls`, another `--part gen`).
+
+### What comes out
+- `results/stage1/lowdata-test-{banking77,20ng}.json`: test accuracy and macro-F1 per run, mean ± SD, paired differences vs the transformer with 95% intervals (paired t over seeds, and a bootstrap over test examples), and per-example predictions in `*_preds/`.
+- `results/stage1/generation-test-20ng.json`: test perplexity, perplexity without unknown-word targets, greedy unknown-word rate, and paired differences vs the transformer.
+- `results/stage1/REPRO_REPORT.md`: whether each configuration reproduces Phase 1 (validation, mean within max(SD, 1 pp) or max(SD, 2%)). Every FAIL needs an explanation before Stage 1 is accepted.
+
+Send back the whole `results/` folder (no `*.pt` needed for the report; keep checkpoints for Stages 2–3, which reuse them).
 
 ## Commands per stage
 
-Only Stage 0's commands exist yet. Later stages list what will be run and how much. Each stage fills in its exact Colab / local / CARC commands here when its code is built, and must pass its smoke test before any real run.
+Stage 0 and Stage 1 commands exist (above). Later stages list what will be run and how much. Each stage fills in its exact Colab / local / CARC commands here when its code is built, and must pass its smoke test before any real run.
 
 | Stage | Runs | Estimated compute | Basis |
 | --- | --- | --- | --- |
-| 0 | none | ~4 min CPU (smoke) | measured |
+| 0 | none | ~5 min CPU (smoke) | measured |
 | 1 | 48 classification (12 seed×size×dataset × 4 variants) + 16 extra-seed runs (seeds 30/31 × baseline/hmem × 2 sizes × 2 datasets) + 9 generation (attn, bank0+beta, bank64 × 3 seeds); test scoring of all | classification ≈ 21 h CPU or ≈ 10 h MPS on the M4 (≈ 20 / 9 min per run); generation ≈ 0.6 GPU-h (P100) | M4 timing: 0.9 s (CPU) / 0.4 s (MPS) per full-size step at batch 64, ~1,150 steps per run; Phase 1 logs: 15.8 s per epoch on P100, 10–14 epochs |
 | 2 | 12 lookup controls, 12 TF-IDF fits, 12 size-matched transformer runs, 9 generation runs (bank0, bank64+beta, bank0+mhainit × 3) | ≈ 4 h CPU (≈ 2 h MPS) + ≈ 0.6 GPU-h | as above |
 | 3 | inference-only diagnostics | < 1 h CPU | |

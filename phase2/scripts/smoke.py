@@ -98,16 +98,61 @@ def stage0(s: Smoke):
     s.run("env.sh parses (bash -n)", ["bash", "-n", "env.sh"])
 
 
+def stage1(s: Smoke):
+    """run_all.py end to end on tiny data: train all 73 runs, score, compare, skip, guard."""
+    from make_tiny_data import make
+    w = s.work
+    for ds, nc in (("banking77", 6), ("20ng", 4)):
+        make(os.path.join(w, "data", ds), num_classes=nc, per_class_train=30)
+    cfg = os.path.join(w, "paths.yaml")
+    with open(cfg, "w") as f:
+        dirs = {"data_dir": "data", "results_dir": "results", "logs_dir": "logs",
+                "hf_cache": "hf_cache", "final_results_dir": "final-results"}
+        f.write("".join(f"{k}: {os.path.join(w, v)}\n" for k, v in dirs.items()))
+    ra = [PY, "scripts/run_all.py", "--stage", "1", "--paths", cfg, "--device", "cpu", "--smoke"]
+    s.run("run_all --list (77 jobs)", ra + ["--list"])
+    s.run("run_all cls, shard 1/2 (half the classification runs)", ra + ["--part", "cls", "--shard", "1/2"])
+    s.run("run_all score before training finishes: waits, no output", ra + ["--part", "score"])
+    if glob.glob(os.path.join(w, "results", "stage1", "lowdata-test-*.json")):
+        raise SystemExit("scoring ran before training finished")
+    s.run("run_all all: rest of training, scoring, compare", ra)
+    done = glob.glob(os.path.join(w, "results", "*", "*-p2", "summary.json"))
+    if len(done) != 73:
+        raise SystemExit(f"expected 73 finished runs, found {len(done)}")
+    for f in ("lowdata-test-banking77.json", "lowdata-test-20ng.json", "generation-test-20ng.json", "REPRO_REPORT.md"):
+        if not os.path.exists(os.path.join(w, "results", "stage1", f)):
+            raise SystemExit(f"missing {f}")
+    t = json.load(open(os.path.join(w, "results", "stage1", "lowdata-test-banking77.json")))
+    hm = t["by_per_class"]["10"]["variants"]["hmem"]
+    if hm["seeds"] != [27, 28, 29, 30, 31] or "baseline" not in hm["vs"]:
+        raise SystemExit("scoring output incomplete")
+    out = s.run("run_all again: everything skipped", ra)
+    if out.stdout.count("skip (done)") != 76:      # compare always re-runs (cheap)
+        raise SystemExit(f"expected 76 skips, got {out.stdout.count('skip (done)')}")
+    # hardware guard: pretend one banking77 run was trained on another GPU, then add a new run
+    victim = glob.glob(os.path.join(w, "results", "lowdata-banking77", "*-p2"))[0]
+    c = json.load(open(os.path.join(victim, "run_config.json"))); c["device_name"] = "Tesla P100-PCIE-16GB"
+    json.dump(c, open(os.path.join(victim, "run_config.json"), "w"))
+    shutil.rmtree(glob.glob(os.path.join(w, "results", "lowdata-banking77", "lowdata-hpool-n25-seed29-p2"))[0])
+    res = subprocess.run(ra + ["--part", "cls", "--dataset", "banking77"], cwd=PHASE2, capture_output=True, text=True)
+    ok = res.returncode != 0 and "REFUSED" in res.stdout
+    s.rows.append(("run_all refuses to mix hardware in a comparison", ok, 0.0))
+    print(f"[{'PASS' if ok else 'FAIL'}] {'run_all refuses to mix hardware in a comparison':55s}", flush=True)
+    if not ok:
+        raise SystemExit(res.stdout[-2000:])
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", type=int, default=0, choices=[0])
+    ap.add_argument("--stage", type=int, default=0, choices=[0, 1])
     ap.add_argument("--keep", action="store_true")
     a = ap.parse_args()
     sys.path.insert(0, SRC)
+    sys.path.insert(0, HERE)
     work = tempfile.mkdtemp(prefix="brainswap-smoke-")
     s = Smoke(work)
     try:
-        {0: stage0}[a.stage](s)
+        {0: stage0, 1: stage1}[a.stage](s)
     finally:
         total = time.time() - s.t0
         print(f"\n{sum(ok for _, ok, _ in s.rows)}/{len(s.rows)} steps passed in {total:.0f}s "

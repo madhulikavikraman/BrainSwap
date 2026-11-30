@@ -33,9 +33,8 @@ def test_names_unique_and_plain_names_present():
 
 
 def test_phase1_variant_lists_are_in_registry():
-    import train_lowdata, lowdata_test
+    import train_lowdata
     assert set(train_lowdata.VARIANTS) <= set(R.names("cls"))
-    assert set(lowdata_test.VARIANTS) <= set(R.names("cls"))
 
 
 def test_gen_names_round_trip_through_train_generation():

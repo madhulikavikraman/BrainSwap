@@ -281,6 +281,17 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+def _data_fingerprint(data_dir):
+    """Content hashes from data_manifest.json (written by scripts/prepare_data.py), if present."""
+    p = os.path.join(data_dir, "data_manifest.json")
+    if not os.path.exists(p):
+        return None
+    m = json.load(open(p))
+    return {"source": m.get("source"),
+            "splits": {s: v["content_sha256"] for s, v in m["splits"].items()},
+            "vocab_sha256": m.get("vocab_sha256")}
+
+
 def run_variant(
     variant: str,
     per_class: int,
@@ -300,14 +311,30 @@ def run_variant(
     ffn_dim: int,
     max_len: int,
     dropout: float,
+    device: str = "auto",
+    run_tag: str = None,
+    resume: bool = False,
+    stop_after_steps: int = None,
 ):
-    job_id = os.environ.get("SLURM_JOB_ID", "local")
+    """Phase 1 training loop, unchanged in behaviour, plus device choice, run metadata and
+    exact resume. Returns the run dir, or None if stopped early by --stop_after_steps."""
+    import registry as R
+    import ckpt as CK
+    from device import get_device
+    from runinfo import collect_run_info, log_header
+
+    job_id = run_tag or os.environ.get("SLURM_JOB_ID", "local")
     run_dir = os.path.join(
         results_base,
         f"lowdata-{variant}-n{per_class}-seed{seed}-{job_id}"
     )
     os.makedirs(run_dir, exist_ok=True)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if CK.is_complete(run_dir):
+        print(f"[{variant}] already complete: {run_dir}")
+        return run_dir
+    device = get_device(device)
+    info = collect_run_info(device)
+    log_header(info)
 
     # ── data ─────────────────────────────────────────────────────────────────
     vocab = load_vocab(data_dir)
@@ -316,7 +343,6 @@ def run_variant(
 
     train_texts, train_labels, train_ids = load_split(data_dir, "train")
     val_texts, val_labels, val_ids = load_split(data_dir, "val")
-    test_texts, test_labels, _ = load_split(data_dir, "test")
 
     # Build nested subsets only up to the requested size (saves memory on large sizes)
     sizes_needed = [s for s in [10, 25, 100, 200] if s <= per_class]
@@ -343,25 +369,11 @@ def run_variant(
     )
     val_loader = DataLoader(val_ds, batch_size=256, shuffle=False)
 
-    # ── model ─────────────────────────────────────────────────────────────────
+    # ── model (registry = single source of variant constructors) ─────────────
+    arch = dict(embed_dim=embed_dim, num_heads=num_heads, num_layers=num_layers,
+                ffn_dim=ffn_dim, max_len=max_len, dropout=dropout)
     torch.manual_seed(seed)
-    base_enc = TransformerEncoder(
-        vocab_size=len(vocab), embed_dim=embed_dim, num_heads=num_heads,
-        num_layers=num_layers, ffn_dim=ffn_dim, max_len=max_len,
-        dropout=dropout, num_classes=num_classes,
-    )
-
-    if variant == "baseline":
-        model = BaselineClassifier(base_enc)
-    elif variant == "hpool":
-        model = HPoolClassifier(base_enc, num_heads, embed_dim)
-    elif variant == "hmem":
-        model = HMemClassifier(base_enc, num_heads, embed_dim, num_classes)
-    elif variant == "hpool+hmem":
-        model = HPoolMemClassifier(base_enc, num_heads, embed_dim, num_classes)
-    else:
-        raise ValueError(f"Unknown variant: {variant}")
-
+    model = R.build(variant, vocab_size=len(vocab), num_classes=num_classes, **arch)
     model = model.to(device)
     n_params = count_params(model)
 
@@ -371,43 +383,86 @@ def run_variant(
     criterion = nn.CrossEntropyLoss()
 
     # ── run config ────────────────────────────────────────────────────────────
+    cfg_path = os.path.join(run_dir, "run_config.json")
     run_cfg = {
         "variant": variant, "per_class": per_class, "seed": seed,
-        "max_steps": max_steps, "eval_every": eval_every,
+        "max_steps": max_steps, "eval_every": eval_every, "patience": patience,
         "batch_size": batch_size, "lr": lr, "weight_decay": weight_decay,
         "grad_clip": grad_clip, "n_params": n_params,
         "n_subset": len(subset_ds), "n_val": len(val_ds),
         "device": str(device), "job_id": job_id,
+        "arch": arch, "vocab_size": len(vocab), "num_classes": num_classes,
+        "dataset": dcfg.get("dataset"), "data_dir": data_dir,
+        "data_fingerprint": _data_fingerprint(data_dir),
+        "device_name": info["gpu_name"] or "cpu", "run_info": info,
     }
-    with open(os.path.join(run_dir, "run_config.json"), "w") as f:
-        json.dump(run_cfg, f, indent=2)
+    if variant == "baseline_wide":
+        run_cfg["wide_ffn_dim"] = model.encoder.layers[0].ff[0].out_features
+        target = R.count_params(R.WIDE_TARGET, vocab_size=len(vocab), num_classes=num_classes, **arch)
+        run_cfg["param_match"] = {"target": R.WIDE_TARGET, "target_params": target,
+                                  "rel_diff": (n_params - target) / target}
+        assert abs(n_params - target) / target < R.PARAM_MATCH_TOL, run_cfg["param_match"]
 
     print(f"[{variant}] n={per_class}/class, seed={seed}, "
           f"params={n_params:,}, device={device}")
 
-    # Initial memory refresh for memory variants
-    needs_memory = variant in ("hmem", "hpool+hmem")
-    if needs_memory:
-        refresh_memory(model, subset_ds, device)
-
-    # ── training loop (step-based) ────────────────────────────────────────────
-    best_val_acc = 0.0
-    no_improve = 0
-    step = 0
+    needs_memory = R.get(variant).needs_memory
     metrics_path = os.path.join(run_dir, "metrics.jsonl")
-    train_iter = iter(train_loader)
+    REFRESH_EVERY = 200  # steps
+
+    st = {"step": 0, "best_val_acc": 0.0, "no_improve": 0, "last_refresh_step": 0,
+          "epoch_gen": None, "in_epoch": 0, "resumes": 0}
+    saved = CK.load(run_dir, map_location=device) if resume else None
+    if saved is not None:
+        old = json.load(open(cfg_path)) if os.path.exists(cfg_path) else {}
+        if old.get("device_name") not in (None, run_cfg["device_name"]):
+            raise RuntimeError(f"refusing to resume on {run_cfg['device_name']}: run started on "
+                               f"{old['device_name']} (never mix hardware within a run)")
+        model.load_state_dict(saved["model"])
+        optimizer.load_state_dict(saved["optimizer"])
+        st.update(saved["state"])
+        st["resumes"] += 1
+        CK.truncate_metrics(metrics_path, "step", st["step"])
+        run_cfg = {**old, "resumed": old.get("resumed", []) + [info]}
+        print(f"  resumed at step {st['step']} (best val {st['best_val_acc']:.4f})")
+    elif os.path.exists(metrics_path):
+        os.remove(metrics_path)            # stale partial run without a checkpoint: start clean
+    with open(cfg_path, "w") as f:
+        json.dump(run_cfg, f, indent=2)
+
+    # ── data iteration with an exactly restorable position ───────────────────
+    def _new_pass():
+        st["epoch_gen"] = g.get_state()    # iter() draws from g, so capture before it
+        st["in_epoch"] = 0
+        return iter(train_loader)
+
+    if saved is not None:
+        g.set_state(st["epoch_gen"])
+        train_iter = iter(train_loader)
+        for _ in range(st["in_epoch"]):
+            next(train_iter)
+        if needs_memory:                   # memory as it was right after that evaluation
+            model.eval()
+            refresh_memory(model, subset_ds, device)
+        CK.set_rng_state(saved["rng"])
+    else:
+        train_iter = _new_pass()
+        # Initial memory refresh for memory variants
+        if needs_memory:
+            refresh_memory(model, subset_ds, device)
 
     def _next_batch():
         nonlocal train_iter
         try:
-            return next(train_iter)
+            b = next(train_iter)
         except StopIteration:
-            train_iter = iter(train_loader)
-            return next(train_iter)
+            train_iter = _new_pass()
+            b = next(train_iter)
+        st["in_epoch"] += 1
+        return b
 
-    last_refresh_step = 0
-    REFRESH_EVERY = 200  # steps
-
+    step = st["step"]
+    finished = False
     while step < max_steps:
         model.train()
         tokens, pad_mask, labels, batch_idx = _next_batch()
@@ -415,19 +470,14 @@ def run_variant(
             tokens.to(device), pad_mask.to(device), labels.to(device)
         )
 
-        # Refresh memory every REFRESH_EVERY steps or at start of "epoch"
-        if needs_memory and (step - last_refresh_step) >= REFRESH_EVERY:
+        # Refresh memory every REFRESH_EVERY steps
+        if needs_memory and (step - st["last_refresh_step"]) >= REFRESH_EVERY:
             refresh_memory(model, subset_ds, device)
-            last_refresh_step = step
+            st["last_refresh_step"] = step
 
         optimizer.zero_grad()
-        # For memory variants, pass subset positions for leave-one-out
         if needs_memory:
-            # Indices into the subset for leave-one-out masking
-            # We need to identify which subset position each batch item is.
-            # Since we shuffle, we track by matching labels and passing None
-            # (leave-one-out only matters when batch items are in memory).
-            # We pass None here and rely on the memory refresh to handle it.
+            # subset positions for the leave-one-out mask (patch_loo.py)
             logits = model(tokens, pad_mask, query_positions=batch_idx.to(device))
         else:
             logits = model(tokens, pad_mask)
@@ -441,7 +491,6 @@ def run_variant(
         # Evaluation
         if step % eval_every == 0 or step == max_steps:
             model.eval()
-            # Refresh memory with full subset for val
             if needs_memory:
                 refresh_memory(model, subset_ds, device)
             correct = total = 0
@@ -455,41 +504,57 @@ def run_variant(
             row = {"step": step, "loss": loss.item(), "val_acc": val_acc}
             with open(metrics_path, "a") as f:
                 f.write(json.dumps(row) + "\n")
-            print(f"  step {step:5d} | loss {loss.item():.4f} | val_acc {val_acc:.4f}")
+            print(f"  step {step:5d} | loss {loss.item():.4f} | val_acc {val_acc:.4f}", flush=True)
 
-            if val_acc > best_val_acc:
-                best_val_acc = val_acc
-                torch.save(model.state_dict(), os.path.join(run_dir, "best.pt"))
-                no_improve = 0
+            if val_acc > st["best_val_acc"]:
+                st["best_val_acc"] = val_acc
+                CK.atomic_save(model.state_dict(), os.path.join(run_dir, "best.pt"))
+                st["no_improve"] = 0
             else:
-                no_improve += 1
-                if no_improve >= patience:
+                st["no_improve"] += 1
+                if st["no_improve"] >= patience:
                     print(f"  Early stop at step {step} (patience {patience})")
-                    break
+                    finished = True
+            st["step"] = step
+            CK.save(run_dir, model=model.state_dict(), optimizer=optimizer.state_dict(),
+                    state=dict(st))
+            if finished:
+                break
+            if stop_after_steps is not None and step >= stop_after_steps:
+                print(f"  stopping at step {step} (--stop_after_steps); resume with --resume")
+                return None
 
     torch.save(model.state_dict(), os.path.join(run_dir, "last.pt"))
     best_sha = sha256_file(os.path.join(run_dir, "best.pt"))
     last_sha = sha256_file(os.path.join(run_dir, "last.pt"))
-
+    rows = [json.loads(l) for l in open(metrics_path) if l.strip()]
     summary = {
-        "best_val_acc": best_val_acc,
+        "best_val_acc": st["best_val_acc"],
         "steps_trained": step,
         "best_pt_sha256": best_sha,
         "last_pt_sha256": last_sha,
+        "final_val_acc": rows[-1]["val_acc"] if rows else None,
+        "best_step": max(rows, key=lambda r: r["val_acc"])["step"] if rows else None,
+        "hit_cap": step >= max_steps,
+        "resumes": st["resumes"],
+        "device_name": run_cfg.get("device_name"),
     }
     with open(os.path.join(run_dir, "summary.json"), "w") as f:
         json.dump(summary, f, indent=2)
-    print(f"  Done. best_val_acc={best_val_acc:.4f}, run_dir={run_dir}")
+    os.remove(os.path.join(run_dir, CK.CKPT_NAME))     # run complete: resume state not needed
+    print(f"  Done. best_val_acc={st['best_val_acc']:.4f}, run_dir={run_dir}")
     return run_dir
 
 
 def main():
+    from device import add_device_arg
+    import registry as R
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=27)
     ap.add_argument("--per_class", type=int, default=25,
                     help="Labeled examples per class (10, 25, 100, 200)")
     ap.add_argument("--variant", default="all",
-                    help="One of: baseline hpool hmem hpool+hmem all")
+                    help=f"'all' (the 4 Phase 1 variants) or one of {R.names('cls')}")
     ap.add_argument("--data_dir", default="data/")
     ap.add_argument("--results_base", default="results/")
     ap.add_argument("--max_steps", type=int, default=DEFAULT_MAX_STEPS)
@@ -502,9 +567,16 @@ def main():
     ap.add_argument("--embed_dim", type=int, default=256)
     ap.add_argument("--num_heads", type=int, default=4)
     ap.add_argument("--num_layers", type=int, default=4)
-    ap.add_argument("--ffn_dim", type=int, default=1024)
+    ap.add_argument("--ffn_dim", type=int, default=1024,
+                    help="feed-forward width; for baseline_wide this is the BASE width it is matched from")
     ap.add_argument("--max_len", type=int, default=128)
     ap.add_argument("--dropout", type=float, default=0.1)
+    ap.add_argument("--run_tag", default=None,
+                    help="run-folder suffix (default $SLURM_JOB_ID or 'local'; run_all.py uses 'p2')")
+    ap.add_argument("--resume", action="store_true", help="continue from ckpt.pt if present")
+    ap.add_argument("--stop_after_steps", type=int, default=None,
+                    help="simulate a preemption: stop after the first evaluation at or past this step")
+    add_device_arg(ap)
     args = ap.parse_args()
 
     variants = VARIANTS if args.variant == "all" else [args.variant]
@@ -512,7 +584,7 @@ def main():
         "per_class", "seed", "data_dir", "results_base", "max_steps",
         "eval_every", "patience", "batch_size", "lr", "weight_decay",
         "grad_clip", "embed_dim", "num_heads", "num_layers", "ffn_dim",
-        "max_len", "dropout",
+        "max_len", "dropout", "device", "run_tag", "resume", "stop_after_steps",
     )}
     for v in variants:
         run_variant(variant=v, **kwargs)

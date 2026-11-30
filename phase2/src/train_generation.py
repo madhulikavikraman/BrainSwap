@@ -103,15 +103,24 @@ def _variant_name(bank_size, learn_beta, steps, force_hopfield=False,
 
 
 def train(args):
+    import ckpt as CK
+    from device import get_device
+    from runinfo import collect_run_info, log_header
+
     variant = _variant_name(args.bank_size, args.learn_beta, args.steps,
                             args.force_hopfield, args.hopfield_init)
-    job_id = os.environ.get("SLURM_JOB_ID", "local")
+    job_id = args.run_tag or os.environ.get("SLURM_JOB_ID", "local")
     run_dir = os.path.join(
         args.results_base,
         f"gen-{variant}-seed{args.seed}-{job_id}"
     )
     os.makedirs(run_dir, exist_ok=True)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if CK.is_complete(run_dir):
+        print(f"[gen-{variant}] already complete: {run_dir}")
+        return run_dir
+    device = get_device(args.device)
+    info = collect_run_info(device)
+    log_header(info)
 
     torch.manual_seed(args.seed)
 
@@ -125,12 +134,13 @@ def train(args):
     train_ds = NewsgroupDataset(train_texts, [0] * len(train_texts), vocab)
     val_ds = NewsgroupDataset(val_texts, [0] * len(val_texts), vocab)
 
+    pin = device.type == "cuda"
     g = torch.Generator(); g.manual_seed(args.seed + 3000)
     train_loader = DataLoader(
         train_ds, batch_size=args.batch_size, shuffle=True,
-        num_workers=2, pin_memory=True, generator=g
+        num_workers=args.num_workers, pin_memory=pin, generator=g
     )
-    val_loader = DataLoader(val_ds, batch_size=256, shuffle=False, num_workers=2)
+    val_loader = DataLoader(val_ds, batch_size=256, shuffle=False, num_workers=args.num_workers)
 
     torch.manual_seed(args.seed)
     # Pass vocab_size as an attribute for build_decoder
@@ -144,16 +154,37 @@ def train(args):
     )
     criterion = nn.CrossEntropyLoss(ignore_index=0)   # ignore padding
 
-    run_cfg = {**vars(args), "n_params": n_params, "variant": variant,
-               "device": str(device), "job_id": job_id}
-    with open(os.path.join(run_dir, "run_config.json"), "w") as f:
-        json.dump(run_cfg, f, indent=2)
-
-    best_val_ppl = float("inf")
-    no_improve = 0
+    cfg_path = os.path.join(run_dir, "run_config.json")
+    skip = {"device", "resume", "stop_after_epochs", "num_workers", "run_tag"}
+    run_cfg = {**{k: v for k, v in vars(args).items() if k not in skip},
+               "n_params": n_params, "variant": variant,
+               "device": str(device), "job_id": job_id,
+               "device_name": info["gpu_name"] or "cpu", "run_info": info}
     metrics_path = os.path.join(run_dir, "metrics.jsonl")
 
-    for epoch in range(1, args.max_epochs + 1):
+    st = {"epoch": 0, "best_val_ppl": float("inf"), "no_improve": 0, "resumes": 0}
+    saved = CK.load(run_dir, map_location=device) if args.resume else None
+    if saved is not None:
+        old = json.load(open(cfg_path)) if os.path.exists(cfg_path) else {}
+        if old.get("device_name") not in (None, run_cfg["device_name"]):
+            raise RuntimeError(f"refusing to resume on {run_cfg['device_name']}: run started on "
+                               f"{old['device_name']} (never mix hardware within a run)")
+        model.load_state_dict(saved["model"])
+        optimizer.load_state_dict(saved["optimizer"])
+        st.update(saved["state"])
+        st["resumes"] += 1
+        g.set_state(saved["loader_gen"])
+        CK.set_rng_state(saved["rng"])
+        CK.truncate_metrics(metrics_path, "epoch", st["epoch"])
+        run_cfg = {**old, "resumed": old.get("resumed", []) + [info]}
+        print(f"  resumed after epoch {st['epoch']} (best val ppl {st['best_val_ppl']:.2f})")
+    elif os.path.exists(metrics_path):
+        os.remove(metrics_path)
+    with open(cfg_path, "w") as f:
+        json.dump(run_cfg, f, indent=2)
+
+    finished = False
+    for epoch in range(st["epoch"] + 1, args.max_epochs + 1):
         model.train()
         t0 = time.time()
         total_loss = 0.0
@@ -174,7 +205,7 @@ def train(args):
         val_ppl, val_nu_ppl = compute_perplexity(model, val_loader, device, len(vocab))
         elapsed = time.time() - t0
         print(f"Epoch {epoch:3d} | loss {avg_loss:.4f} | "
-              f"val_ppl {val_ppl:.2f} | val_nu_ppl {val_nu_ppl:.2f} | {elapsed:.1f}s")
+              f"val_ppl {val_ppl:.2f} | val_nu_ppl {val_nu_ppl:.2f} | {elapsed:.1f}s", flush=True)
 
         row = {"epoch": epoch, "train_loss": avg_loss,
                "val_ppl": val_ppl, "val_nonunk_ppl": val_nu_ppl,
@@ -183,26 +214,43 @@ def train(args):
             f.write(json.dumps(row) + "\n")
 
         torch.save(model.state_dict(), os.path.join(run_dir, "last.pt"))
-        if val_ppl < best_val_ppl:
-            best_val_ppl = val_ppl
-            torch.save(model.state_dict(), os.path.join(run_dir, "best.pt"))
-            no_improve = 0
-            print(f"  → new best val ppl: {best_val_ppl:.2f}")
+        if val_ppl < st["best_val_ppl"]:
+            st["best_val_ppl"] = val_ppl
+            CK.atomic_save(model.state_dict(), os.path.join(run_dir, "best.pt"))
+            st["no_improve"] = 0
+            print(f"  → new best val ppl: {st['best_val_ppl']:.2f}")
         else:
-            no_improve += 1
-            if no_improve >= args.patience:
+            st["no_improve"] += 1
+            if st["no_improve"] >= args.patience:
                 print(f"  Early stop (patience {args.patience})")
-                break
+                finished = True
+        st["epoch"] = epoch
+        CK.save(run_dir, model=model.state_dict(), optimizer=optimizer.state_dict(),
+                state=dict(st), loader_gen=g.get_state())
+        if finished:
+            break
+        if args.stop_after_epochs is not None and epoch >= args.stop_after_epochs:
+            print(f"  stopping after epoch {epoch} (--stop_after_epochs); resume with --resume")
+            return None
 
+    rows = [json.loads(l) for l in open(metrics_path) if l.strip()]
+    best_epoch = min(rows, key=lambda r: r["val_ppl"])["epoch"]
     best_sha = sha256_file(os.path.join(run_dir, "best.pt"))
     last_sha = sha256_file(os.path.join(run_dir, "last.pt"))
     with open(os.path.join(run_dir, "summary.json"), "w") as f:
-        json.dump({"best_val_ppl": best_val_ppl, "variant": variant,
-                   "best_pt_sha256": best_sha, "last_pt_sha256": last_sha}, f, indent=2)
-    print(f"Done. best_val_ppl={best_val_ppl:.2f}, run_dir={run_dir}")
+        json.dump({"best_val_ppl": st["best_val_ppl"], "variant": variant,
+                   "best_pt_sha256": best_sha, "last_pt_sha256": last_sha,
+                   "best_epoch": best_epoch, "epochs_trained": st["epoch"],
+                   "hit_cap": best_epoch >= args.max_epochs - 1,
+                   "resumes": st["resumes"], "device_name": run_cfg.get("device_name")},
+                  f, indent=2)
+    os.remove(os.path.join(run_dir, CK.CKPT_NAME))
+    print(f"Done. best_val_ppl={st['best_val_ppl']:.2f}, run_dir={run_dir}")
+    return run_dir
 
 
 def main():
+    from device import add_device_arg
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=27)
     ap.add_argument("--data_dir", default="data/")
@@ -227,6 +275,13 @@ def main():
     ap.add_argument("--ffn_dim", type=int, default=1024)
     ap.add_argument("--max_len", type=int, default=128)
     ap.add_argument("--dropout", type=float, default=0.1)
+    ap.add_argument("--num_workers", type=int, default=2)
+    ap.add_argument("--run_tag", default=None,
+                    help="run-folder suffix (default $SLURM_JOB_ID or 'local'; run_all.py uses 'p2')")
+    ap.add_argument("--resume", action="store_true", help="continue from ckpt.pt (epoch boundary)")
+    ap.add_argument("--stop_after_epochs", type=int, default=None,
+                    help="simulate a preemption after this epoch")
+    add_device_arg(ap)
     args = ap.parse_args()
     train(args)
 

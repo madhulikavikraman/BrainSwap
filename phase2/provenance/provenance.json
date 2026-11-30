@@ -27,7 +27,8 @@
       "origin": "brainswap_phase2_handoff/src/generation_test.py",
       "origin_sha256": "493749ea91c80b5c18e821c636a12783b1d095e1082d49f3c68a597080ad0916",
       "stage0_sha256": "493749ea91c80b5c18e821c636a12783b1d095e1082d49f3c68a597080ad0916",
-      "status": "unmodified"
+      "status": "modified: stage1: device, run tag, exact resume, run metadata, registry, test-set statistics (training behaviour verified identical to Phase 1 in tests/test_resume.py)",
+      "current_sha256": "2400822f3a31a3d90cc14562ee5e3626dd00ffef8767032534ba16d9693c9441"
     },
     {
       "file": "src/hopfield_layers.py",
@@ -55,7 +56,8 @@
       "origin": "CSCI-544 Project-27/brainswap-phase2-code/src/lowdata_test.py",
       "origin_sha256": "e85ad560595d46f64abd28fe7e6347c3d0045c259c0a6add766b92cd002ee760",
       "stage0_sha256": "e85ad560595d46f64abd28fe7e6347c3d0045c259c0a6add766b92cd002ee760",
-      "status": "unmodified"
+      "status": "modified: stage1: device, run tag, exact resume, run metadata, registry, test-set statistics (training behaviour verified identical to Phase 1 in tests/test_resume.py)",
+      "current_sha256": "bc9fede4da7bcba3bc4c82d55d8883fa7efae3363faee28d1362af92b4727dc3"
     },
     {
       "file": "src/model.py",
@@ -83,14 +85,16 @@
       "origin": "brainswap_phase2_handoff/src/train_generation.py",
       "origin_sha256": "2097a88a386e3050f33d2069cb4e6a4e9fed31e73aeb8ade1606c7fb1127a872",
       "stage0_sha256": "2097a88a386e3050f33d2069cb4e6a4e9fed31e73aeb8ade1606c7fb1127a872",
-      "status": "unmodified"
+      "status": "modified: stage1: device, run tag, exact resume, run metadata, registry, test-set statistics (training behaviour verified identical to Phase 1 in tests/test_resume.py)",
+      "current_sha256": "91c197caca05d98ada7e54c3176cd4b8a46641816dd9f748a408ff2abc166e09"
     },
     {
       "file": "src/train_lowdata.py",
       "origin": "CSCI-544 Project-27/brainswap-phase2-code/src/train_lowdata.py",
       "origin_sha256": "7b40db6907eb0cc3cf8eba836aeb30d596f7ca33475bf214d15b9a3373d330c8",
       "stage0_sha256": "7b40db6907eb0cc3cf8eba836aeb30d596f7ca33475bf214d15b9a3373d330c8",
-      "status": "unmodified"
+      "status": "modified: stage1: device, run tag, exact resume, run metadata, registry, test-set statistics (training behaviour verified identical to Phase 1 in tests/test_resume.py)",
+      "current_sha256": "642178ed2f424ece3851f9955c8d813342948e49d55b11c6e697729ce0de44cc"
     },
     {
       "file": "tests/test_bank_zero.py",

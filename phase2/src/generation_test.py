@@ -113,7 +113,11 @@ def load_model_from_dir(run_dir, vocab_size, device):
         hopfield_init=cfg.get("hopfield_init", "xavier"),
     ).to(device)
     ckpt_path = os.path.join(run_dir, "best.pt")
-    model.load_state_dict(torch.load(ckpt_path, map_location=device))
+    summ_path = os.path.join(run_dir, "summary.json")
+    want = json.load(open(summ_path)).get("best_pt_sha256") if os.path.exists(summ_path) else None
+    if want and sha256_file(ckpt_path) != want:
+        raise RuntimeError(f"{ckpt_path}: SHA-256 does not match summary.json; refusing to load")
+    model.load_state_dict(torch.load(ckpt_path, map_location=device, weights_only=True))
     return model, ckpt_path
 
 
@@ -139,11 +143,13 @@ def evaluate_seed(seed, results_base, data_dir, device):
     # Discover all variants
     # bank0 / bank0+beta were missing here, so the temperature control was
     # never test-evaluated. The 2x2 is bank{0,64} x {fixed, +beta}.
-    VARIANT_PREFIXES = ["attn", "bank0", "bank0+beta", "bank64", "bank64+beta",
-                        "bank0+mhainit", "bank64+beta+steps2"]
+    # Phase 2: names come from the registry (adds bank16, bank256, bank64+steps2)
+    import registry as R
+    VARIANT_PREFIXES = R.names("gen")
     results = {}
     for vpfx in VARIANT_PREFIXES:
-        dirs = _find_run_dirs(results_base, vpfx, seed)
+        dirs = [d for d in _find_run_dirs(results_base, vpfx, seed)
+                if os.path.exists(os.path.join(d, "summary.json"))]   # finished runs only
         if not dirs:
             continue
         run_dir = dirs[-1]
@@ -168,10 +174,13 @@ def main():
     ap.add_argument("--results_base", default="results/")
     ap.add_argument("--data_dir", default="data/")
     ap.add_argument("--seeds", nargs="+", type=int, default=[27, 28, 29])
-    ap.add_argument("--output", default="results/generation-test-results.json")
+    ap.add_argument("--output", default="results/generation-test-20ng.json")
+    from device import add_device_arg
+    add_device_arg(ap)
     args = ap.parse_args()
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    from device import get_device
+    device = get_device(args.device)
     import numpy as np
 
     all_results = {}
@@ -194,7 +203,17 @@ def main():
                 "mean_greedy_unk_rate": float(np.mean(unks)),
             }
 
-    output = {"per_seed": all_results, "summary": summary}
+    # Paired differences vs the transformer (attn), perplexity, over common seeds
+    import metrics as M
+    import registry as R
+    for v in summary:
+        summary[v]["plain_name"] = R.plain(v)
+        if v != "attn" and "attn" in summary:
+            a = {s: all_results[s][v]["test_ppl"] for s in args.seeds if v in all_results[s]}
+            b = {s: all_results[s]["attn"]["test_ppl"] for s in args.seeds if "attn" in all_results[s]}
+            if set(a) & set(b):
+                summary[v]["vs_attn"] = M.paired_compare(a, b)
+    output = {"per_seed": all_results, "summary": summary, "split": "test"}
     os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)
     with open(args.output, "w") as f:
         json.dump(output, f, indent=2)
