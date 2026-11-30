@@ -1,0 +1,45 @@
+{
+  "dataset": "banking77",
+  "source": "hf",
+  "source_info": {
+    "hub_id": "PolyAI/banking77",
+    "hub_revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+    "datasets": "5.2.0",
+    "label_order": "HF Hub feature order"
+  },
+  "split_seed": 544,
+  "num_classes": 77,
+  "classes_sha256": "968318db56ec61eeec842a13dc6def991d9a820088553beb6440d544bdf69307",
+  "vocab_size": 2254,
+  "vocab_sha256": "d77f48027f5293d76fe5463b9275f698b65b3860db68dc2d61de5ba82744eea9",
+  "splits": {
+    "train": {
+      "n": 9038,
+      "content_sha256": "fc9d6e6e13180c820a409dc80a3c259474b998388d35fb9c15d82375df6cbcfa",
+      "ids_sha256": "479e1997e4776da217d64c08f2332af654b559a939e02298d80e561f6fdf80c4"
+    },
+    "val": {
+      "n": 965,
+      "content_sha256": "d6d3f2906a0a8dbf77fee7ab746ccc5f91f8bf8af30298840cef3de8a94332b1",
+      "ids_sha256": "bdc827293922a5966a68eb2a8166a8d3fbeed55ed0181b1c262116507eadf284"
+    },
+    "test": {
+      "n": 3080,
+      "content_sha256": "3e5088875223e0201edc02f6af07ba36a01a036bb1a71471677feac90f563cde",
+      "ids_sha256": "28c05b9308dc16e30dc800267ffcbdb17b7bf6ac027b522b5241670023f84967"
+    }
+  },
+  "files_sha256": {
+    "config.json": "2d3c24b30e0cfdf3562be06c9f8d95f9419d50a8bdb016c80572e33740c609cd",
+    "test_ids.pkl": "b1f9811ff0afd8f59d7e6a1e2dd23a09b0b7727750156d9488bbad0979a0aa13",
+    "test_labels.pkl": "b6ffcea717c6d8dee39c85ce03c00ec52e3d92c273d6a8b1dbc555976582d0a0",
+    "test_texts.pkl": "d80b07b221c3889c05d83696d8eb07f80a268b5522fddac1daa13ec8fecb9e50",
+    "train_ids.pkl": "7c817603a524aeee32e09d69cad080a73d180089cc55997d59f526a5dbb50ea2",
+    "train_labels.pkl": "27e30414d608e856c6463ce60530e79eae6129d49ccb8e668abda3c14693caf7",
+    "train_texts.pkl": "ed3048a893df2e9adceabaf654a056e03503e90d67a5df348da48777b9eb78b0",
+    "val_ids.pkl": "b3fb22479f1bf750fad8d21b1d6880e583640d72f4f203f4ad2bdd8471c1193f",
+    "val_labels.pkl": "b35cb8f2073bce9d31e206b76ad2fb4f2741781b239f44cb9df8eb9afc0fe323",
+    "val_texts.pkl": "2a0194caaab8a6b13d2ba13c4572ca98ad515f9730284a9d32cfed2357d940b1",
+    "vocab.json": "d77f48027f5293d76fe5463b9275f698b65b3860db68dc2d61de5ba82744eea9"
+  }
+}

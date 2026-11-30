@@ -1,0 +1,47 @@
+{
+  "dataset": "banking77",
+  "source": "csv",
+  "source_info": {
+    "raw_url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/{}.csv",
+    "raw_sha256": {
+      "train": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+      "test": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d"
+    },
+    "label_order": "sorted(category names)"
+  },
+  "split_seed": 544,
+  "num_classes": 77,
+  "classes_sha256": "c58d358f5f35717d0b4fc45f76d3dae3e256a4fb1a084c1e841c89904d6733e6",
+  "vocab_size": 2260,
+  "vocab_sha256": "494c2e1d6f94b83ab70dac2998a9a2095b52e0a9d74ea85470068a59ab98dfbc",
+  "splits": {
+    "train": {
+      "n": 9038,
+      "content_sha256": "06d2ee1411c51840ac6023b717f760eac304cd8243a3519f17391fbc1fe52b7a",
+      "ids_sha256": "339927c0b917f59380df03e14586b9feb30e1b43531b57c43095698f4d56c8e0"
+    },
+    "val": {
+      "n": 965,
+      "content_sha256": "b9133af36ae0d1f797438260f8d3f0d4be7246b10ad2b9446cb15cfdfa0cebc3",
+      "ids_sha256": "b45d4e824f8d3b6f5836ff7dbf20c973331516912a983319aed7b65b7bdec31b"
+    },
+    "test": {
+      "n": 3080,
+      "content_sha256": "00c9b54ac9f77046908430aed6c033ee4344c7252aba1d6a14f1f68f51e8ef4a",
+      "ids_sha256": "28c05b9308dc16e30dc800267ffcbdb17b7bf6ac027b522b5241670023f84967"
+    }
+  },
+  "files_sha256": {
+    "config.json": "407f8397938d6037883ab6dd6a155204da71983fc83072c378bde00a1750503d",
+    "test_ids.pkl": "b1f9811ff0afd8f59d7e6a1e2dd23a09b0b7727750156d9488bbad0979a0aa13",
+    "test_labels.pkl": "8d3967a5d2d62788cbe7ed568e7a73e1fd4e59a80f257b731cd2df1c2082b394",
+    "test_texts.pkl": "d80b07b221c3889c05d83696d8eb07f80a268b5522fddac1daa13ec8fecb9e50",
+    "train_ids.pkl": "2c18255621db01df0f0a7c4bcb131bd63f0b6a9ff818b9fe062926394bb83ae2",
+    "train_labels.pkl": "17e3ad9956df4be325c98296ef8be791f4e6ec551bdf63ea968c1c9289bcad0e",
+    "train_texts.pkl": "092ec63dadeecd2f830e164f673f37b807e687a8cb0b835181760d2a45e78926",
+    "val_ids.pkl": "ff4a5b8e518a49da15c32f0c41bd0de68d8afac32f4596ccd5adb8a11be4fbf8",
+    "val_labels.pkl": "df36900c3fe36a03887ab5c7b7b16f622f8384991d86bdb5272db85c6e73a085",
+    "val_texts.pkl": "c09af8f516fc2d986a80130d46a35a93d1343db05d9d3d0c8159fe7b34d9ae6a",
+    "vocab.json": "494c2e1d6f94b83ab70dac2998a9a2095b52e0a9d74ea85470068a59ab98dfbc"
+  }
+}

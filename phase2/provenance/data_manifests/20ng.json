@@ -1,0 +1,43 @@
+{
+  "dataset": "20ng",
+  "source": "sklearn",
+  "source_info": {
+    "sklearn": "1.9.1",
+    "sklearn_archive_sha256": "8f1b2514ca22a5ade8fbb9cfa5727df95fa587f4c87b786e15c759fa66d95610"
+  },
+  "split_seed": 544,
+  "num_classes": 20,
+  "classes_sha256": "c6b3cefbb6c34f95e8df4a09e676c83a94d8b190ad44390b32dd6a295acf21ab",
+  "vocab_size": 20000,
+  "vocab_sha256": "a2f9c81e6d4aa579de65bedc5f3aa6bf2b1d264c130ed83d76b05c262d5216c1",
+  "splits": {
+    "train": {
+      "n": 10191,
+      "content_sha256": "8ab3c01fca5b9a6fe8842d1c6c73f5e58de05dd888ed198bee9d57f90da20256",
+      "ids_sha256": "2fa0e83b09a378fd0c997715d9e8d8c2a86bba1ea294023a0eafcf009fcbdfd4"
+    },
+    "val": {
+      "n": 1123,
+      "content_sha256": "ec506fe60ac311b6f16a26d5726ad9416a151e69de38c0fcf0511545688dacd5",
+      "ids_sha256": "c68e4e8db2ad0c26b06eaf875ed5ea3760068d5febe40256e94f3f74f3168003"
+    },
+    "test": {
+      "n": 7532,
+      "content_sha256": "66b66611209c86640d0f135b13032e811a2450c25d74675ae7cffe8541cde1b2",
+      "ids_sha256": "0675b8f277dfbd8499cfd255ea355a078e4499a201bbfb7d979c996b6a679d00"
+    }
+  },
+  "files_sha256": {
+    "config.json": "f50058d214c0677ef9c5aae6edec86191e7f8bf22373bfb84937165fbe35dca9",
+    "test_ids.pkl": "7e380093f39f7d652f636882a184539d80dcf0adba52594d7870aa23b31d5b96",
+    "test_labels.pkl": "44eb01604cc197a86ccd4420d3241dd0638a4c1d395a0e44ee4461492a3804b0",
+    "test_texts.pkl": "6d9c3cfc4209e42db1ee43d357fdf486d2af8052f882da8b24f93b73022bcaf3",
+    "train_ids.pkl": "d6e6f4e9c98a2e23b49f43cf0ffe4e8361ab7c96519d3cd937c18e61fb832f44",
+    "train_labels.pkl": "f336cb14adba362f4fa04b9b8a61b68a5d507f010ceedfa05b3b4da1c5dd8d12",
+    "train_texts.pkl": "98be667efc4a45c15a852f4d209355599e2e24dc9eec2e16387f06bacba7ae22",
+    "val_ids.pkl": "66b5d1eb80e48bc0a4d1a45f0d02c89d93bca423adb1ad2ad57d40df02114fc1",
+    "val_labels.pkl": "b3a6085f4864acbd3df69877a78ee08b59825577efee39269ccdaa5b947421ba",
+    "val_texts.pkl": "6ae869fa559e772395a97c2dc10a7ccbf2ae176b37995b32910d333960ba4807",
+    "vocab.json": "a2f9c81e6d4aa579de65bedc5f3aa6bf2b1d264c130ed83d76b05c262d5216c1"
+  }
+}
