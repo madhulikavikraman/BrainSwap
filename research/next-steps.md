@@ -1,170 +1,143 @@
-# Next steps: selective writing and consolidation for LLM memory
+# Next steps: when selective memory writing earns its cost
 
-## Objective
+## Objective and contribution
 
-The [midterm](../docs/midterm-results.md) tested only read-only memory, and the [findings](findings.md) identify writing as the untested part of brain-inspired memory: what gets stored, when it changes, and how interference is controlled. This project tests two brain-inspired write rules on a frozen pretrained LM:
+BrainSwap tests whether surprise helps a frozen language model choose what to retain under limited memory, beyond ordinary redundancy suppression and recency. The result is a controlled comparison with uncertainty and computational costs. A new mechanism, a positive result and scientific novelty are not guaranteed.
 
-- **Surprise-gated episodic writes.** Store an observation only when the model failed to predict it. Entries decay with age, and corrections overwrite the entry they contradict.
-- **Consolidation through replay.** Periodically train a small adapter from selected stored episodes, as the hippocampus is thought to train the neocortex ([complementary learning systems](memory-review.md#4-anchor-3-mcclelland-mcnaughton-oreilly-1995-complementary-learning-systems)).
+The candidate contribution is a **write-policy-by-clutter interaction on corrected facts**: does memory-conditioned surprise select useful observations beyond a cheap novelty rule, and does that advantage change when fluent clutter is replaced by high-entropy clutter? The [prior-work comparison](prior-work.md) identifies direct overlaps. Surprise attracting noise and replay restoring stale answers are known failure modes; reproducing either alone is not a novelty claim. A new empirical claim needs a precise held-out interaction or boundary that the inspected work does not already establish. Report the tested scope even if that gap closes.
 
-### Contribution and prior work
-
-Neither mechanism is new. Titans gates memory writes by surprise, and [SuRe](https://arxiv.org/abs/2511.22367) uses surprise-prioritised replay for continual LLM learning. The contribution is the **controlled comparison**: each brain-inspired rule against write-everything, random writes and plain retrieval, at an equal memory and replay budget, on a stream that contains corrections and noisy distractors. A negative result, where simple policies match the brain-inspired rule, is a valid outcome and gets reported as such.
+Plans 1–2 are the presentation core. Plan 1 delivers a validated benchmark and audited baselines. Plan 2 delivers the write-selection study. Plan 3 is a conditional consolidation extension outside the presentation critical path. Plan 1 code, manifests and CARC scripts are implemented; no CARC experiment has run yet. [Learnings](learnings.md) records the methodological decisions from the five-judge review.
 
 ## Rules for all plans
 
-### Splits and selection
+### Execution and evidence
 
-- Configurations are selected on validation streams only.
-- Test streams are generated once in Plan 1, hashed, and not read until a plan's configuration is frozen.
-- Each plan scores its frozen configuration on test exactly once and records the result.
+- Execute only the current numbered plan. Read [learnings](learnings.md) first. Report its deliverable and wait for explicit approval at each plan boundary.
+- Before submitting experiments, confirm team alignment, presentation date, current CARC allocation/device availability and a GPU-hour cap for the current plan. Historical P100 logs are not a current allocation check.
+- Leave changes for user review and commit. The agent does not commit or push unless explicitly asked. The user runs CARC jobs and transfers results through [the CARC protocol](../docs/carc.md).
+- A stopped or inconclusive experiment is reportable. Do not simplify a task after inspecting test results to obtain a win.
 
-### Budgets
+### Splits and frozen evaluation
 
-Within a comparison, every policy gets the same:
+- Use development (`Dev`), selection (`Val`), and separate `Test-P1`, `Test-P2`, `Test-P3` partitions. Entities, natural-text passages and paraphrase template families are disjoint across partitions. A canonical structured rendering is explicitly shared; only the paraphrase families are held out.
+- Generate and hash test manifests in Plan 1. Development jobs receive only Dev/Val paths. Before opening its test partition, each plan freezes hypotheses, metrics, source/configuration hashes, model/tokenizer revisions, policies, thresholds, stream counts and seeds in a machine-readable manifest.
+- Plan 2 reruns all its comparators on Test-P2; Plan 1 results are not its control group. Plan 3 uses Test-P3. Later decisions may use earlier results but never the later plan's test data.
+- Run one frozen test batch per plan. Infrastructure retries preserve failed records and identical configurations/seeds. A scientifically changed rerun needs untouched test data and labels the exposed analysis exploratory. Do not tune on an exposed partition.
+- Hashes and separate entry points provide procedural protection, not proof that a file owner cannot access local data.
 
-- backbone
-- store capacity (entries)
-- retrieval `k`
-- prompt length
-- number of writes, where a policy controls that number
-- replay tokens and adapter updates, in Plan 3
+### Budgets and causality
 
-### Statistics
+- Distinguish **capacity-matched references** (write-all FIFO/LRU, ordinary reservoir) from **quota-matched admission comparisons**. Write-all cannot share a smaller write count with selective policies. Reservoir replacements also count as writes.
+- Primary comparisons share backbone, public information, capacity, representation, upsert/eviction rule, read budget, event order and admission quota. Report actual writes/replacements, stored text/index/metadata bytes, prompt tokens, encoding/scoring work, latency and peak device memory. Equal writes do not imply equal compute.
+- Bound capacity by entries and serialized bytes. Cap each observation at a common token/byte limit and account for keys/metadata separately. Reads share a token cap and never truncate the query/answer. Log actual lengths; a shared upper limit is not exact token parity.
+- Queries at time t use truth at t and only observed events. For an observation, score against the pre-write store, decide admission, then update. No current-event self-retrieval, future quantiles or matching to a future realized write count.
+- Reset stores/adaptive state between independent streams. Queries and answers never become training observations. Core reads do not refresh strength or alter eviction.
 
-At least 3 seeds per configuration. Each seed gets fresh streams from the generator. Report the mean, per-seed paired differences against the named baseline, and 95% intervals.
+### Statistics and decisions
 
-### The CARC round trip
-
-The agent has no CARC access. It pushes batch scripts to GitHub; the user runs them on CARC and pushes the results back. [Running on CARC](../docs/carc.md) defines the setup, the steps of each round trip and the job-script conventions.
-
-Each batch covers a whole sweep, so that a plan needs only a few round trips. The agent picks configurations only from the sweep the current plan declares.
-
-Limits:
-
-- Batch scripts score validation only.
-- Test scoring is a separate script, `scripts/test_<plan>.sh`. The agent hands it over once per plan, after the configuration is frozen.
-- The agent stops at a plan boundary and waits for approval before starting the next plan.
-- If a batch fails on CARC, the agent fixes it from the pushed Slurm logs. It does not resubmit blindly.
+- Pair policies on identical streams, query schedules and candidate assignments. The independent replicate is a stream, not its individual queries. Retain per-query logs for diagnosis.
+- Use Dev to measure runtime and SD of paired stream differences. Target 20 independent test streams per plan for Plans 1–2; freeze the affordable count before testing. Increase the count within the declared cap if the pilot indicates poor precision for a 3-percentage-point effect; otherwise label the result a precision-limited pilot. Three streams are smoke testing.
+- Report per-stream results, mean paired effects and prespecified 95% paired t intervals over streams. Add a stream-bootstrap sensitivity analysis when feasible. Entity resampling cannot replace independent streams. Any power estimate must state its pilot SD assumptions.
+- Plan 2 has two confirmatory contrasts below. Use Holm control at family-wise alpha 0.05, reporting adjusted p-values and simultaneous 97.5% Bonferroni intervals for these two effects. All other contrasts/ablations are descriptive or exploratory, labeled before testing.
+- Equivalence requires the entire simultaneous interval inside ±3 points; nonsignificance alone is inconclusive. Useful benefit requires its lower bound above +3 points, meaningful harm its upper bound below −3. Otherwise report the interval without forcing a yes/no answer. These are project decision margins, not prior-paper thresholds.
 
 ## Plan 1: Benchmark, baselines and the CARC round trip
 
-**Outcome.** A fact-stream benchmark, baseline results with intervals, and a tested CARC round trip.
+**Scope and outcome.** Implement the benchmark, validate answer extraction/retrieval, and return audited baselines through CARC. Deliver reusable code/manifests even if a capability or resource gate stops the program. This plan does not execute the Plan 2 sweep.
 
-### Open prerequisites (user decisions)
+### Shared benchmark
 
-- **Allocation.** Account, GPU partition and type, GPU hours available, and the GPU-hour cap per plan.
-- **Team.** Agreement on this direction, since the midterm workstreams in `PHASE2_HANDOFF.md` (on `main`) are not continued here.
+- **Backbone.** Start with frozen `EleutherAI/pythia-160m-deduped`. On Dev, try a fixed canonical cloze prompt, then the same prompt with two fixed format demonstrations. If both fail the capability gate, try `pythia-410m-deduped` only if a measured pilot fits the cap. Freeze one model/tokenizer before Val selection. If neither works, stop the LM claim and deliver a clearly labeled store-retention diagnostic.
+- **Information contract.** Core observations have public `(subject, relation, text)` fields; queries have public `(subject, relation, question)` fields. Every policy receives these fields. Payloads contain the observed value, but no event-type, relevance, truth, correction or future-query labels. The evaluator alone maintains current ground truth. Structured identity is a task assumption, not a discovered conflict detector or a general free-text capability.
+- **Size.** Dev defaults: 400 observation events, 64 task subjects plus a fixed nuisance-subject pool, three relations, capacity C=32, retrieval k=4, and at most 32 backbone tokens per observation plus a declared byte bound. Subjects have indistinguishable naming distributions and policies do not receive pool membership. Live distinct pairs must exceed C. Query events are additional and do not consume write quotas. Freeze final sizes after measuring cost/capability; no broad capacity-by-length sweep is required.
+- **Four paired regimes.** Cross correction rate {0%, 30% of task-fact events} with high-entropy share {0%, 50% of distractor events}. Distractors occupy 50% of observation positions in every cell. Pair event positions, subjects, repetition schedules, query delays and lengths where possible; record unavoidable token/entropy differences. Corrections reference existing pairs and change the current value; repeated corrections are permitted. Manifest the new/repeated-event proportions in remaining task-fact slots.
+- **Clutter.** Fluent distractors include unrelated factual records and bounded natural-text payloads. The high-entropy cell replaces some clutter with random-string payloads on nuisance subject–relation records of the same public schema. Policies receive no nuisance/target label or syntax flag identifying noise. All observations consume gate work and can consume writes. All task-fact updates are authoritative in this synthetic world; this is not a veracity benchmark.
+- **Queries.** Probe both corrected and uncorrected pairs with delays drawn from a fixed Dev-selected schedule (initial candidates: 1, 20, 80 observations), independent of policy state. Ensure each corrected-regime stream contains at least 40 scored corrected-current queries; record realized counts. Probe a fixed cohort, rather than selecting questions from each policy's surviving store.
+- **Scoring.** Use M=8 public candidate values per relation, fixed before streaming independently of future realized answers. Enforce equal tokenizer lengths with the exact leading-space/delimiter context, preferring single-token values. Counterbalance candidate assignment and true-answer frequency. Rank summed candidate continuation log probabilities with a fixed tie rule. A public vocabulary is not obtained from future events. Do not require a scan of the Pile or claim proven pretraining absence from nonce names.
+- **Store/read path.** Main-track keys are public `(subject, relation)` pairs. Every admitted observation performs the same exact-key upsert: replace that pair if present, otherwise insert and evict FIFO by the stored record's latest write time at capacity. Nuisance records follow the same rule. Store raw bounded payloads/timestamps. Reads rank exact-key matches first, fill remaining slots by one frozen lexical rule, then order entries by arrival time in the prompt. Observation-time reads use the current observation's public key and payload only; query-time reads use public query fields. Token caps and tie rules are identical across policies. This isolates admission, rather than combining it with unsupported contradiction detection.
+- **Representation diagnostic.** On Dev/Val, compare BM25, whole-observation pooled base-LM keys and public subject–relation prefix keys on an identical supplied store. Include confusable subjects, multiple relations and paraphrases; measure latest-record recall@k and cross-key collisions. Dense similarity never controls destructive overwrite in the core. Findings concern these representations/backbone, not all dense retrieval.
 
-### Shared design
+### Work and gates
 
-- **Backbone.** Pythia-160M (deduped), frozen, loaded with Hugging Face `transformers`. Its training data is public, so a check that the synthetic entities are absent from pretraining is meaningful.
-- **Fact stream.** A seeded generator emits fictional entities with attributes ("The capital of Velmora is Drask.") as a sequence of events:
-  - new fact
-  - repetition
-  - correction (a new value for an existing entity and attribute)
-  - distractor: natural text from WikiText, plus high-surprise noise such as random strings, so that a surprise gate can be fooled
-  - query: a paraphrased question with the answer withheld
+1. Create `src/stream.py`, `src/memory.py`, `src/evaluate.py`, `tests/` and CARC scripts. Pin package/model/data revisions and log complete configuration and source hashes. Implement chronology, budget and metric contracts before efficacy scoring.
+2. Add no-memory, oracle-latest-record context, short full chronological context, write-all FIFO/LRU, and ordinary reservoir baselines. Oracle context uses evaluator annotations and is a diagnostic only. LRU refreshes actually read entries and is a separate conventional reference.
+3. **Capability gate on Dev:** oracle-latest-record accuracy ≥85% on canonical questions and ≥75% on Dev paraphrases; balanced no-memory accuracy within 5 points of 1/M with candidate-frequency diagnostics; full-context accuracy ≥80% on short uncorrected canonical streams. Diagnose failure rather than selecting lucky seeds. Report full-context correction accuracy separately: proactive interference can be an observation, not a pipeline bug.
+4. Require latest-record recall@k ≥95% when the record is present in the supplied diagnostic store. Distinguish absence due to admission/eviction from retrieval misses. Public exact keys should make this straightforward; failure stops policy-efficacy claims.
+5. Measure one complete stream on the actual CARC device, including every candidate score. Project jobs/hours with declared overhead/headroom. Freeze stream count from measured runtime and paired variance. No fixed GPU-hour claim follows from parameter count alone.
+6. Verify deterministic streams, split separation, causal scores, same-time truth, multiple corrections, candidate balance/tokenization, byte limits, write accounting and validation jobs refusing test paths. Return successful and failed runs through the [CARC protocol](../docs/carc.md).
 
-  Validation and test use disjoint entities and disjoint question templates.
-- **Memory.**
-  - Store: up to `C` entries.
-  - Key: mean-pooled final hidden state of the observation.
-  - Value: the observation text.
-  - Read: the top-`k` entries by cosine similarity to the query are prepended to the prompt.
+### Metrics and acceptance
 
-  The read path stays fixed across policies, so only the write policy varies.
-- **Scoring.** The answer is the candidate value with the highest log-probability among the values for that attribute. Metrics:
-  - query accuracy
-  - accuracy on corrected facts (latest value)
-  - stale-answer rate (an earlier value chosen)
-  - accuracy against fact age
-  - retrieval precision@`k`
-  - writes made
-  - store occupancy
-  - query latency
+Report current-value accuracy overall; corrected-current accuracy (queries after at least one correction); stale-answer rate (among those same corrected queries, choosing any superseded candidate other than the current value); latest-record presence/recall@k; accuracy by age/correction count; occupancy; writes/replacements; bytes; latency and scoring work. A value that becomes current again is not stale. Compare raw stale rate with no-memory stale rate rather than interpreting every stale guess as active interference.
 
-### Work
+Acceptance requires passing task/chronology/capability tests, an affordable measured batch, frozen Test-P1 baselines with all declared seeds (or an explicit stopped/pilot outcome), an updated [claim-to-source matrix](prior-work.md), and one complete CARC round trip. Leave the repository usable, report outcomes and wait for Plan 2 approval.
 
-1. **Novelty check.** Search 2025–26 work on surprise-gated memory writes for frozen LMs, surprise or prioritised replay for LLMs, and LLM knowledge editing. Start from Titans, SuRe, EM-LLM, which segments episodes by surprise, and ROME/MEMIT, the conventional fact-update baselines. Record the closest papers and how this comparison differs in `research/prior-work.md`.
-2. **Code layout.** `src/stream.py` (generator), `src/memory.py` (store, read, write policies), `src/evaluate.py` (scoring), `scripts/` (CARC env, sbatch, ledger collection), `tests/`.
-3. **Baselines.**
-   - no memory
-   - full stream in context, as a reference for streams that fit Pythia's 2,048-token window
-   - write-everything with first-in-first-out eviction at capacity `C`
-   - random writes at capacity `C`
+## Plan 2: Isolate write selection under corrections and clutter
 
-   Sweep `C` and stream length.
-4. **CARC round trip.** `scripts/env.example.sh`, `scripts/setup.sh`, the batch and test script templates, and `scripts/collect.sh`, as specified in [Running on CARC](../docs/carc.md).
+**Scope and outcome.** Estimate whether conditional surprise adds useful admission beyond ordinary novelty at equal quotas, and whether high-entropy clutter changes the effect. A precise null, harm or failed gate is reportable; positive results are not an acceptance requirement.
 
-### Acceptance
+### Causal quota protocol
 
-- Generator tests pass:
-  - the same seed gives the same stream
-  - corrections refer to existing entity–attribute pairs
-  - validation and test entities and templates are disjoint
-- No-memory accuracy is near chance on fictional facts.
-- Full-context accuracy is high on streams that fit the context window.
-- All baselines are in the ledger with 3+ seeds and intervals.
-- At least one batch ran on CARC and its results came back through GitHub without manual fixes.
-- `research/prior-work.md` exists and supports the contribution statement above, or that statement is revised.
+Use the frozen Plan 1 backbone, task/read path, exact-key upsert and FIFO eviction. Divide observations into known blocks B=20 with w=5 admissions each; manifest the proportional final-block rule. At arrival, score against the pre-write store and admit a threshold-passing observation if slots remain. If remaining observations equal remaining slots, force admission; otherwise reject threshold failures. Never buffer a block to rank future observations. Log threshold-driven/forced admissions and write positions. This defines a **quota-constrained policy**, not a pure threshold gate.
 
-## Plan 2: Surprise-gated writes, decay and correction overwrites
+The random comparator admits with probability `remaining_slots / remaining_observations`, sampling a uniform subset of positions causally. Every policy knows the same block schedule. A high forced-admission share limits interpretation and must be reported. These quotas equalize total writes, not their timing or computational cost.
 
-**Outcome.** A yes/no answer, with intervals, to whether the brain-inspired write rule beats write-everything and random writes at equal capacity.
+### Policies and selection
 
-### Work
-
-1. **Surprise.** Surprise is the backbone's mean token negative log-likelihood of an observation, given the current memory read. An observation the memory already explains is not surprising. A write happens when surprise exceeds a threshold, calibrated on validation so the expected writes fit the budget.
-2. **Decay.** Each entry has a strength that decays with age and is restored when the entry is retrieved. The lowest-strength entry is evicted first.
-3. **Correction overwrite.** When a new write's key matches an existing entry above a similarity threshold and its value differs, the new entry replaces the old one.
-4. **Comparisons at equal capacity and equal writes.**
-   - write-everything
-   - random writes
-   - raw surprise, without conditioning on the memory read
-   - the full rule
-   - the full rule without decay
-   - the full rule without overwrite
-
-### Acceptance
-
-- Paired differences with intervals for each comparison, on corrected-fact accuracy, stale-answer rate and overall accuracy.
-- The share of writes spent on noise distractors is reported for every policy.
-- The configuration is frozen on validation, then scored once on test.
-
-## Plan 3: Consolidation through replay
-
-**Outcome.** A plot of learning new facts against keeping old ability, for each replay policy at an equal replay budget.
-
-### Work
-
-1. **Adapter.** A LoRA adapter on the frozen backbone. During a "sleep" phase every `S` stream events, it trains on episodes replayed from the Plan 2 store.
-2. **Replay selection at equal replay tokens and adapter updates.**
-   - no consolidation
-   - uniform from the store
-   - reservoir sampling over the whole stream
-   - surprise-ranked, which is the SuRe-style comparison
-   - naive fine-tuning on recent events only
-3. **Evaluation.**
-   - fact accuracy with memory reads disabled (is the fact in the weights?)
-   - fact accuracy with reads enabled
-   - retention of facts that were later evicted from the store
-   - perplexity drift on held-out WikiText, which measures damage to general ability
-
-### Acceptance
-
-- Every policy is reported on both axes: acquisition (fact accuracy) and retention (old-fact accuracy and perplexity drift). Retention alone does not count as success.
-- The configuration is frozen on validation, then scored once on test.
-
-## Schedule to the presentation
-
-Day 1 is 2026-11-25. The presentation is around 2026-12-02; confirm the exact date.
-
-| Days | Work |
+| Quota policy | Admission signal before the common quota wrapper |
 |---|---|
-| 1–2 | Plan 1 |
-| 3–4 | Plan 2 |
-| 5–6 | Plan 3 |
-| 7 | Figures and slides from frozen test results |
+| Random | Causal uniform subset of block positions |
+| Novelty | Maximum token-set Jaccard similarity to stored payloads below a threshold; empty-store similarity is zero |
+| Raw surprise | Mean token NLL of the rendered observation under the base model without memory |
+| Conditional surprise | Mean token NLL conditioned on the pre-write store read using the common path |
+| Band-pass | Conditional NLL above a lower threshold and raw NLL below an upper cutoff |
 
-If a plan slips, the presentation uses the last completed plan's test results. Plan 3 is dropped before Plans 1–2 are cut short. Longer-term directions are in [ideas](ideas.md).
+Conditional surprise measures novelty under a particular read path, not truth or future utility. The band-pass rule is a conventional noise filter, not a new mechanism or proven learnability detector.
+
+Use three prespecified Dev-derived quantiles for each lower/similarity threshold; fix the band-pass upper cutoff at the 99th percentile of fluent Dev observations. Dev annotations may calibrate this fixed cutoff, but no per-event fluency/noise label is exposed to any test policy. Select thresholds on Val macro-averaged current accuracy across the four cells, breaking ties by lower compute. Record the entire grid and selection budget. Never select separate thresholds for test cells.
+
+Show write-all FIFO/LRU and ordinary reservoir as capacity-matched, unequal-write references. Core effects compare quota policies only. A Val-first novelty-plus-LRU diagnostic can test recency; a decay/overwrite factorial is not required for the core. Extra ablations freeze before Test-P2 and remain exploratory.
+
+### Confirmatory questions and acceptance
+
+On Test-P2, define both contrasts using corrected-current queries in the 30%-correction regime:
+
+- **Selection value:** conditional-surprise accuracy minus novelty-quota accuracy, averaging the two clutter cells equally.
+- **Clutter interaction:** the conditional-minus-novelty effect in high-entropy clutter minus that effect in fluent clutter.
+
+Use the shared multiplicity and ±3-point rules. A negative interaction means relative loss under this perturbation, not a universal crossover threshold. The 0%-correction cells, raw-surprise comparison, band-pass rescue, noise-write share, forced-write share, score distributions and stale errors are explanatory outcomes. A crossover claim needs opposite-sign cell effects with adequate uncertainty; two points do not establish a phase transition.
+
+Acceptance requires every frozen policy on Test-P2, paired intervals, resource/cost tables and an error breakdown separating admission, eviction, retrieval and answer-extraction loss. State whether results extend [prior work](prior-work.md), reproduce it or remain inconclusive. Leave reviewable code/results and wait at the plan boundary.
+
+## Plan 3: Conditional consolidation and stale-answer interference
+
+**Scope and outcome.** After the core, test surprise-prioritized versus uniform replay from the same store for current-fact acquisition and stale-answer harm. This is a single-adapter study, not a SuRe reproduction or general CLS test.
+
+### Entry gate
+
+Start only after Plan 2 completion and explicit approval, with fresh Test-P3, a measured training pilot and confirmed resources for validation, the whole frozen batch and reporting. Default to deferral beyond the presentation. A neutral Plan 2 result does not itself prohibit an identifiable consolidation question.
+
+On Dev, require a small LoRA adapter trained on isolated facts to exceed the base's no-read accuracy by 20 points and reach 50% on held-out Dev paraphrases. Stop if this extraction gate fails. Freeze run count from pilot variance/cost; fewer than five independently initialized paired stream/training runs is exploratory. Record stream and training seeds separately.
+
+### Controlled experiment
+
+- Freeze one admission policy on Val. Replay arms receive identical stores at identical event times. Base weights with LoRA disabled always compute gate scores and retrieval features; only sleep training and answer scoring activate the adapter. The gate therefore cannot notice adapter learning; disclose this limitation.
+- Compare no consolidation, uniform-store replay and surprise-prioritized replay. Rank entries once per sleep by frozen-base NLL, accounting for scoring cost. Sleep every 50 observations. Entries evicted before sleep are not retroactively replayable.
+- Use rank-8 LoRA on an explicit validated list of attention/MLP projections. Freeze alpha, dropout, learning rate, active tokens, batch size and update count on Val. Initialize identical fresh adapters per paired run, carry weights and optimizer state between sleep phases, reset both between streams.
+- Train on public payload text with a fixed rendering. Any QA/cloze view uses only public record fields and training-only templates, and is identical across replay arms. No evaluator-only correction labels enter training. Use a fixed 25% active-token generic-text share in all trained arms, disjoint from distractors and held-out perplexity text; do not claim it guarantees retention.
+- Match actual non-padding replay tokens and optimizer steps; log distinct examples/repetition. Use the same repetition rule for small buffers; defer empty-buffer sleep consistently. Padding is not equivalent learning data.
+- No extra reservoir is added to a store-selection ablation. A reservoir extension must replace the replay pool within the total external-byte budget and is a separate pool-selection question. Recent-only, dynamic rescoring and dual-adapter EMA are unscheduled extensions.
+
+### Evaluation and acceptance
+
+Measure current-value accuracy with reads on/off, stale-answer rate, general-text perplexity drift, latency, adapter/optimizer bytes and update work. No-read accuracy measures accessibility through the adapter under that prompt, not complete fact storage. Compare identical probes. Separate still-valid capacity evictions, obsolete overwritten values and never-replayed facts; report cohort sizes and avoid treating policy-selected cohorts as randomized groups.
+
+Uniform versus surprise replay on no-read current accuracy is the primary contrast. For a useful gain require its paired lower 95% bound above +3 points, plus reads-enabled accuracy lower bound above −2 points, stale-rate upper bound below +3 points and perplexity-ratio upper bound below 1.05 relative to uniform replay. Otherwise report tradeoffs/uncertainty. A complete controlled negative result still meets scientific acceptance.
+
+Include a no-adapter external-store reference given the same additional serialized bytes as the adapter, with optimizer/device-training memory reported separately. An arbitrary 2C/4C cap is not byte matching. This is a resource tradeoff reference, not a replay-selection ablation.
+
+## Schedule and fallback
+
+Day 1 is 2026-11-25; the presentation is approximately 2026-12-02 and needs confirmation. Days 1–2 target Plan 1, days 3–5 Plan 2 subject to boundary approval, and remaining time frozen figures/slides. Reserve time for queues, user transfers and one failed batch. Plan 3 is outside this critical path.
+
+If Plan 1's LM gate fails, deliver a labeled store diagnostic and capability failure. If Plan 2 cannot finish its frozen batch within the cap, deliver Plan 1 plus Val results labeled exploratory. No test-driven sweep expansion, hidden seed additions or promised novelty replace completed evaluation. Broader directions remain in [ideas](ideas.md).

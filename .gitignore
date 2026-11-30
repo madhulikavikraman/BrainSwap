@@ -11,3 +11,7 @@ pylib/
 
 # personal CARC paths
 scripts/env.sh
+
+# Slurm logs (collect.sh copies them into results/) and local smoke runs
+logs/
+results/*_smoke/

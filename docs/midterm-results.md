@@ -1,6 +1,6 @@
-# Midterm results (validation only)
+# Midterm results and split labels
 
-These are the midterm's **validation** numbers. They motivate the current direction. They are not test results, and the final presentation must not report them as test results. The code, run configs and Slurm logs that produced them are at commit [`1e5f89b`](https://github.com/madhulikavikraman/BrainSwap/tree/1e5f89b), in `CSCI-544 Project-27/brainswap-phase2-code/`.
+The Phase 2 classification and 20 Newsgroups generation numbers below are **validation** results and must not be presented as test results. The separate Phase 1 AG News pilot is labeled as test in the course artifacts. The midterm code, configurations and logs are at commit [`1e5f89b`](https://github.com/madhulikavikraman/BrainSwap/tree/1e5f89b); Phase 2 runs are in `CSCI-544 Project-27/brainswap-phase2-code/`.
 
 ## Setup
 
@@ -31,9 +31,11 @@ attn 125.05 ± 1.44, bank0+beta 132.85 ± 0.44, bank64 144.89 ± 2.12.
 
 The bank0+beta vs attn gap mixes three things: learned β, a wider default initialization, and the module itself. The midterm runs do not separate them.
 
-## AG News pilot (spiking vs analog recurrent model)
+## Phase 1 AG News pilot (test; spiking vs analog recurrent model)
 
 Accuracy: analog 88.99%, spiking 89.05%. Generation perplexity: analog 152.36, spiking 167.96.
+
+The course report/deck label these evaluations as 7,600 test articles (job 13028990) and 347,244 test tokens (job 13032644). These labels were cross-checked against extracted course-document text, not independently rerun or certified against raw data. The separate 12k-example attention-equivalence check below is validation.
 
 ## What these results establish
 
@@ -42,3 +44,5 @@ Accuracy: analog 88.99%, spiking 89.05%. Generation perplexity: analog 152.36, s
 - Every memory tested is **read-only**. The bank is fixed after training, and the experimenter fills `hmem`. None of these runs tests what to write, when to write, or how to handle interference. [Next steps](../research/next-steps.md) targets that gap.
 
 An early local generation run that looked "27% better" was a false positive, overturned by the three-seed rerun. Do not cite it.
+
+`docs/course/report.docx` retains that overturned claim and is an unvalidated historical draft, not an authoritative results summary.

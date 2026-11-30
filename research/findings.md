@@ -6,7 +6,7 @@ Research date: 24 November 2026. This is a critical literature review and set of
 
 BrainSwap's most informative extension is to study **what gets written to memory, how quickly it changes, and how interference is controlled**. Its current experiments mainly study static learned slots and retrieval from a small labeled dataset. Those are useful controls, but they do not cover online plasticity, replay, or complementary fast/slow learning.
 
-The practical recommendation is to preserve a strong ordinary language-model backbone while testing a small, separately controlled memory or adaptation mechanism. Replacing every component at once would make a positive or negative result difficult to explain. Spiking computation deserves a separate efficiency question tied to actual hardware. Predictive coding and local learning deserve a training-algorithm question tied to total inference and update cost.
+The practical recommendation is to preserve an ordinary language-model backbone while testing a small, separately controlled memory or adaptation mechanism, after verifying that the backbone can perform the intended task. Replacing every component at once would make a positive or negative result difficult to explain. Spiking computation deserves a separate efficiency question tied to actual hardware. Predictive coding and local learning deserve a training-algorithm question tied to total inference and update cost.
 
 This recommendation is our synthesis of the reviewed literature and repository, rather than an established result for BrainSwap. No experiments were run for this review.
 
@@ -14,7 +14,7 @@ The strongest objection is that ordinary retrieval, caching, and replay may alre
 
 ## How to use the review
 
-This folder contains the research findings. `findings.md` is the synthesis and reading ledger; the four topic reviews below contain the supporting analysis. [Learnings](learnings.md) captures the main scientific and review-method lessons. [Next steps](next-steps.md) turns the findings into the project's current plans, and [ideas](ideas.md) lists unscheduled directions. The optional [source cache](sources/cache-notes.md) keeps downloaded PDFs and extracted text out of Git. Public source links in the notes work without those local files.
+This folder contains the research findings. `findings.md` is the anchor-literature synthesis and reading ledger; the four topic reviews below contain supporting analysis. [Learnings](learnings.md) captures scientific and review-method lessons, including the five-judge experimental-design critique. [Next steps](next-steps.md) specifies current work and [prior work](prior-work.md) compares direct 2025–26 neighbors. Those targeted checks are separate from the complete anchor-reading ledger. [Ideas](ideas.md) lists unscheduled directions. The optional [source cache](sources/cache-notes.md) keeps downloads out of Git; public links work without it.
 
 - [Memory and continual learning](memory-review.md): associative retrieval, online memory, complementary learning systems, and replay.
 - [Spiking and efficiency](spiking-review.md): temporal coding, surrogate-gradient learning, scale, and hardware claims.
@@ -95,7 +95,7 @@ Several families overlap. Surprise-gated sparse writes with replay and fast/slow
 
 These are independent research options, not an approved implementation sequence. Resource requirements depend on the chosen backbone, data, context length, and available hardware; no GPU-hour estimate has been invented.
 
-Before investing in a new mechanism, resolve inexpensive diagnostics that affect interpretation of the existing results: matched initialization/temperature, memory-slot attention mass, key norms/separation, and the planned conventional retrieval controls. This preserves the value of BrainSwap's current experiments without assuming that a neutral result has a known cause.
+For a claim about the midterm learned slots, first resolve matched initialization/temperature, memory-slot attention mass, key norms/separation and conventional retrieval controls. The current admission study is a distinct question and uses its own oracle-context extraction and supplied-store retrieval gates. It does not explain the midterm nulls or require reviving every earlier workstream.
 
 ### Writable episodic memory
 
@@ -139,6 +139,8 @@ These are discovery references, not additional complete readings in this review:
 
 - Khandelwal et al., [Generalization through Memorization: Nearest Neighbor Language Models](https://arxiv.org/abs/1911.00172): an essential retrieval baseline.
 - Kirkpatrick et al., [Overcoming catastrophic forgetting in neural networks](https://doi.org/10.1073/pnas.1611835114): a foundational consolidation/regularization reference; transfer to modern LLMs requires separate testing.
-- [SuRe: Surprise-Driven Prioritised Replay for Continual LLM Learning](https://arxiv.org/abs/2511.22367): a direct follow-up lead for replay selection. Full methods and experimental review remains necessary before relying on its findings.
+- [SuRe: Surprise-Driven Prioritised Replay for Continual LLM Learning](https://arxiv.org/abs/2511.22367): a direct replay-selection neighbor. The [prior-work comparison](prior-work.md) records targeted judge and synthesis checks of selection, task allocation, dual-adapter EMA and update timing. A single-adapter component study is not a reproduction of SuRe.
 
 The architecture report lists additional late-2025 and 2026 primary papers with explicit access/reading limits. These discoveries keep the review from treating older foundational work as the current frontier, but they do not establish exhaustive coverage through the research date.
+
+The direct-neighbor [matrix](prior-work.md) also covers Nemori, Dual-Layer Agentic Memory, PI-LLM, SleepGate and work on surprise-selected falsehoods. Their overlap prevents claiming that writing, correction handling, clutter tests or consolidation are themselves new. The current question is the measured value and interaction of admission policies under a declared information/resource contract, with novelty assessed only against the completed evidence.

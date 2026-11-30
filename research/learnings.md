@@ -1,6 +1,6 @@
 # Research learnings
 
-These lessons synthesize the [findings](findings.md) and supporting reviews. They describe conclusions and methodological lessons from the literature review; they are not new experimental results for BrainSwap.
+These lessons synthesize the [findings](findings.md), supporting reviews and five-judge critique documented in [prior work](prior-work.md). They describe literature/design lessons, not new experimental results for BrainSwap.
 
 ## Scientific lessons
 
@@ -49,3 +49,21 @@ Different models can repeat the same interpretation or mistake. Independent revi
 ### The closest conventional baseline clarifies the contribution
 
 An online memory should compete with conventional adaptive state or retrieval; a consolidation mechanism with replay; a spiking representation with an analog and suitable low-precision model; a local learning rule with the same network trained by backpropagation. Matching information access, stored state, update work, and inference compute makes the resulting claim easier to interpret.
+
+### Match a resource that can actually be matched
+
+Write-everything cannot share a smaller write count with selective admission. Capacity comparisons and quota comparisons answer different questions. Equal entry counts do not ensure equal bytes, equal write counts do not ensure equal forward-pass cost, and padding does not equalize learning tokens. A causal quota must decide at arrival rather than use a future realized count or rank a completed block retroactively.
+
+### Separate task capability from policy quality
+
+A memory policy cannot demonstrate useful answering if the LM cannot use an explicitly supplied latest fact. Gate answer extraction on an oracle context and diagnose retrieval with a fixed supplied store. Poor full-context behavior on repeated corrections can be interference itself; it should not be confused with failure to extract an isolated fact. Public schema shared by all policies is a task assumption; hidden generator labels are privileged information.
+
+### A precise negative result needs a precise question
+
+Surprise selecting noise and replay restoring old values already have close prior art. A contribution needs a defined comparison, a scope the evidence supports and sufficient precision, even when no mechanism wins. Separate held-out data by sequential plan, pair independent streams and distinguish inconclusive intervals from equivalence. More queries within the same stream do not create independent stream replicates.
+
+### Review recommendations need review too
+
+The five same-family judges proposed incompatible sample sizes, scoring rules, resource estimates and overwrite heuristics. Their reports are objections and evidence leads, not authoritative specifications. Synthesis must reject noncausal controls, unsupported runtime claims and hidden oracle access, and must not turn five anticipated rebuttals into a claim of empirical replication or an actual multi-round debate.
+
+Full-context performance on correction-heavy streams need not be an acceptance gate, since proactive interference can be the phenomenon being measured. A cosine-plus-surprise rule is not a validated contradiction detector. Single-adapter replay is not a SuRe reproduction, a band-pass score is not a truth test, and a byte-matched store cannot be capped arbitrarily while retaining that label. Plan 3 depends on capability and resources, not on forcing Plan 2 to produce a positive result.

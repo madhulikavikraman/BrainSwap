@@ -1,0 +1,19 @@
+# Installed with --no-deps into pylib/; torch and numpy come from the shared CARC environment.
+# Tested locally with torch 2.6.0 and 2.15.0 (CPU), numpy 2.5.5, Python 3.12.
+certifi==2026.11.20
+charset-normalizer==3.5.3
+filelock==4.2.4
+fsspec==2026.9.0
+hf-xet==1.8.0
+huggingface-hub==0.36.2
+idna==3.20
+packaging==26.4
+pyyaml==6.0.4
+regex==2026.11.23
+requests==2.34.2
+safetensors==0.8.0
+tokenizers==0.22.2
+tqdm==4.70.1
+transformers==4.57.1
+typing-extensions==4.16.0
+urllib3==2.8.0

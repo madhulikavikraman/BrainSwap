@@ -1,6 +1,6 @@
 # Ideas beyond the current plans
 
-These directions come from the [findings](findings.md) and are not scheduled. Each one names the control that would decide it. The current work is in [next steps](next-steps.md).
+These directions come from the [findings](findings.md) and are not scheduled. Each names a deciding control. The [current plans](next-steps.md) isolate admission first; their public-key retrieval diagnostic does not establish a result for any broader architecture below. The [prior-work matrix](prior-work.md) constrains novelty claims.
 
 | Idea | What it tests | Deciding control | Source |
 |---|---|---|---|
@@ -11,3 +11,5 @@ These directions come from the [findings](findings.md) and are not scheduled. Ea
 | Two-timescale recurrence and halting | Hierarchical recurrent refinement for reasoning | Ordinary recurrence at matched repeated block evaluations; halting isolated from hierarchy | [Architecture review](architecture-review.md) |
 | Spiking efficiency | Event-based computation for energy | Analog and low-precision twins; measured device energy, not operation counts | [Spiking review](spiking-review.md) |
 | Predictive coding or local learning | Training without backpropagation | The same network trained by backpropagation, at equal quality, compared on total update cost | [Learning-rule review](learning-review.md) |
+
+Free-text correction detection is a separate extension: compare a frozen public parser or conflict classifier against string matching, lexical retrieval and timestamped versioning on paraphrases, cross-entity collisions and multiple attributes. Report false destructive updates and missed corrections. Public structured upsert in the core study is not evidence of solving this problem. A generic band-pass rescue or a known stale-replay failure is also not sufficient novelty; a broader claim needs independent benchmark validation and a fresh held-out protocol.

@@ -1,0 +1,42 @@
+# Prior work and the claim BrainSwap can test
+
+Checked 25 November 2026. Five separate Gemini 4 Hydrogen sessions (high thinking) reviewed novelty, evaluation, memory mechanisms, consolidation and feasibility. Each received the research set and independently supplied objections and anticipated rebuttals. The parent reconciled their conflicting recommendations and checked selected primary-source methods, baselines and limitations. This was not a live multi-round debate, exhaustive novelty search or replication; same-family judges can share errors. These targeted checks do not add papers to the eleven complete anchor readings in [findings](findings.md). No experimental plans were executed.
+
+## Closest overlaps
+
+| Primary source and version | Relevant operation/evidence | Consequence for BrainSwap | Inspection supporting this comparison |
+|---|---|---|---|
+| [Titans, v1](https://arxiv.org/abs/2501.00663v1) | Learned, sequence-specific gradient-written memory with momentum and forgetting | Motivation for plastic state; not the same operation as filtering strings for a frozen LM | Existing complete [memory review](memory-review.md); judges' checks |
+| [EM-LLM, v3](https://arxiv.org/html/2407.09450v3) | Surprise-related episode segmentation and memory retrieval | Segmentation is not evidence that selective discard rejects noise | Judges 1/3/5 report methods inspection; no new synthesis-level full reading |
+| [Nemori, v1](https://arxiv.org/html/2508.03341v1) | Retrieves semantic memories, predicts episode content and distills prediction gaps | Memory-conditioned novelty is not a new principle; this generated-distillation procedure differs from scalar NLL admission | Judge 1 methods inspection; synthesis checked §3.2 |
+| [SuRe, v1](https://arxiv.org/html/2511.22367v1) | Surprise replay, task-aware allocation and dual fast/slow LoRA with EMA; ablations test update timing and dynamic surprise | A single-adapter ranking experiment is a component study, not a SuRe reproduction; task identity and buffer timing matter | Judges 1–5 report methods inspection; synthesis checked §§3.2–3.3 and §4.3 |
+| [Selective Memory Population, v1](https://arxiv.org/abs/2210.00940v1) | Compares memory population strategies for lifelong text classification and QA; random stream sampling is strong | Ordinary random/reservoir selection is a serious comparator | Judges' abstract checks; synthesis checked abstract only |
+| [Unable to Forget / PI-LLM, v3](https://arxiv.org/html/2506.08184v3) | Studies proactive interference as outdated associations accumulate | Context fitting inside a window does not guarantee correct factual updates | Judge 1 methods inspection; synthesis checked abstract and experimental outline |
+| [SleepGate, v1](https://arxiv.org/html/2603.14517v1) | Sleep-inspired interference control and conflict-aware memory operations | Decay plus conflict handling is already explored; do not claim it as a new combination | Judge 1 methods inspection; synthesis checked abstract and method/experiment structure, not numerical results |
+| [Selective Memory for AI, v1](https://arxiv.org/abs/2603.15994v1) | Write-time salience gating with version chains under clutter | Gating plus version preservation already overlaps the proposal; source/reliability inputs need explicit disclosure | Judges 1/3 methods inspection; synthesis checked abstract only |
+| [Dual-Layer Agentic Memory, v1](https://arxiv.org/html/2608.22215v1) | Streaming write routing; No/Full/Random Store and cross-entropy-threshold baselines; SFT write-back | A direct broad overlap with writing plus consolidation. Its stated limitations include temporally conflicting updates; that is motivation for a comparison, not proof of an untouched field | Judge 5 methods inspection; synthesis checked §4.2, Appendix B and limitations |
+| [Surprise Alone Learns Lies, v1](https://arxiv.org/html/2610.39840v1) | Tests surprise-selected learning of true/false claims and legitimate updates | Surprise is not veracity; simply showing noise/falsehood uptake is not new. BrainSwap's authoritative synthetic updates do not test truth verification | Judges 1/3 methods inspection; synthesis checked abstract and scope |
+| [Route to Remember, v1](https://arxiv.org/html/2611.05636v1) | Compares external and parametric memory routes, including changing knowledge | Consolidation versus retrieval and stale-value risks already have close neighbors | Judge 1 methods inspection; synthesis checked abstract/experimental outline only |
+| [MemoryAgentBench, v4](https://arxiv.org/abs/2507.05257v4) | Incremental retrieval, test-time learning, understanding and selective forgetting | A synthetic BrainSwap stream is not the first dynamic-memory benchmark; external validation would need a separately specified adaptation | Judge 2 discovery check; synthesis checked version/abstract |
+
+Published numerical claims in these papers remain author-reported. The synthesis deliberately does not import judges' headline percentages without checking the relevant task, table, denominator and controls. No listed paper has been experimentally reproduced here.
+
+## Which baselines answer which question
+
+- Frozen-backbone external admission: random quota, redundancy/novelty gating, raw/conditional NLL, a band-pass control and write-all FIFO/LRU references. Pair information access, upsert semantics and event order. A named full agent system is not automatically a fair small-backbone baseline.
+- Retrieval/key quality: exact public subject–relation identity, BM25 and frozen dense representations on the same supplied store. Public identity is an explicit structured-task assumption; access to evaluator-only identity would be an oracle leak.
+- Consolidation selection: uniform versus surprise replay from identical stores with identical training budgets. A separate pool-selection question may replace the pool by a reservoir, but cannot add unbudgeted state.
+- [IKE](https://arxiv.org/abs/2305.12740) and [SERAC](https://arxiv.org/abs/2206.06520) are relevant in-context/memory-based editing references, inspected by judges at abstract level. They are not reproduced by a simple retrieval baseline.
+- [ROME](https://arxiv.org/abs/2202.05262) and [MEMIT](https://arxiv.org/abs/2210.07229) update model weights; they belong in a parametric-editing comparison, rather than being mandatory implementations for a frozen-backbone admission study. Judges inspected their abstracts; no sequential failure claim is inferred from that scope.
+
+## Candidate contribution and falsification
+
+The [current protocol](next-steps.md) estimates conditional-surprise versus cheap novelty selection under a fixed public structured-record interface, bounded storage, exact causal write quotas and paired correction/clutter regimes. It explicitly separates admission, eviction, retrieval and answer extraction, and reports the extra scoring cost. This combination defines a reproducible empirical question; it does not establish priority.
+
+A useful result could be a precise effect or interaction, a constraint under which the extra LM scoring is unnecessary, or evidence that a plausible improvement disappears against a properly matched conventional baseline. To call such a finding novel, compare the completed result against the exact neighboring settings, not just their titles. Two clutter levels cannot locate a general phase boundary. An effect on structured authoritative records cannot establish robust free-text conflict resolution, misinformation resistance, general LLM quality or biological validity.
+
+If the novelty gap closes, label the study a replication or controlled extension. If the backbone fails to use an oracle supplied fact, label the outcome a capability limitation and store diagnostic. If intervals include both useful benefit and harm, report an inconclusive estimate. None of these outcomes licenses adding unplanned test sweeps until something wins.
+
+## Remaining evidence work
+
+Before an experimental novelty claim, inspect the full evaluation protocols of the closest overlapping papers, their released code where available, and targeted forward citations. The current table includes abstract-only and judge-inspected evidence explicitly; it is not a completed systematic search. Broader key-collision leads in Judge 1 and continual-learning leads in Judge 4 remain discovery material until their methods are checked. The eleven-paper anchor ledger remains a separate reading record.
