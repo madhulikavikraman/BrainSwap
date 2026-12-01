@@ -1,0 +1,916 @@
+{
+  "split": "test",
+  "kinds": [
+    "dropout",
+    "typos",
+    "truncate"
+  ],
+  "levels": [
+    0.0,
+    0.1,
+    0.3,
+    0.6
+  ],
+  "runs": [
+    {
+      "variant": "baseline",
+      "per_class": 10,
+      "seed": 27,
+      "run": "lowdata-baseline-n10-seed27-p2",
+      "ckpt_sha256": "e84f7ad18c67e96d00b2e80bbd79887bece5f865da35ba76068586ac38a4be8b",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "acc": 0.699999988079071
+        },
+        "dropout/0.1": {
+          "acc": 0.6457791924476624
+        },
+        "dropout/0.3": {
+          "acc": 0.5350649356842041
+        },
+        "dropout/0.6": {
+          "acc": 0.33441558480262756
+        },
+        "typos/0.0": {
+          "acc": 0.699999988079071
+        },
+        "typos/0.1": {
+          "acc": 0.6444805264472961
+        },
+        "typos/0.3": {
+          "acc": 0.5064935088157654
+        },
+        "typos/0.6": {
+          "acc": 0.26233765482902527
+        },
+        "truncate/0.0": {
+          "acc": 0.699999988079071
+        },
+        "truncate/0.1": {
+          "acc": 0.6918830871582031
+        },
+        "truncate/0.3": {
+          "acc": 0.5480519533157349
+        },
+        "truncate/0.6": {
+          "acc": 0.2750000059604645
+        }
+      }
+    },
+    {
+      "variant": "baseline_wide",
+      "per_class": 10,
+      "seed": 27,
+      "run": "lowdata-baseline_wide-n10-seed27-p2",
+      "ckpt_sha256": "6d5ba2fe7bddaa71e2aa4a0a4d347265ba085ba8142fcd4a4aa450dc9ea754fe",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "acc": 0.6860389709472656
+        },
+        "dropout/0.1": {
+          "acc": 0.6474025845527649
+        },
+        "dropout/0.3": {
+          "acc": 0.5337662100791931
+        },
+        "dropout/0.6": {
+          "acc": 0.3438311815261841
+        },
+        "typos/0.0": {
+          "acc": 0.6860389709472656
+        },
+        "typos/0.1": {
+          "acc": 0.6285714507102966
+        },
+        "typos/0.3": {
+          "acc": 0.4629870057106018
+        },
+        "typos/0.6": {
+          "acc": 0.21688312292099
+        },
+        "truncate/0.0": {
+          "acc": 0.6860389709472656
+        },
+        "truncate/0.1": {
+          "acc": 0.6866883039474487
+        },
+        "truncate/0.3": {
+          "acc": 0.5506493449211121
+        },
+        "truncate/0.6": {
+          "acc": 0.28149351477622986
+        }
+      }
+    },
+    {
+      "variant": "hmem",
+      "per_class": 10,
+      "seed": 27,
+      "run": "lowdata-hmem-n10-seed27-p2",
+      "ckpt_sha256": "ac27dd9f84e6d99610b7d6c573f8049507d028968d8525588247eb918438f78e",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "top_label_is_true": 0.019480518996715546,
+          "acc": 0.6993506550788879
+        },
+        "dropout/0.1": {
+          "top_label_is_true": 0.018831169232726097,
+          "acc": 0.6435064673423767
+        },
+        "dropout/0.3": {
+          "top_label_is_true": 0.020129870623350143,
+          "acc": 0.5422077775001526
+        },
+        "dropout/0.6": {
+          "top_label_is_true": 0.014935065060853958,
+          "acc": 0.33571428060531616
+        },
+        "typos/0.0": {
+          "top_label_is_true": 0.019480518996715546,
+          "acc": 0.6993506550788879
+        },
+        "typos/0.1": {
+          "top_label_is_true": 0.020454544574022293,
+          "acc": 0.6444805264472961
+        },
+        "typos/0.3": {
+          "top_label_is_true": 0.02110389620065689,
+          "acc": 0.49448052048683167
+        },
+        "typos/0.6": {
+          "top_label_is_true": 0.020454544574022293,
+          "acc": 0.22987012565135956
+        },
+        "truncate/0.0": {
+          "top_label_is_true": 0.019480518996715546,
+          "acc": 0.6993506550788879
+        },
+        "truncate/0.1": {
+          "top_label_is_true": 0.018831169232726097,
+          "acc": 0.6941558718681335
+        },
+        "truncate/0.3": {
+          "top_label_is_true": 0.020454544574022293,
+          "acc": 0.5542207956314087
+        },
+        "truncate/0.6": {
+          "top_label_is_true": 0.015584415756165981,
+          "acc": 0.2704545557498932
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "per_class": 10,
+      "seed": 28,
+      "run": "lowdata-baseline-n10-seed28-p2",
+      "ckpt_sha256": "9cf8b14552e125b67b917c2567c613b8675632d30f017bff32b40a6c5c1412fa",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "acc": 0.7032467722892761
+        },
+        "dropout/0.1": {
+          "acc": 0.6538960933685303
+        },
+        "dropout/0.3": {
+          "acc": 0.5379869937896729
+        },
+        "dropout/0.6": {
+          "acc": 0.3311688303947449
+        },
+        "typos/0.0": {
+          "acc": 0.7032467722892761
+        },
+        "typos/0.1": {
+          "acc": 0.6311688423156738
+        },
+        "typos/0.3": {
+          "acc": 0.4727272689342499
+        },
+        "typos/0.6": {
+          "acc": 0.2288961112499237
+        },
+        "truncate/0.0": {
+          "acc": 0.7032467722892761
+        },
+        "truncate/0.1": {
+          "acc": 0.6964285969734192
+        },
+        "truncate/0.3": {
+          "acc": 0.5542207956314087
+        },
+        "truncate/0.6": {
+          "acc": 0.2730519473552704
+        }
+      }
+    },
+    {
+      "variant": "baseline_wide",
+      "per_class": 10,
+      "seed": 28,
+      "run": "lowdata-baseline_wide-n10-seed28-p2",
+      "ckpt_sha256": "a82745970e7f9f8636515b01d546e4a88b37943b914b7e51b076fb4012dbb313",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "acc": 0.7077922224998474
+        },
+        "dropout/0.1": {
+          "acc": 0.6529220938682556
+        },
+        "dropout/0.3": {
+          "acc": 0.5376623272895813
+        },
+        "dropout/0.6": {
+          "acc": 0.34220778942108154
+        },
+        "typos/0.0": {
+          "acc": 0.7077922224998474
+        },
+        "typos/0.1": {
+          "acc": 0.6496753096580505
+        },
+        "typos/0.3": {
+          "acc": 0.48636364936828613
+        },
+        "typos/0.6": {
+          "acc": 0.23181818425655365
+        },
+        "truncate/0.0": {
+          "acc": 0.7077922224998474
+        },
+        "truncate/0.1": {
+          "acc": 0.7035714387893677
+        },
+        "truncate/0.3": {
+          "acc": 0.5613636374473572
+        },
+        "truncate/0.6": {
+          "acc": 0.28733766078948975
+        }
+      }
+    },
+    {
+      "variant": "hmem",
+      "per_class": 10,
+      "seed": 28,
+      "run": "lowdata-hmem-n10-seed28-p2",
+      "ckpt_sha256": "4ee996f2c9b03cc12274bdd02653bafdfb2920d2f3896f7aae3887ffd97a675a",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "top_label_is_true": 0.006168831139802933,
+          "acc": 0.7090908885002136
+        },
+        "dropout/0.1": {
+          "top_label_is_true": 0.007792207878082991,
+          "acc": 0.659415602684021
+        },
+        "dropout/0.3": {
+          "top_label_is_true": 0.009415584616363049,
+          "acc": 0.5441558361053467
+        },
+        "dropout/0.6": {
+          "top_label_is_true": 0.007792207878082991,
+          "acc": 0.33441558480262756
+        },
+        "typos/0.0": {
+          "top_label_is_true": 0.006168831139802933,
+          "acc": 0.7090908885002136
+        },
+        "typos/0.1": {
+          "top_label_is_true": 0.006168831139802933,
+          "acc": 0.641883134841919
+        },
+        "typos/0.3": {
+          "top_label_is_true": 0.010389610193669796,
+          "acc": 0.4762986898422241
+        },
+        "typos/0.6": {
+          "top_label_is_true": 0.014935065060853958,
+          "acc": 0.22370129823684692
+        },
+        "truncate/0.0": {
+          "top_label_is_true": 0.006168831139802933,
+          "acc": 0.7090908885002136
+        },
+        "truncate/0.1": {
+          "top_label_is_true": 0.005844155792146921,
+          "acc": 0.7003246545791626
+        },
+        "truncate/0.3": {
+          "top_label_is_true": 0.004545454401522875,
+          "acc": 0.5724025964736938
+        },
+        "truncate/0.6": {
+          "top_label_is_true": 0.008766233921051025,
+          "acc": 0.27532467246055603
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "per_class": 10,
+      "seed": 29,
+      "run": "lowdata-baseline-n10-seed29-p2",
+      "ckpt_sha256": "4b88b18fea4bf700530374f469531fe2740c76756a1cec64ea97a34b20c66e2b",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "acc": 0.6967532634735107
+        },
+        "dropout/0.1": {
+          "acc": 0.6509740352630615
+        },
+        "dropout/0.3": {
+          "acc": 0.5438311696052551
+        },
+        "dropout/0.6": {
+          "acc": 0.33766233921051025
+        },
+        "typos/0.0": {
+          "acc": 0.6967532634735107
+        },
+        "typos/0.1": {
+          "acc": 0.6327922344207764
+        },
+        "typos/0.3": {
+          "acc": 0.4636363685131073
+        },
+        "typos/0.6": {
+          "acc": 0.20227272808551788
+        },
+        "truncate/0.0": {
+          "acc": 0.6967532634735107
+        },
+        "truncate/0.1": {
+          "acc": 0.6902597546577454
+        },
+        "truncate/0.3": {
+          "acc": 0.5512986779212952
+        },
+        "truncate/0.6": {
+          "acc": 0.28214284777641296
+        }
+      }
+    },
+    {
+      "variant": "baseline_wide",
+      "per_class": 10,
+      "seed": 29,
+      "run": "lowdata-baseline_wide-n10-seed29-p2",
+      "ckpt_sha256": "be44cbef75007ab81a7c0a95d724fa4fb6424cabd7222e4994417a90ec0044e7",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "acc": 0.7084415555000305
+        },
+        "dropout/0.1": {
+          "acc": 0.65811687707901
+        },
+        "dropout/0.3": {
+          "acc": 0.5506493449211121
+        },
+        "dropout/0.6": {
+          "acc": 0.35487014055252075
+        },
+        "typos/0.0": {
+          "acc": 0.7084415555000305
+        },
+        "typos/0.1": {
+          "acc": 0.6340909004211426
+        },
+        "typos/0.3": {
+          "acc": 0.4490259885787964
+        },
+        "typos/0.6": {
+          "acc": 0.19285714626312256
+        },
+        "truncate/0.0": {
+          "acc": 0.7084415555000305
+        },
+        "truncate/0.1": {
+          "acc": 0.6931818127632141
+        },
+        "truncate/0.3": {
+          "acc": 0.5564935207366943
+        },
+        "truncate/0.6": {
+          "acc": 0.2883116900920868
+        }
+      }
+    },
+    {
+      "variant": "hmem",
+      "per_class": 10,
+      "seed": 29,
+      "run": "lowdata-hmem-n10-seed29-p2",
+      "ckpt_sha256": "89fe40b45238645cb86d1f71559d60fa9db9faf95bbb15122b808e380389e4d0",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "top_label_is_true": 0.006493506487458944,
+          "acc": 0.6987013220787048
+        },
+        "dropout/0.1": {
+          "top_label_is_true": 0.009415584616363049,
+          "acc": 0.6470779180526733
+        },
+        "dropout/0.3": {
+          "top_label_is_true": 0.007792207878082991,
+          "acc": 0.5347402691841125
+        },
+        "dropout/0.6": {
+          "top_label_is_true": 0.009740259498357773,
+          "acc": 0.3360389471054077
+        },
+        "typos/0.0": {
+          "top_label_is_true": 0.006493506487458944,
+          "acc": 0.6987013220787048
+        },
+        "typos/0.1": {
+          "top_label_is_true": 0.005844155792146921,
+          "acc": 0.6188311576843262
+        },
+        "typos/0.3": {
+          "top_label_is_true": 0.009415584616363049,
+          "acc": 0.42694804072380066
+        },
+        "typos/0.6": {
+          "top_label_is_true": 0.010714286006987095,
+          "acc": 0.1600649356842041
+        },
+        "truncate/0.0": {
+          "top_label_is_true": 0.006493506487458944,
+          "acc": 0.6987013220787048
+        },
+        "truncate/0.1": {
+          "top_label_is_true": 0.00551948044449091,
+          "acc": 0.6915584206581116
+        },
+        "truncate/0.3": {
+          "top_label_is_true": 0.0071428571827709675,
+          "acc": 0.5454545617103577
+        },
+        "truncate/0.6": {
+          "top_label_is_true": 0.008766233921051025,
+          "acc": 0.27694806456565857
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "per_class": 25,
+      "seed": 27,
+      "run": "lowdata-baseline-n25-seed27-p2",
+      "ckpt_sha256": "760491e6b47234368f29900bb1461fbdf78b6443f504368a6101f286b507df48",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "acc": 0.8295454382896423
+        },
+        "dropout/0.1": {
+          "acc": 0.7652597427368164
+        },
+        "dropout/0.3": {
+          "acc": 0.633766233921051
+        },
+        "dropout/0.6": {
+          "acc": 0.3883116841316223
+        },
+        "typos/0.0": {
+          "acc": 0.8295454382896423
+        },
+        "typos/0.1": {
+          "acc": 0.767532467842102
+        },
+        "typos/0.3": {
+          "acc": 0.6071428656578064
+        },
+        "typos/0.6": {
+          "acc": 0.3214285671710968
+        },
+        "truncate/0.0": {
+          "acc": 0.8295454382896423
+        },
+        "truncate/0.1": {
+          "acc": 0.8204545378684998
+        },
+        "truncate/0.3": {
+          "acc": 0.6483766436576843
+        },
+        "truncate/0.6": {
+          "acc": 0.3321428596973419
+        }
+      }
+    },
+    {
+      "variant": "baseline_wide",
+      "per_class": 25,
+      "seed": 27,
+      "run": "lowdata-baseline_wide-n25-seed27-p2",
+      "ckpt_sha256": "7530737491c8c2464f553785b5faa94b4f06c3b20dc7389fecfcd9b17ff5aba1",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "acc": 0.8029220700263977
+        },
+        "dropout/0.1": {
+          "acc": 0.7483766078948975
+        },
+        "dropout/0.3": {
+          "acc": 0.6087662577629089
+        },
+        "dropout/0.6": {
+          "acc": 0.3834415674209595
+        },
+        "typos/0.0": {
+          "acc": 0.8029220700263977
+        },
+        "typos/0.1": {
+          "acc": 0.7305194735527039
+        },
+        "typos/0.3": {
+          "acc": 0.5389610528945923
+        },
+        "typos/0.6": {
+          "acc": 0.23636363446712494
+        },
+        "truncate/0.0": {
+          "acc": 0.8029220700263977
+        },
+        "truncate/0.1": {
+          "acc": 0.7948051691055298
+        },
+        "truncate/0.3": {
+          "acc": 0.6275973916053772
+        },
+        "truncate/0.6": {
+          "acc": 0.3168831169605255
+        }
+      }
+    },
+    {
+      "variant": "hmem",
+      "per_class": 25,
+      "seed": 27,
+      "run": "lowdata-hmem-n25-seed27-p2",
+      "ckpt_sha256": "3a8b98f46ea225e20c4ebd5b678e55a0afbd37cae67cdafb05fc72a95a781e24",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "top_label_is_true": 0.013311687856912613,
+          "acc": 0.8133116960525513
+        },
+        "dropout/0.1": {
+          "top_label_is_true": 0.015909090638160706,
+          "acc": 0.7506493330001831
+        },
+        "dropout/0.3": {
+          "top_label_is_true": 0.016883116215467453,
+          "acc": 0.6146103739738464
+        },
+        "dropout/0.6": {
+          "top_label_is_true": 0.012987012974917889,
+          "acc": 0.38051947951316833
+        },
+        "typos/0.0": {
+          "top_label_is_true": 0.013311687856912613,
+          "acc": 0.8133116960525513
+        },
+        "typos/0.1": {
+          "top_label_is_true": 0.01103896088898182,
+          "acc": 0.7509739995002747
+        },
+        "typos/0.3": {
+          "top_label_is_true": 0.013636363670229912,
+          "acc": 0.5847402811050415
+        },
+        "typos/0.6": {
+          "top_label_is_true": 0.01461038924753666,
+          "acc": 0.2818181812763214
+        },
+        "truncate/0.0": {
+          "top_label_is_true": 0.013311687856912613,
+          "acc": 0.8133116960525513
+        },
+        "truncate/0.1": {
+          "top_label_is_true": 0.011363636702299118,
+          "acc": 0.8061688542366028
+        },
+        "truncate/0.3": {
+          "top_label_is_true": 0.013311687856912613,
+          "acc": 0.6311688423156738
+        },
+        "truncate/0.6": {
+          "top_label_is_true": 0.013636363670229912,
+          "acc": 0.3136363625526428
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "per_class": 25,
+      "seed": 28,
+      "run": "lowdata-baseline-n25-seed28-p2",
+      "ckpt_sha256": "57f6c0b7e6401a2d64efbe862d1016294934917387fefad0dfb1002c06b22f50",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "acc": 0.8178571462631226
+        },
+        "dropout/0.1": {
+          "acc": 0.7620129585266113
+        },
+        "dropout/0.3": {
+          "acc": 0.633766233921051
+        },
+        "dropout/0.6": {
+          "acc": 0.39837661385536194
+        },
+        "typos/0.0": {
+          "acc": 0.8178571462631226
+        },
+        "typos/0.1": {
+          "acc": 0.7477272748947144
+        },
+        "typos/0.3": {
+          "acc": 0.5633116960525513
+        },
+        "typos/0.6": {
+          "acc": 0.2678571343421936
+        },
+        "truncate/0.0": {
+          "acc": 0.8178571462631226
+        },
+        "truncate/0.1": {
+          "acc": 0.8123376369476318
+        },
+        "truncate/0.3": {
+          "acc": 0.6499999761581421
+        },
+        "truncate/0.6": {
+          "acc": 0.33961039781570435
+        }
+      }
+    },
+    {
+      "variant": "baseline_wide",
+      "per_class": 25,
+      "seed": 28,
+      "run": "lowdata-baseline_wide-n25-seed28-p2",
+      "ckpt_sha256": "857cf652b5b5a2f3f81e8abcb3fab65c0ea607c9fa2188d62eca8264a51cee0f",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "acc": 0.8097402453422546
+        },
+        "dropout/0.1": {
+          "acc": 0.7555195093154907
+        },
+        "dropout/0.3": {
+          "acc": 0.6217532753944397
+        },
+        "dropout/0.6": {
+          "acc": 0.38798701763153076
+        },
+        "typos/0.0": {
+          "acc": 0.8097402453422546
+        },
+        "typos/0.1": {
+          "acc": 0.7444804906845093
+        },
+        "typos/0.3": {
+          "acc": 0.543181836605072
+        },
+        "typos/0.6": {
+          "acc": 0.22532467544078827
+        },
+        "truncate/0.0": {
+          "acc": 0.8097402453422546
+        },
+        "truncate/0.1": {
+          "acc": 0.8042207956314087
+        },
+        "truncate/0.3": {
+          "acc": 0.643831193447113
+        },
+        "truncate/0.6": {
+          "acc": 0.3259740173816681
+        }
+      }
+    },
+    {
+      "variant": "hmem",
+      "per_class": 25,
+      "seed": 28,
+      "run": "lowdata-hmem-n25-seed28-p2",
+      "ckpt_sha256": "a62018e8071f25d597f13794ade3caebdd6793de2ffb591ef21d2897d1f6e052",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "top_label_is_true": 0.004545454401522875,
+          "acc": 0.8016234040260315
+        },
+        "dropout/0.1": {
+          "top_label_is_true": 0.0035714285913854837,
+          "acc": 0.7448052167892456
+        },
+        "dropout/0.3": {
+          "top_label_is_true": 0.004870129749178886,
+          "acc": 0.6058441400527954
+        },
+        "dropout/0.6": {
+          "top_label_is_true": 0.009740259498357773,
+          "acc": 0.3834415674209595
+        },
+        "typos/0.0": {
+          "top_label_is_true": 0.004545454401522875,
+          "acc": 0.8016234040260315
+        },
+        "typos/0.1": {
+          "top_label_is_true": 0.0035714285913854837,
+          "acc": 0.7308441400527954
+        },
+        "typos/0.3": {
+          "top_label_is_true": 0.005194805096834898,
+          "acc": 0.5347402691841125
+        },
+        "typos/0.6": {
+          "top_label_is_true": 0.011363636702299118,
+          "acc": 0.24967531859874725
+        },
+        "truncate/0.0": {
+          "top_label_is_true": 0.004545454401522875,
+          "acc": 0.8016234040260315
+        },
+        "truncate/0.1": {
+          "top_label_is_true": 0.004220779053866863,
+          "acc": 0.7957792282104492
+        },
+        "truncate/0.3": {
+          "top_label_is_true": 0.00551948044449091,
+          "acc": 0.6269480586051941
+        },
+        "truncate/0.6": {
+          "top_label_is_true": 0.007467532530426979,
+          "acc": 0.32435065507888794
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "per_class": 25,
+      "seed": 29,
+      "run": "lowdata-baseline-n25-seed29-p2",
+      "ckpt_sha256": "106eea4e4e00b672ef25f7aab42bb91dfc549cbe27ef04bd83d04375a43874db",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "acc": 0.7941558361053467
+        },
+        "dropout/0.1": {
+          "acc": 0.7373376488685608
+        },
+        "dropout/0.3": {
+          "acc": 0.6051948070526123
+        },
+        "dropout/0.6": {
+          "acc": 0.366233766078949
+        },
+        "typos/0.0": {
+          "acc": 0.7941558361053467
+        },
+        "typos/0.1": {
+          "acc": 0.7233766317367554
+        },
+        "typos/0.3": {
+          "acc": 0.5353896021842957
+        },
+        "typos/0.6": {
+          "acc": 0.21136364340782166
+        },
+        "truncate/0.0": {
+          "acc": 0.7941558361053467
+        },
+        "truncate/0.1": {
+          "acc": 0.7886363863945007
+        },
+        "truncate/0.3": {
+          "acc": 0.6233766078948975
+        },
+        "truncate/0.6": {
+          "acc": 0.3155844211578369
+        }
+      }
+    },
+    {
+      "variant": "baseline_wide",
+      "per_class": 25,
+      "seed": 29,
+      "run": "lowdata-baseline_wide-n25-seed29-p2",
+      "ckpt_sha256": "04d6899c87cad26001a861f03bc815e738b9746a3f2f76dd3a785624cc1033d9",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "acc": 0.8055194616317749
+        },
+        "dropout/0.1": {
+          "acc": 0.7519480586051941
+        },
+        "dropout/0.3": {
+          "acc": 0.6155844330787659
+        },
+        "dropout/0.6": {
+          "acc": 0.37272727489471436
+        },
+        "typos/0.0": {
+          "acc": 0.8055194616317749
+        },
+        "typos/0.1": {
+          "acc": 0.7314935326576233
+        },
+        "typos/0.3": {
+          "acc": 0.5350649356842041
+        },
+        "typos/0.6": {
+          "acc": 0.229545459151268
+        },
+        "truncate/0.0": {
+          "acc": 0.8055194616317749
+        },
+        "truncate/0.1": {
+          "acc": 0.7974026203155518
+        },
+        "truncate/0.3": {
+          "acc": 0.623701274394989
+        },
+        "truncate/0.6": {
+          "acc": 0.3136363625526428
+        }
+      }
+    },
+    {
+      "variant": "hmem",
+      "per_class": 25,
+      "seed": 29,
+      "run": "lowdata-hmem-n25-seed29-p2",
+      "ckpt_sha256": "8f94048e035d4638ec1423a1214627cf3eef7889ac38a00012ef5ed67905050b",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cells": {
+        "dropout/0.0": {
+          "top_label_is_true": 0.020454544574022293,
+          "acc": 0.8035714030265808
+        },
+        "dropout/0.1": {
+          "top_label_is_true": 0.020129870623350143,
+          "acc": 0.7584415674209595
+        },
+        "dropout/0.3": {
+          "top_label_is_true": 0.02110389620065689,
+          "acc": 0.6181818246841431
+        },
+        "dropout/0.6": {
+          "top_label_is_true": 0.01785714365541935,
+          "acc": 0.3863636255264282
+        },
+        "typos/0.0": {
+          "top_label_is_true": 0.020454544574022293,
+          "acc": 0.8035714030265808
+        },
+        "typos/0.1": {
+          "top_label_is_true": 0.015259739942848682,
+          "acc": 0.7415584325790405
+        },
+        "typos/0.3": {
+          "top_label_is_true": 0.013961038552224636,
+          "acc": 0.5542207956314087
+        },
+        "typos/0.6": {
+          "top_label_is_true": 0.012337662279605865,
+          "acc": 0.25681817531585693
+        },
+        "truncate/0.0": {
+          "top_label_is_true": 0.020454544574022293,
+          "acc": 0.8035714030265808
+        },
+        "truncate/0.1": {
+          "top_label_is_true": 0.020454544574022293,
+          "acc": 0.8022727370262146
+        },
+        "truncate/0.3": {
+          "top_label_is_true": 0.020454544574022293,
+          "acc": 0.6311688423156738
+        },
+        "truncate/0.6": {
+          "top_label_is_true": 0.016233766451478004,
+          "acc": 0.3246753215789795
+        }
+      }
+    }
+  ]
+}
