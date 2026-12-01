@@ -1,0 +1,11 @@
+{
+  "best_val_ppl": 132.62349393858256,
+  "variant": "bank0+beta",
+  "best_pt_sha256": "e49fe24fd8177dfd1e9f5aee0e0ed3dc50a236ed5fc6c5e97f70ab253e1176b5",
+  "last_pt_sha256": "0712ade4197229b6ca89e7e4d38eb047ea90272c303448f193a27dbb94d016e3",
+  "best_epoch": 9,
+  "epochs_trained": 11,
+  "hit_cap": false,
+  "resumes": 0,
+  "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+}

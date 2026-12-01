@@ -1,0 +1,27 @@
+{
+  "seed": 27,
+  "per_class": 25,
+  "baseline_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-baseline-n25-seed27-p2",
+  "baseline_sha256": "760491e6b47234368f29900bb1461fbdf78b6443f504368a6101f286b507df48",
+  "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "split": "test",
+  "controls": {
+    "knn": {
+      "k": 3,
+      "val_acc": 0.7906735751295336,
+      "acc": 0.8288961038961039,
+      "macro_f1": 0.828356621872999
+    },
+    "hopfield_readout": {
+      "beta": 0.5,
+      "val_acc": 0.7906735751295336,
+      "acc": 0.8275974025974026,
+      "macro_f1": 0.8269083016074693
+    },
+    "tfidf_lr": {
+      "val_acc": 0.7595854922279792,
+      "acc": 0.7935064935064935,
+      "macro_f1": 0.7919728679254144
+    }
+  }
+}

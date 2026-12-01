@@ -1,0 +1,121 @@
+{
+  "data_dir": "/home/saatwik/Documents/Projects/BrainSwap/data/banking77/",
+  "results_base": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/",
+  "split": "test",
+  "by_per_class": {
+    "10": {
+      "variants": {
+        "baseline_wide": {
+          "plain_name": "wider transformer (size-matched)",
+          "seeds": [
+            27,
+            28,
+            29
+          ],
+          "per_seed_acc": [
+            68.6038961038961,
+            70.77922077922078,
+            70.84415584415584
+          ],
+          "mean_acc": 70.07575757575758,
+          "std_acc": 1.2750828541421086,
+          "per_seed_macro_f1": [
+            68.30833373502384,
+            70.55263634437709,
+            70.74374520397882
+          ],
+          "mean_macro_f1": 69.86823842779326,
+          "std_macro_f1": 1.3542923011475752,
+          "runs": {
+            "27": {
+              "acc": 0.686038961038961,
+              "macro_f1": 0.6830833373502383,
+              "correct": 2113,
+              "total": 3080,
+              "ckpt_sha256": "6d5ba2fe7bddaa71e2aa4a0a4d347265ba085ba8142fcd4a4aa450dc9ea754fe",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-baseline_wide-n10-seed27-p2",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "28": {
+              "acc": 0.7077922077922078,
+              "macro_f1": 0.705526363443771,
+              "correct": 2180,
+              "total": 3080,
+              "ckpt_sha256": "a82745970e7f9f8636515b01d546e4a88b37943b914b7e51b076fb4012dbb313",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-baseline_wide-n10-seed28-p2",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "29": {
+              "acc": 0.7084415584415584,
+              "macro_f1": 0.7074374520397883,
+              "correct": 2182,
+              "total": 3080,
+              "ckpt_sha256": "be44cbef75007ab81a7c0a95d724fa4fb6424cabd7222e4994417a90ec0044e7",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-baseline_wide-n10-seed29-p2",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            }
+          },
+          "vs": {}
+        }
+      },
+      "missing": []
+    },
+    "25": {
+      "variants": {
+        "baseline_wide": {
+          "plain_name": "wider transformer (size-matched)",
+          "seeds": [
+            27,
+            28,
+            29
+          ],
+          "per_seed_acc": [
+            80.29220779220779,
+            80.97402597402598,
+            80.55194805194805
+          ],
+          "mean_acc": 80.60606060606061,
+          "std_acc": 0.34411500206893486,
+          "per_seed_macro_f1": [
+            80.2959160279931,
+            81.05848479033688,
+            80.50605474405147
+          ],
+          "mean_macro_f1": 80.62015185412714,
+          "std_macro_f1": 0.39387992106903075,
+          "runs": {
+            "27": {
+              "acc": 0.8029220779220779,
+              "macro_f1": 0.802959160279931,
+              "correct": 2473,
+              "total": 3080,
+              "ckpt_sha256": "7530737491c8c2464f553785b5faa94b4f06c3b20dc7389fecfcd9b17ff5aba1",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-baseline_wide-n25-seed27-p2",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "28": {
+              "acc": 0.8097402597402598,
+              "macro_f1": 0.8105848479033687,
+              "correct": 2494,
+              "total": 3080,
+              "ckpt_sha256": "857cf652b5b5a2f3f81e8abcb3fab65c0ea607c9fa2188d62eca8264a51cee0f",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-baseline_wide-n25-seed28-p2",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "29": {
+              "acc": 0.8055194805194805,
+              "macro_f1": 0.8050605474405147,
+              "correct": 2481,
+              "total": 3080,
+              "ckpt_sha256": "04d6899c87cad26001a861f03bc815e738b9746a3f2f76dd3a785624cc1033d9",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-baseline_wide-n25-seed29-p2",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            }
+          },
+          "vs": {}
+        }
+      },
+      "missing": []
+    }
+  }
+}

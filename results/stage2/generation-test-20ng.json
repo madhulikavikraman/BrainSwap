@@ -1,0 +1,247 @@
+{
+  "per_seed": {
+    "27": {
+      "bank0": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 141.11937321529734,
+        "test_nonunk_ppl": 146.9735293084846,
+        "greedy_unk_rate": 0.128125,
+        "n_params": 13452320,
+        "ckpt_sha256": "ae385e65ca47da8a99b90cb47865e7c42d440c4abf507330dab3c8561f81fa3d",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank0-seed27-p2"
+      },
+      "bank64+beta": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 153.85584444103236,
+        "test_nonunk_ppl": 162.0788793415988,
+        "greedy_unk_rate": 0.210625,
+        "n_params": 13583408,
+        "ckpt_sha256": "218f15f514e3a06fd887a3517c7f8f9f2758e1696e85b134781d0ba510ce9b6d",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank64+beta-seed27-p2"
+      },
+      "bank0+mhainit": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 134.00619882600915,
+        "test_nonunk_ppl": 140.33385368789072,
+        "greedy_unk_rate": 0.1615625,
+        "n_params": 13452320,
+        "ckpt_sha256": "3a0ce3c4ea12c1bf9c7e0713f9c18cec15ea02ba40cbb8e6d008c82ed9218f11",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank0+mhainit-seed27-p2"
+      },
+      "bank16": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 148.3139739946517,
+        "test_nonunk_ppl": 155.13304323155407,
+        "greedy_unk_rate": 0.0778125,
+        "n_params": 13485088,
+        "ckpt_sha256": "d2bbf54e590a30f84af1de16d8c805a13164c25ae1aaa8a11cfc686e0d0486ae",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank16-seed27-p2"
+      },
+      "bank256": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 154.3375632212984,
+        "test_nonunk_ppl": 162.69730717063422,
+        "greedy_unk_rate": 0.1625,
+        "n_params": 13976608,
+        "ckpt_sha256": "9bc9b0da5eca0e181f2bd58e334e8abc8a78896fb0cd928cab42d4df64dbbcc5",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank256-seed27-p2"
+      },
+      "bank64+steps2": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 153.00669690554577,
+        "test_nonunk_ppl": 160.99458165095223,
+        "greedy_unk_rate": 0.1696875,
+        "n_params": 13583392,
+        "ckpt_sha256": "e5a47de33fdc2b38afcef8788b0d1a1548e4dd23c05f06d31dd365b2b3a00fb7",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank64+steps2-seed27-p2"
+      }
+    },
+    "28": {
+      "bank0": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 142.4503769493386,
+        "test_nonunk_ppl": 150.31381843501134,
+        "greedy_unk_rate": 0.138125,
+        "n_params": 13452320,
+        "ckpt_sha256": "2310b7fa1ecbbbae8027becd77d5e84f8b2656d1d9c5679150b91d18f62794a3",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank0-seed28-p2"
+      },
+      "bank64+beta": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 154.9028404902572,
+        "test_nonunk_ppl": 163.37609726271114,
+        "greedy_unk_rate": 0.134375,
+        "n_params": 13583408,
+        "ckpt_sha256": "f57eb9a11bf98de16ded74fd944cbc73ba079a342fd8b8a2479b8bd9dbb9a585",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank64+beta-seed28-p2"
+      },
+      "bank0+mhainit": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 133.21231670656113,
+        "test_nonunk_ppl": 140.70921337893807,
+        "greedy_unk_rate": 0.2034375,
+        "n_params": 13452320,
+        "ckpt_sha256": "fe8f60e6a85c106b491b5b096a2b847d1e66b901bd8cee85aa9e6f813c49b31a",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank0+mhainit-seed28-p2"
+      },
+      "bank16": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 149.19964102743683,
+        "test_nonunk_ppl": 157.5548351419525,
+        "greedy_unk_rate": 0.2378125,
+        "n_params": 13485088,
+        "ckpt_sha256": "ce601119c1fd9a963e6e90d557845f272df8358f350fe6cd418015c7abe81857",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank16-seed28-p2"
+      },
+      "bank256": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 156.82492974198794,
+        "test_nonunk_ppl": 164.17443940614916,
+        "greedy_unk_rate": 0.1675,
+        "n_params": 13976608,
+        "ckpt_sha256": "ee78072fdf60fc919f69d3183f3d4db4036d3d4aa59580da176cc5bda148dc86",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank256-seed28-p2"
+      },
+      "bank64+steps2": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 152.91218198523825,
+        "test_nonunk_ppl": 161.5576825411897,
+        "greedy_unk_rate": 0.0853125,
+        "n_params": 13583392,
+        "ckpt_sha256": "afa456d7c07197934f880f241173b753ccd9ccac3c54fe18d0a5d6764f6e8ba0",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank64+steps2-seed28-p2"
+      }
+    },
+    "29": {
+      "bank0": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 141.40066491709092,
+        "test_nonunk_ppl": 148.12878240158042,
+        "greedy_unk_rate": 0.2671875,
+        "n_params": 13452320,
+        "ckpt_sha256": "867d4e7cbc96662e67b0a827c2e77e23a873284590536442697695cb735be75f",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank0-seed29-p2"
+      },
+      "bank64+beta": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 150.54405303608831,
+        "test_nonunk_ppl": 158.23014037057357,
+        "greedy_unk_rate": 0.234375,
+        "n_params": 13583408,
+        "ckpt_sha256": "9d721fdbc5acad434272ff28b18a40857710e06c12d5eaad486ac64fff820083",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank64+beta-seed29-p2"
+      },
+      "bank0+mhainit": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 133.8637403349834,
+        "test_nonunk_ppl": 141.21181424376314,
+        "greedy_unk_rate": 0.2628125,
+        "n_params": 13452320,
+        "ckpt_sha256": "b5833d89abcf13c86b2a8038f2bc005c212cd80e8a121f99ef90e594fb1034d5",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank0+mhainit-seed29-p2"
+      },
+      "bank16": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 148.48710125369539,
+        "test_nonunk_ppl": 155.7554608709861,
+        "greedy_unk_rate": 0.21,
+        "n_params": 13485088,
+        "ckpt_sha256": "2c1a264a342c9886cadbaa6270fa9281bd746b806929cd330a928168e621248b",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank16-seed29-p2"
+      },
+      "bank256": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 153.01095633656277,
+        "test_nonunk_ppl": 161.5740401084546,
+        "greedy_unk_rate": 0.1815625,
+        "n_params": 13976608,
+        "ckpt_sha256": "e5f476af1d86294b90bd3702f08ac880f04dac303fecb64e5d9bfe0ccdca9004",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank256-seed29-p2"
+      },
+      "bank64+steps2": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 153.10832429506928,
+        "test_nonunk_ppl": 161.42915533344743,
+        "greedy_unk_rate": 0.228125,
+        "n_params": 13583392,
+        "ckpt_sha256": "6735cbb2a2cd8b6c3adcf3523a5407e46dca2e420ca414daab9be320a7ed844f",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank64+steps2-seed29-p2"
+      }
+    }
+  },
+  "summary": {
+    "bank0": {
+      "per_seed_ppl": [
+        141.11937321529734,
+        142.4503769493386,
+        141.40066491709092
+      ],
+      "mean_ppl": 141.65680502724229,
+      "std_ppl": 0.7014973642353903,
+      "mean_nonunk_ppl": 148.47204338169215,
+      "mean_greedy_unk_rate": 0.1778125,
+      "plain_name": "our memory-layer code, no memory slots"
+    },
+    "bank0+mhainit": {
+      "per_seed_ppl": [
+        134.00619882600915,
+        133.21231670656113,
+        133.8637403349834
+      ],
+      "mean_ppl": 133.69408528918456,
+      "std_ppl": 0.423260358194075,
+      "mean_nonunk_ppl": 140.75162710353064,
+      "mean_greedy_unk_rate": 0.20927083333333332,
+      "plain_name": "our memory-layer code, standard starting weights"
+    },
+    "bank16": {
+      "per_seed_ppl": [
+        148.3139739946517,
+        149.19964102743683,
+        148.48710125369539
+      ],
+      "mean_ppl": 148.66690542526132,
+      "std_ppl": 0.4694131211683218,
+      "mean_nonunk_ppl": 156.14777974816423,
+      "mean_greedy_unk_rate": 0.17520833333333333,
+      "plain_name": "16 learned memory slots"
+    },
+    "bank256": {
+      "per_seed_ppl": [
+        154.3375632212984,
+        156.82492974198794,
+        153.01095633656277
+      ],
+      "mean_ppl": 154.7244830999497,
+      "std_ppl": 1.936202088805369,
+      "mean_nonunk_ppl": 162.81526222841265,
+      "mean_greedy_unk_rate": 0.17052083333333334,
+      "plain_name": "256 learned memory slots"
+    },
+    "bank64+beta": {
+      "per_seed_ppl": [
+        153.85584444103236,
+        154.9028404902572,
+        150.54405303608831
+      ],
+      "mean_ppl": 153.10091265579263,
+      "std_ppl": 2.2753458018351775,
+      "mean_nonunk_ppl": 161.22837232496116,
+      "mean_greedy_unk_rate": 0.193125,
+      "plain_name": "64 learned memory slots, learned sharpness"
+    },
+    "bank64+steps2": {
+      "per_seed_ppl": [
+        153.00669690554577,
+        152.91218198523825,
+        153.10832429506928
+      ],
+      "mean_ppl": 153.00906772861777,
+      "std_ppl": 0.09809264512690123,
+      "mean_nonunk_ppl": 161.3271398418631,
+      "mean_greedy_unk_rate": 0.16104166666666667,
+      "plain_name": "64 learned memory slots, two lookup rounds"
+    }
+  },
+  "split": "test"
+}

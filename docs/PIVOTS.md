@@ -77,3 +77,8 @@ scope_limits:
 | --- | --- | --- | --- | --- |
 | 2026-11-30 | none (setup) | H2 | Open setup details needed fixing before any H2 result | Recorded under Amendments in `PREDICTIONS.md`; no rule changed |
 | 2026-11-30 | none (setup) | H2, `hmem_open` | In tests on made-up data, adding up the votes gave 0% on unseen intents because memory holds more seen-intent examples. No H2 result existed | Each intent's vote is now the mean weight of its stored examples (see Amendments in `PREDICTIONS.md`) |
+| 2026-11-30 | P3 | lowdata-20ng/n25 / lowdata-baseline-n25-seed30-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| 2026-11-30 | P3 | lowdata-banking77/n10 / lowdata-hpool-n10-seed27-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| 2026-11-30 | P3 | lowdata-banking77/n10 / lowdata-hmem-n10-seed28-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| 2026-11-30 | P1 | lowdata-banking77/n25 / lowdata-hpool-n25-seed27-p2 | best validation accuracy 0.7513, final 0.7005 | reported with an instability note; no rerun |
+| 2026-11-30 | P1 | lowdata-banking77/n25 / lowdata-hpool+hmem-n25-seed28-p2 | best validation accuracy 0.7948, final 0.7130 | reported with an instability note; no rerun |

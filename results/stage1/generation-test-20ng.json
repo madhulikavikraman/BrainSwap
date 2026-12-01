@@ -1,0 +1,200 @@
+{
+  "per_seed": {
+    "27": {
+      "attn": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 135.14728494908354,
+        "test_nonunk_ppl": 141.77854895092716,
+        "greedy_unk_rate": 0.1853125,
+        "n_params": 13452320,
+        "ckpt_sha256": "437ca7c71457938cb446ef041557ec2504ea7260f9b3fcca2f30943417b2aa21",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-attn-seed27-p2"
+      },
+      "bank0+beta": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 141.2161035226543,
+        "test_nonunk_ppl": 147.10427969459184,
+        "greedy_unk_rate": 0.1328125,
+        "n_params": 13452336,
+        "ckpt_sha256": "2a5622d975f18c09b921bdb6329bfe768a71989ede62d89b2d39ce50e24af76f",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank0+beta-seed27-p2"
+      },
+      "bank64": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 153.90618708049453,
+        "test_nonunk_ppl": 162.1623245784364,
+        "greedy_unk_rate": 0.2203125,
+        "n_params": 13583392,
+        "ckpt_sha256": "45bbe95c95d1466c88a9944e9cd7142c71c433bd8ccb153f01178857f46ab057",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank64-seed27-p2"
+      }
+    },
+    "28": {
+      "attn": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 134.74820339289028,
+        "test_nonunk_ppl": 141.8876212913557,
+        "greedy_unk_rate": 0.15625,
+        "n_params": 13452320,
+        "ckpt_sha256": "bbb3ca7cb17d6c97b9117860b4205c8186fa4ab364c51e0d4be1c2d44515a9e0",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-attn-seed28-p2"
+      },
+      "bank0+beta": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 142.48941409539918,
+        "test_nonunk_ppl": 150.350939615618,
+        "greedy_unk_rate": 0.13125,
+        "n_params": 13452336,
+        "ckpt_sha256": "1e32d43a89fc2f95f2108e5b15f6cb44f9d8c7a496cdbdfb1281e927d90bba6e",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank0+beta-seed28-p2"
+      },
+      "bank64": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 154.85894504865325,
+        "test_nonunk_ppl": 163.3206179907677,
+        "greedy_unk_rate": 0.1515625,
+        "n_params": 13583392,
+        "ckpt_sha256": "63493b748e3d31522ecda3909f222d53d3483b82e7968278e16f3bca1bca6677",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank64-seed28-p2"
+      }
+    },
+    "29": {
+      "attn": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 133.84984421826098,
+        "test_nonunk_ppl": 140.42395117152705,
+        "greedy_unk_rate": 0.2234375,
+        "n_params": 13452320,
+        "ckpt_sha256": "557b3de315d533f90273cf270604d5c23b4b4112b58afd14a79438d6edbd94a0",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-attn-seed29-p2"
+      },
+      "bank0+beta": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 141.47986205936274,
+        "test_nonunk_ppl": 148.2262005933534,
+        "greedy_unk_rate": 0.2675,
+        "n_params": 13452336,
+        "ckpt_sha256": "e49fe24fd8177dfd1e9f5aee0e0ed3dc50a236ed5fc6c5e97f70ab253e1176b5",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank0+beta-seed29-p2"
+      },
+      "bank64": {
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 150.7551847193237,
+        "test_nonunk_ppl": 158.44818657990209,
+        "greedy_unk_rate": 0.2190625,
+        "n_params": 13583392,
+        "ckpt_sha256": "05c49ff7e3f838d9c25038ccfa18729c56517eae71349c875bd0cf30c87454c5",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-bank64-seed29-p2"
+      }
+    }
+  },
+  "summary": {
+    "attn": {
+      "per_seed_ppl": [
+        135.14728494908354,
+        134.74820339289028,
+        133.84984421826098
+      ],
+      "mean_ppl": 134.58177752007828,
+      "std_ppl": 0.6645384043494194,
+      "mean_nonunk_ppl": 141.3633738046033,
+      "mean_greedy_unk_rate": 0.18833333333333332,
+      "plain_name": "transformer"
+    },
+    "bank0+beta": {
+      "per_seed_ppl": [
+        141.2161035226543,
+        142.48941409539918,
+        141.47986205936274
+      ],
+      "mean_ppl": 141.72845989247207,
+      "std_ppl": 0.6720718827893118,
+      "mean_nonunk_ppl": 148.56047330118773,
+      "mean_greedy_unk_rate": 0.17718749999999997,
+      "plain_name": "no memory slots, learned sharpness",
+      "vs_attn": {
+        "seeds": [
+          27,
+          28,
+          29
+        ],
+        "diffs": [
+          6.068818573570752,
+          7.7412107025089085,
+          7.630017841101761
+        ],
+        "t": {
+          "n": 3,
+          "mean": 7.1466823723938075,
+          "conf": 0.95,
+          "sd": 0.9351116188546306,
+          "se": 0.5398869448680678,
+          "t_crit": 4.302652729749462,
+          "lo": 4.823736335301119,
+          "hi": 9.469628409486496,
+          "t": 13.237368379300676,
+          "p": 0.005658460859775679
+        },
+        "wilcoxon": {
+          "n_nonzero": 3,
+          "stat": 0.0,
+          "p": 0.25,
+          "min_possible_p": 0.25
+        },
+        "wins": 3,
+        "losses": 0,
+        "ties": 0,
+        "missing_a": [],
+        "missing_b": []
+      }
+    },
+    "bank64": {
+      "per_seed_ppl": [
+        153.90618708049453,
+        154.85894504865325,
+        150.7551847193237
+      ],
+      "mean_ppl": 153.17343894949047,
+      "std_ppl": 2.1477667652150223,
+      "mean_nonunk_ppl": 161.3103763830354,
+      "mean_greedy_unk_rate": 0.19697916666666662,
+      "plain_name": "64 learned memory slots",
+      "vs_attn": {
+        "seeds": [
+          27,
+          28,
+          29
+        ],
+        "diffs": [
+          18.75890213141099,
+          20.11074165576298,
+          16.90534050106271
+        ],
+        "t": {
+          "n": 3,
+          "mean": 18.591661429412227,
+          "conf": 0.95,
+          "sd": 1.6092315650465703,
+          "se": 0.9290902772680801,
+          "t_crit": 4.302652729749462,
+          "lo": 14.594108611741039,
+          "hi": 22.589214247083415,
+          "t": 20.01060810159332,
+          "p": 0.0024880337159291304
+        },
+        "wilcoxon": {
+          "n_nonzero": 3,
+          "stat": 0.0,
+          "p": 0.25,
+          "min_possible_p": 0.25
+        },
+        "wins": 3,
+        "losses": 0,
+        "ties": 0,
+        "missing_a": [],
+        "missing_b": []
+      }
+    }
+  },
+  "split": "test"
+}

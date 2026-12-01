@@ -1,0 +1,66 @@
+{
+  "notes": [
+    {
+      "rule": "P3",
+      "comparison": "lowdata-20ng/n25",
+      "run": "lowdata-baseline-n25-seed30-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-banking77/n10",
+      "run": "lowdata-hpool-n10-seed27-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-banking77/n10",
+      "run": "lowdata-hmem-n10-seed28-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P1",
+      "comparison": "lowdata-banking77/n25",
+      "run": "lowdata-hpool-n25-seed27-p2",
+      "what": "best validation accuracy 0.7513, final 0.7005",
+      "action": "reported with an instability note; no rerun"
+    },
+    {
+      "rule": "P1",
+      "comparison": "lowdata-banking77/n25",
+      "run": "lowdata-hpool+hmem-n25-seed28-p2",
+      "what": "best validation accuracy 0.7948, final 0.7130",
+      "action": "reported with an instability note; no rerun"
+    }
+  ],
+  "reruns": [
+    {
+      "rule": "P3",
+      "comparison": "lowdata-20ng/n25",
+      "tag": "p2long",
+      "flags": [
+        "--max_steps",
+        "3000"
+      ],
+      "seeds": null,
+      "variants": null,
+      "score": true
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-banking77/n10",
+      "tag": "p2long",
+      "flags": [
+        "--max_steps",
+        "3000"
+      ],
+      "seeds": null,
+      "variants": null,
+      "score": true
+    }
+  ],
+  "grids": {}
+}

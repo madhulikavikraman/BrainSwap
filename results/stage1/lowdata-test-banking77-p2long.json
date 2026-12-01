@@ -1,0 +1,549 @@
+{
+  "data_dir": "/home/saatwik/Documents/Projects/BrainSwap/data/banking77/",
+  "results_base": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/",
+  "split": "test",
+  "by_per_class": {
+    "10": {
+      "variants": {
+        "baseline": {
+          "plain_name": "transformer",
+          "seeds": [
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "per_seed_acc": [
+            70.0,
+            70.32467532467533,
+            69.67532467532467,
+            68.53896103896105,
+            69.48051948051948
+          ],
+          "mean_acc": 69.6038961038961,
+          "std_acc": 0.6765411122312088,
+          "per_seed_macro_f1": [
+            69.71537368976095,
+            70.05271332224888,
+            69.49063955709194,
+            67.93062035514836,
+            69.23703956431694
+          ],
+          "mean_macro_f1": 69.2852772977134,
+          "std_macro_f1": 0.8144840278892947,
+          "runs": {
+            "27": {
+              "acc": 0.7,
+              "macro_f1": 0.6971537368976095,
+              "correct": 2156,
+              "total": 3080,
+              "ckpt_sha256": "e84f7ad18c67e96d00b2e80bbd79887bece5f865da35ba76068586ac38a4be8b",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-baseline-n10-seed27-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "28": {
+              "acc": 0.7032467532467532,
+              "macro_f1": 0.7005271332224888,
+              "correct": 2166,
+              "total": 3080,
+              "ckpt_sha256": "9cf8b14552e125b67b917c2567c613b8675632d30f017bff32b40a6c5c1412fa",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-baseline-n10-seed28-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "29": {
+              "acc": 0.6967532467532468,
+              "macro_f1": 0.6949063955709194,
+              "correct": 2146,
+              "total": 3080,
+              "ckpt_sha256": "4b88b18fea4bf700530374f469531fe2740c76756a1cec64ea97a34b20c66e2b",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-baseline-n10-seed29-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "30": {
+              "acc": 0.6853896103896104,
+              "macro_f1": 0.6793062035514836,
+              "correct": 2111,
+              "total": 3080,
+              "ckpt_sha256": "7aba15657b82273e83fe806fdc3459fc8ef16e2269db002f2901dbbba140eaa7",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-baseline-n10-seed30-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "31": {
+              "acc": 0.6948051948051948,
+              "macro_f1": 0.6923703956431695,
+              "correct": 2140,
+              "total": 3080,
+              "ckpt_sha256": "eee761501a0e543829e1ad0d515966aa2d4a4de8d54e13125c11ec93d55ba571",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-baseline-n10-seed31-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            }
+          },
+          "vs": {}
+        },
+        "hpool": {
+          "plain_name": "transformer + learned-query pooling",
+          "seeds": [
+            27,
+            28,
+            29
+          ],
+          "per_seed_acc": [
+            66.52597402597402,
+            64.6103896103896,
+            64.77272727272727
+          ],
+          "mean_acc": 65.3030303030303,
+          "std_acc": 1.0622061434904753,
+          "per_seed_macro_f1": [
+            66.18175844926122,
+            64.40492543815478,
+            64.39270215234755
+          ],
+          "mean_macro_f1": 64.99312867992118,
+          "std_macro_f1": 1.0294017187667786,
+          "runs": {
+            "27": {
+              "acc": 0.6652597402597402,
+              "macro_f1": 0.6618175844926123,
+              "correct": 2049,
+              "total": 3080,
+              "ckpt_sha256": "673622ab3a48f88074da46a5954f506b4f83f89a0e6a52c08d5078312b464333",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hpool-n10-seed27-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "28": {
+              "acc": 0.6461038961038961,
+              "macro_f1": 0.6440492543815477,
+              "correct": 1990,
+              "total": 3080,
+              "ckpt_sha256": "f71eb0dcb217b14f61822f0a8d33e1fafac3580d628ee1221d8138de40024ff5",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hpool-n10-seed28-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "29": {
+              "acc": 0.6477272727272727,
+              "macro_f1": 0.6439270215234755,
+              "correct": 1995,
+              "total": 3080,
+              "ckpt_sha256": "3be7a69a11528ae5a127ca9b2f86a61d022735c0c2d4421260aef204f95881ca",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hpool-n10-seed29-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            }
+          },
+          "vs": {
+            "baseline": {
+              "acc": {
+                "seeds": [
+                  27,
+                  28,
+                  29
+                ],
+                "diffs": [
+                  -3.4740259740259773,
+                  -5.714285714285722,
+                  -4.902597402597408
+                ],
+                "t": {
+                  "n": 3,
+                  "mean": -4.696969696969703,
+                  "conf": 0.95,
+                  "sd": 1.1341970688325953,
+                  "se": 0.6548289830045835,
+                  "t_crit": 4.302652729749462,
+                  "lo": -7.514471408213438,
+                  "hi": -1.8794679857259675,
+                  "t": -7.172818886876952,
+                  "p": 0.01888768038425094
+                },
+                "wilcoxon": {
+                  "n_nonzero": 3,
+                  "stat": 0.0,
+                  "p": 0.25,
+                  "min_possible_p": 0.25
+                },
+                "wins": 0,
+                "losses": 3,
+                "ties": 0,
+                "missing_a": [],
+                "missing_b": []
+              },
+              "macro_f1": {
+                "seeds": [
+                  27,
+                  28,
+                  29
+                ],
+                "diffs": [
+                  -3.533615240499728,
+                  -5.6477878840941,
+                  -5.0979374047443855
+                ],
+                "t": {
+                  "n": 3,
+                  "mean": -4.759780176446071,
+                  "conf": 0.95,
+                  "sd": 1.0969021036621742,
+                  "se": 0.6332967248240231,
+                  "t_crit": 4.302652729749462,
+                  "lo": -7.484636058251548,
+                  "hi": -2.0349242946405943,
+                  "t": -7.515876823409583,
+                  "p": 0.0172461203899784
+                },
+                "wilcoxon": {
+                  "n_nonzero": 3,
+                  "stat": 0.0,
+                  "p": 0.25,
+                  "min_possible_p": 0.25
+                },
+                "wins": 0,
+                "losses": 3,
+                "ties": 0,
+                "missing_a": [],
+                "missing_b": []
+              },
+              "acc_bootstrap_pp": {
+                "n_examples": 3080,
+                "n_seeds": 3,
+                "mean": -4.696969696969696,
+                "lo": -5.422077922077921,
+                "hi": -3.9715909090909127,
+                "p": 0.0,
+                "n_boot": 10000,
+                "conf": 0.95,
+                "seed": 544
+              },
+              "mixed_hardware": false,
+              "device_names": [
+                "NVIDIA GeForce RTX 5060 Laptop GPU"
+              ]
+            }
+          }
+        },
+        "hmem": {
+          "plain_name": "transformer + memory of labeled examples",
+          "seeds": [
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "per_seed_acc": [
+            69.93506493506494,
+            70.9090909090909,
+            69.87012987012987,
+            69.44805194805195,
+            69.70779220779221
+          ],
+          "mean_acc": 69.97402597402598,
+          "std_acc": 0.5554700464543593,
+          "per_seed_macro_f1": [
+            69.71961209977228,
+            70.73584251504832,
+            69.5727290544701,
+            69.02102118875852,
+            69.42267626597229
+          ],
+          "mean_macro_f1": 69.6943762248043,
+          "std_macro_f1": 0.6378312451871344,
+          "runs": {
+            "27": {
+              "acc": 0.6993506493506494,
+              "macro_f1": 0.6971961209977228,
+              "correct": 2154,
+              "total": 3080,
+              "ckpt_sha256": "ac27dd9f84e6d99610b7d6c573f8049507d028968d8525588247eb918438f78e",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hmem-n10-seed27-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "28": {
+              "acc": 0.7090909090909091,
+              "macro_f1": 0.7073584251504832,
+              "correct": 2184,
+              "total": 3080,
+              "ckpt_sha256": "4ee996f2c9b03cc12274bdd02653bafdfb2920d2f3896f7aae3887ffd97a675a",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hmem-n10-seed28-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "29": {
+              "acc": 0.6987012987012987,
+              "macro_f1": 0.695727290544701,
+              "correct": 2152,
+              "total": 3080,
+              "ckpt_sha256": "89fe40b45238645cb86d1f71559d60fa9db9faf95bbb15122b808e380389e4d0",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hmem-n10-seed29-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "30": {
+              "acc": 0.6944805194805195,
+              "macro_f1": 0.6902102118875852,
+              "correct": 2139,
+              "total": 3080,
+              "ckpt_sha256": "3ccff9ab38420d51c1ef78443571695e078eeaadcb8befad0c39fa88906235e3",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hmem-n10-seed30-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "31": {
+              "acc": 0.6970779220779221,
+              "macro_f1": 0.6942267626597228,
+              "correct": 2147,
+              "total": 3080,
+              "ckpt_sha256": "820c2bcd73014954d0cbadfcfb6e8e75ba0c3e4f59fe671fa296c05f14d9901e",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hmem-n10-seed31-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            }
+          },
+          "vs": {
+            "baseline": {
+              "acc": {
+                "seeds": [
+                  27,
+                  28,
+                  29,
+                  30,
+                  31
+                ],
+                "diffs": [
+                  -0.06493506493505663,
+                  0.5844155844155807,
+                  0.1948051948051983,
+                  0.9090909090909065,
+                  0.22727272727273373
+                ],
+                "t": {
+                  "n": 5,
+                  "mean": 0.37012987012987253,
+                  "conf": 0.95,
+                  "sd": 0.3797452342133314,
+                  "se": 0.16982723156651758,
+                  "t_crit": 2.7764451051977934,
+                  "lo": -0.1013861156822774,
+                  "hi": 0.8416458559420225,
+                  "t": 2.1794494717703787,
+                  "p": 0.09480282578972951
+                },
+                "wilcoxon": {
+                  "n_nonzero": 5,
+                  "stat": 1.0,
+                  "p": 0.125,
+                  "min_possible_p": 0.0625
+                },
+                "wins": 4,
+                "losses": 1,
+                "ties": 0,
+                "missing_a": [],
+                "missing_b": []
+              },
+              "macro_f1": {
+                "seeds": [
+                  27,
+                  28,
+                  29,
+                  30,
+                  31
+                ],
+                "diffs": [
+                  0.0042384100113253,
+                  0.6831291927994414,
+                  0.0820894973781634,
+                  1.0904008336101612,
+                  0.18563670165534063
+                ],
+                "t": {
+                  "n": 5,
+                  "mean": 0.40909892709088636,
+                  "conf": 0.95,
+                  "sd": 0.4636937151716304,
+                  "se": 0.2073701335726382,
+                  "t_crit": 2.7764451051977934,
+                  "lo": -0.16665286523107758,
+                  "hi": 0.9848507194128503,
+                  "t": 1.972795792927365,
+                  "p": 0.1197853511051185
+                },
+                "wilcoxon": {
+                  "n_nonzero": 5,
+                  "stat": 0.0,
+                  "p": 0.0625,
+                  "min_possible_p": 0.0625
+                },
+                "wins": 5,
+                "losses": 0,
+                "ties": 0,
+                "missing_a": [],
+                "missing_b": []
+              },
+              "acc_bootstrap_pp": {
+                "n_examples": 3080,
+                "n_seeds": 5,
+                "mean": 0.37012987012987014,
+                "lo": -0.0064935064935064705,
+                "hi": 0.7532467532467532,
+                "p": 0.0542,
+                "n_boot": 10000,
+                "conf": 0.95,
+                "seed": 544
+              },
+              "mixed_hardware": false,
+              "device_names": [
+                "NVIDIA GeForce RTX 5060 Laptop GPU"
+              ]
+            }
+          }
+        },
+        "hpool+hmem": {
+          "plain_name": "learned-query pooling + memory of labeled examples",
+          "seeds": [
+            27,
+            28,
+            29
+          ],
+          "per_seed_acc": [
+            70.42207792207792,
+            69.74025974025973,
+            70.22727272727273
+          ],
+          "mean_acc": 70.12987012987013,
+          "std_acc": 0.3511900592984449,
+          "per_seed_macro_f1": [
+            70.26894163665004,
+            69.54983684200253,
+            70.18916755289632
+          ],
+          "mean_macro_f1": 70.00264867718296,
+          "std_macro_f1": 0.39416988046943535,
+          "runs": {
+            "27": {
+              "acc": 0.7042207792207792,
+              "macro_f1": 0.7026894163665004,
+              "correct": 2169,
+              "total": 3080,
+              "ckpt_sha256": "5553a0a0055c299501db7a5cbe2ef1bfe017fc3f526c61825f6dab7aba6a2a45",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hpool+hmem-n10-seed27-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "28": {
+              "acc": 0.6974025974025974,
+              "macro_f1": 0.6954983684200253,
+              "correct": 2148,
+              "total": 3080,
+              "ckpt_sha256": "e4fb917f18be266a2f02da978940b1bab8c1811f351262a8f861765c67ee74ad",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hpool+hmem-n10-seed28-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "29": {
+              "acc": 0.7022727272727273,
+              "macro_f1": 0.7018916755289633,
+              "correct": 2163,
+              "total": 3080,
+              "ckpt_sha256": "55213d7f1427654778de75e1bea9fcee34c1056ee0008076cc72b1527235b2df",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hpool+hmem-n10-seed29-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            }
+          },
+          "vs": {
+            "baseline": {
+              "acc": {
+                "seeds": [
+                  27,
+                  28,
+                  29
+                ],
+                "diffs": [
+                  0.42207792207791783,
+                  -0.5844155844155949,
+                  0.5519480519480595
+                ],
+                "t": {
+                  "n": 3,
+                  "mean": 0.12987012987012747,
+                  "conf": 0.95,
+                  "sd": 0.6219884435281899,
+                  "se": 0.35910519530383683,
+                  "t_crit": 4.302652729749462,
+                  "lo": -1.4152348189711397,
+                  "hi": 1.6749750787113946,
+                  "t": 0.3616492648073362,
+                  "p": 0.7522479582954069
+                },
+                "wilcoxon": {
+                  "n_nonzero": 3,
+                  "stat": 3.0,
+                  "p": 1.0,
+                  "min_possible_p": 0.25
+                },
+                "wins": 2,
+                "losses": 1,
+                "ties": 0,
+                "missing_a": [],
+                "missing_b": []
+              },
+              "macro_f1": {
+                "seeds": [
+                  27,
+                  28,
+                  29
+                ],
+                "diffs": [
+                  0.5535679468890891,
+                  -0.5028764802463428,
+                  0.6985279958043833
+                ],
+                "t": {
+                  "n": 3,
+                  "mean": 0.24973982081570986,
+                  "conf": 0.95,
+                  "sd": 0.6558024294050959,
+                  "se": 0.3786277091522427,
+                  "t_crit": 4.302652729749462,
+                  "lo": -1.3793637255269726,
+                  "hi": 1.8788433671583922,
+                  "t": 0.6595920340190733,
+                  "p": 0.5773115105846819
+                },
+                "wilcoxon": {
+                  "n_nonzero": 3,
+                  "stat": 1.0,
+                  "p": 0.5,
+                  "min_possible_p": 0.25
+                },
+                "wins": 2,
+                "losses": 1,
+                "ties": 0,
+                "missing_a": [],
+                "missing_b": []
+              },
+              "acc_bootstrap_pp": {
+                "n_examples": 3080,
+                "n_seeds": 3,
+                "mean": 0.12987012987012989,
+                "lo": -0.5194805194805194,
+                "hi": 0.7792207792207793,
+                "p": 0.6924,
+                "n_boot": 10000,
+                "conf": 0.95,
+                "seed": 544
+              },
+              "mixed_hardware": false,
+              "device_names": [
+                "NVIDIA GeForce RTX 5060 Laptop GPU"
+              ]
+            }
+          }
+        }
+      },
+      "missing": [
+        "hpool seed 30",
+        "hpool seed 31",
+        "hpool+hmem seed 30",
+        "hpool+hmem seed 31"
+      ]
+    },
+    "25": {
+      "variants": {},
+      "missing": []
+    }
+  }
+}
