@@ -1,0 +1,55 @@
+{
+  "data_dir": "/home/saatwik/Documents/Projects/BrainSwap/data/sst2/",
+  "results_base": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-sst2/",
+  "split": "test",
+  "by_per_class": {
+    "0": {
+      "variants": {
+        "spiking": {
+          "plain_name": "spiking network",
+          "seeds": [
+            27
+          ],
+          "per_seed_acc": [
+            77.75229357798165
+          ],
+          "mean_acc": 77.75229357798165,
+          "std_acc": 0.0,
+          "per_seed_macro_f1": [
+            77.43126707650273
+          ],
+          "mean_macro_f1": 77.43126707650273,
+          "std_macro_f1": 0.0,
+          "runs": {
+            "27": {
+              "activity_rates": {
+                "layer1": 0.08763528231339188,
+                "layer2": 0.15426300082327113,
+                "layer3": 0.14205521919593853,
+                "layer4": 0.18668787733260153
+              },
+              "mean_tokens": 20.894495412844037,
+              "arch": {
+                "embed_dim": 256,
+                "num_layers": 4,
+                "max_len": 128,
+                "theta": 1.5,
+                "slope": 5.0,
+                "truncation": 8
+              },
+              "acc": 0.7775229357798165,
+              "macro_f1": 0.7743126707650274,
+              "correct": 678,
+              "total": 872,
+              "ckpt_sha256": "fd0fdaa363ec0f1e6f3fe8643f44a79e7b0445b2e7b6e69fb514c2e5054990a5",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-sst2/lowdata-spiking-n0-seed27-p2-theta1.5",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            }
+          },
+          "vs": {}
+        }
+      },
+      "missing": []
+    }
+  }
+}

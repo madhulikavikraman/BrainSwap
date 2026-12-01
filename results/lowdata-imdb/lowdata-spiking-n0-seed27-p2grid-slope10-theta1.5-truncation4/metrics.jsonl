@@ -1,0 +1,2 @@
+{"step": 352, "loss": 0.7051522135734558, "val_acc": 0.5, "train_loss": 0.694879384372722, "window_steps": 352, "nonfinite_losses": 0, "grad_norm_mean": 1.1928911352614788, "grad_norm_max": 3.3160126209259033, "huge_grad_steps": 0, "initial_loss": 0.6962903738021851}
+{"step": 440, "loss": 0.7267121076583862, "val_acc": 0.5, "train_loss": 0.6946934502233159, "window_steps": 88, "nonfinite_losses": 0, "grad_norm_mean": 0.9992559782483361, "grad_norm_max": 2.72566294670105, "huge_grad_steps": 0, "initial_loss": 0.6962903738021851}

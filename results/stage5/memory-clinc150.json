@@ -1,0 +1,569 @@
+{
+  "split": "test",
+  "runs": [
+    {
+      "variant": "hmem",
+      "per_class": 5,
+      "seed": 27,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-clinc150/lowdata-hmem-n5-seed27-p2",
+      "ckpt_sha256": "a63424ae35c4765738ecd0dbeefc0858787f0a8413f52417259d68c67ac8c55c",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.0024444444570690393,
+        "top_label_is_predicted": 0.003777777776122093,
+        "entropy_nats": 6.585585117340088,
+        "effective_items": 724.603759765625,
+        "memory_size": 750
+      },
+      "changes": {
+        "unchanged": 0.6662222146987915,
+        "zeroed": 0.6684444546699524,
+        "shuffled": 0.6666666865348816,
+        "swapped": {
+          "accuracy_before": 0.6849999964237213,
+          "accuracy_after": 0.6849999964237213,
+          "other_class_before": 0.0,
+          "other_class_after": 0.0
+        }
+      },
+      "examples": [
+        {
+          "text": "where do i go to get that work tax form thing",
+          "true": "w2",
+          "predicted": "taxes",
+          "retrieved": [
+            {
+              "text": "is it going to rain today",
+              "label": "weather",
+              "weight": 0.002341308631002903
+            },
+            {
+              "text": "is sparks experiencing bad weather right now",
+              "label": "weather",
+              "weight": 0.002320839324966073
+            },
+            {
+              "text": "what is today's high temperature predicted to be",
+              "label": "weather",
+              "weight": 0.002286439761519432
+            }
+          ]
+        },
+        {
+          "text": "who is the person that brought you to life",
+          "true": "who_made_you",
+          "predicted": "who_made_you",
+          "retrieved": [
+            {
+              "text": "how would they say say goodbye in hawaii",
+              "label": "translate",
+              "weight": 0.002322244690731168
+            },
+            {
+              "text": "can you translate where's the bar into irish for me",
+              "label": "translate",
+              "weight": 0.002302733715623617
+            },
+            {
+              "text": "how do they say hello in germany",
+              "label": "translate",
+              "weight": 0.0022793766111135483
+            }
+          ]
+        },
+        {
+          "text": "what type of fuel does this car utilize",
+          "true": "gas_type",
+          "predicted": "gas_type",
+          "retrieved": [
+            {
+              "text": "does bar tartine in san francisco take reservations",
+              "label": "accept_reservations",
+              "weight": 0.002265446586534381
+            },
+            {
+              "text": "does the zen garden in la take reservations",
+              "label": "accept_reservations",
+              "weight": 0.0022452210541814566
+            },
+            {
+              "text": "do they take reservations at bar tartine",
+              "label": "accept_reservations",
+              "weight": 0.002232401166111231
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hpool+hmem",
+      "per_class": 5,
+      "seed": 27,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-clinc150/lowdata-hpool+hmem-n5-seed27-p2",
+      "ckpt_sha256": "5b6f40109c802e5f783d5cf75c4025fb58fbaa4cf630ccfd59a824a61ab1e591",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.0031111110001802444,
+        "top_label_is_predicted": 0.0031111110001802444,
+        "entropy_nats": 6.418671607971191,
+        "effective_items": 614.4990844726562,
+        "memory_size": 750
+      },
+      "changes": {
+        "unchanged": 0.6620000004768372,
+        "zeroed": 0.6622222065925598,
+        "shuffled": 0.6626666784286499,
+        "swapped": {
+          "accuracy_before": 0.6483333319425583,
+          "accuracy_after": 0.6483333319425583,
+          "other_class_before": 0.0,
+          "other_class_after": 0.0
+        }
+      },
+      "examples": [
+        {
+          "text": "where do i go to get that work tax form thing",
+          "true": "w2",
+          "predicted": "taxes",
+          "retrieved": [
+            {
+              "text": "i want to play my maroon 5 playlist",
+              "label": "play_music",
+              "weight": 0.007305085193365812
+            },
+            {
+              "text": "play that song called bring the noise",
+              "label": "play_music",
+              "weight": 0.007253303192555904
+            },
+            {
+              "text": "i want to hear beatles music",
+              "label": "play_music",
+              "weight": 0.00703994557261467
+            }
+          ]
+        },
+        {
+          "text": "who is the person that brought you to life",
+          "true": "who_made_you",
+          "predicted": "who_made_you",
+          "retrieved": [
+            {
+              "text": "will i need to use a plug converter in el salvador",
+              "label": "plug_type",
+              "weight": 0.0064011067152023315
+            },
+            {
+              "text": "should i bring a converter to barcelona",
+              "label": "plug_type",
+              "weight": 0.0062684835866093636
+            },
+            {
+              "text": "do they use any special type of plug in spain that you need a converter for",
+              "label": "plug_type",
+              "weight": 0.005765802226960659
+            }
+          ]
+        },
+        {
+          "text": "what type of fuel does this car utilize",
+          "true": "gas_type",
+          "predicted": "gas_type",
+          "retrieved": [
+            {
+              "text": "how do i make pumpkin pie",
+              "label": "recipe",
+              "weight": 0.008825630880892277
+            },
+            {
+              "text": "what's a good recipe for chicken divan",
+              "label": "recipe",
+              "weight": 0.008776120841503143
+            },
+            {
+              "text": "what's the best way to make a broccoli salad",
+              "label": "recipe",
+              "weight": 0.0081437723711133
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hmem",
+      "per_class": 5,
+      "seed": 28,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-clinc150/lowdata-hmem-n5-seed28-p2",
+      "ckpt_sha256": "cc5044c01c0f8625833fd64b645ebb427d239c78a0875b35532cefe0c4fdb80d",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.0017777777975425124,
+        "top_label_is_predicted": 0.0024444444570690393,
+        "entropy_nats": 6.5886077880859375,
+        "effective_items": 726.7965698242188,
+        "memory_size": 750
+      },
+      "changes": {
+        "unchanged": 0.6679999828338623,
+        "zeroed": 0.6677777767181396,
+        "shuffled": 0.6677777767181396,
+        "swapped": {
+          "accuracy_before": 0.6733333319425583,
+          "accuracy_after": 0.6733333319425583,
+          "other_class_before": 0.001666666753590107,
+          "other_class_after": 0.001666666753590107
+        }
+      },
+      "examples": [
+        {
+          "text": "where do i go to get that work tax form thing",
+          "true": "w2",
+          "predicted": "taxes",
+          "retrieved": [
+            {
+              "text": "what type of questions may i ask you",
+              "label": "what_can_i_ask_you",
+              "weight": 0.002878316678106785
+            },
+            {
+              "text": "what is the gas mileage for the car that i drive",
+              "label": "mpg",
+              "weight": 0.0028578159399330616
+            },
+            {
+              "text": "what can you answer for me",
+              "label": "what_can_i_ask_you",
+              "weight": 0.00284943962469697
+            }
+          ]
+        },
+        {
+          "text": "who is the person that brought you to life",
+          "true": "who_made_you",
+          "predicted": "who_made_you",
+          "retrieved": [
+            {
+              "text": "how high are the rewards on my discover card",
+              "label": "rewards_balance",
+              "weight": 0.0022060603369027376
+            },
+            {
+              "text": "i am currently out of q tips and need more ordered right away",
+              "label": "order",
+              "weight": 0.0021618425380438566
+            },
+            {
+              "text": "i'm out of soap so will you order me some more",
+              "label": "order",
+              "weight": 0.002138851210474968
+            }
+          ]
+        },
+        {
+          "text": "what type of fuel does this car utilize",
+          "true": "gas_type",
+          "predicted": "gas_type",
+          "retrieved": [
+            {
+              "text": "i would like to switch my insurance plan",
+              "label": "insurance_change",
+              "weight": 0.0023861429654061794
+            },
+            {
+              "text": "how do i go about changing my insurance to a new low monthly premium plan",
+              "label": "insurance_change",
+              "weight": 0.002287230221554637
+            },
+            {
+              "text": "was my last oil change on wednesday",
+              "label": "last_maintenance",
+              "weight": 0.0022554006427526474
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hpool+hmem",
+      "per_class": 5,
+      "seed": 28,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-clinc150/lowdata-hpool+hmem-n5-seed28-p2",
+      "ckpt_sha256": "71663fdf8474fd206f6580d1c5441a68f619af2eedfbcab0efa45e576ec92921",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.005111111328005791,
+        "top_label_is_predicted": 0.004444444552063942,
+        "entropy_nats": 6.389700412750244,
+        "effective_items": 597.5682983398438,
+        "memory_size": 750
+      },
+      "changes": {
+        "unchanged": 0.6724444627761841,
+        "zeroed": 0.6706666946411133,
+        "shuffled": 0.6711111068725586,
+        "swapped": {
+          "accuracy_before": 0.696666669845581,
+          "accuracy_after": 0.696666669845581,
+          "other_class_before": 0.0,
+          "other_class_after": 0.0
+        }
+      },
+      "examples": [
+        {
+          "text": "where do i go to get that work tax form thing",
+          "true": "w2",
+          "predicted": "taxes",
+          "retrieved": [
+            {
+              "text": "what is my balance in checking account",
+              "label": "balance",
+              "weight": 0.005805705673992634
+            },
+            {
+              "text": "is there enough money in my discover account for a new pair of jeans",
+              "label": "balance",
+              "weight": 0.005626045633107424
+            },
+            {
+              "text": "what amount of money is in my bank accounts",
+              "label": "balance",
+              "weight": 0.005308230873197317
+            }
+          ]
+        },
+        {
+          "text": "who is the person that brought you to life",
+          "true": "who_made_you",
+          "predicted": "who_made_you",
+          "retrieved": [
+            {
+              "text": "what kind of plugs will i need when i'm in ecuador",
+              "label": "plug_type",
+              "weight": 0.010058085434138775
+            },
+            {
+              "text": "do i need a plug converter when i visit china",
+              "label": "plug_type",
+              "weight": 0.009878318756818771
+            },
+            {
+              "text": "what kind of electrical outlets do they use in z",
+              "label": "plug_type",
+              "weight": 0.009774933569133282
+            }
+          ]
+        },
+        {
+          "text": "what type of fuel does this car utilize",
+          "true": "gas_type",
+          "predicted": "gas_type",
+          "retrieved": [
+            {
+              "text": "check and confirm reservations at ruth chris for carol lee",
+              "label": "confirm_reservation",
+              "weight": 0.0055505442433059216
+            },
+            {
+              "text": "i need you to confirm that there is a reservation under the name david kramer for 7:00 pm at pietro's",
+              "label": "confirm_reservation",
+              "weight": 0.005476096644997597
+            },
+            {
+              "text": "please confirm my reservation for morton's at 5 pm",
+              "label": "confirm_reservation",
+              "weight": 0.005125788971781731
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hmem",
+      "per_class": 5,
+      "seed": 29,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-clinc150/lowdata-hmem-n5-seed29-p2",
+      "ckpt_sha256": "24e3707bf6afa609d1a428692b8c1e40abfd28257f5a436a1c9ea146e24d2226",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.004444444552063942,
+        "top_label_is_predicted": 0.004444444552063942,
+        "entropy_nats": 6.590851306915283,
+        "effective_items": 728.4174194335938,
+        "memory_size": 750
+      },
+      "changes": {
+        "unchanged": 0.6944444179534912,
+        "zeroed": 0.6946666836738586,
+        "shuffled": 0.6940000057220459,
+        "swapped": {
+          "accuracy_before": 0.7116666615009308,
+          "accuracy_after": 0.7099999904632568,
+          "other_class_before": 0.0,
+          "other_class_after": 0.0
+        }
+      },
+      "examples": [
+        {
+          "text": "where do i go to get that work tax form thing",
+          "true": "w2",
+          "predicted": "exchange_rate",
+          "retrieved": [
+            {
+              "text": "what kind of petrol goes in the tank",
+              "label": "gas_type",
+              "weight": 0.002250859746709466
+            },
+            {
+              "text": "how's life",
+              "label": "greeting",
+              "weight": 0.002211551880463958
+            },
+            {
+              "text": "hi ai",
+              "label": "greeting",
+              "weight": 0.002206906909123063
+            }
+          ]
+        },
+        {
+          "text": "who is the person that brought you to life",
+          "true": "who_made_you",
+          "predicted": "meaning_of_life",
+          "retrieved": [
+            {
+              "text": "can you look up what my shopping list has on it",
+              "label": "shopping_list",
+              "weight": 0.0027014960069209337
+            },
+            {
+              "text": "can you tell me the tasks on my to-do list",
+              "label": "todo_list",
+              "weight": 0.002689250046387315
+            },
+            {
+              "text": "does my shopping list include apples right now",
+              "label": "shopping_list",
+              "weight": 0.0026403353549540043
+            }
+          ]
+        },
+        {
+          "text": "what type of fuel does this car utilize",
+          "true": "gas_type",
+          "predicted": "gas_type",
+          "retrieved": [
+            {
+              "text": "please tell me how to ask for a taxi in french",
+              "label": "translate",
+              "weight": 0.003006901126354933
+            },
+            {
+              "text": "what spanish word means hello",
+              "label": "translate",
+              "weight": 0.002941408194601536
+            },
+            {
+              "text": "can you tell me how i would normally say thank you as a french person",
+              "label": "translate",
+              "weight": 0.0029258248396217823
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hpool+hmem",
+      "per_class": 5,
+      "seed": 29,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-clinc150/lowdata-hpool+hmem-n5-seed29-p2",
+      "ckpt_sha256": "8e32945c0fc320e011f609ed29e71fab20cb6b97d4b96729c2cf844a67929bf1",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.007777777966111898,
+        "top_label_is_predicted": 0.00844444427639246,
+        "entropy_nats": 6.5080180168151855,
+        "effective_items": 671.1666259765625,
+        "memory_size": 750
+      },
+      "changes": {
+        "unchanged": 0.6782222390174866,
+        "zeroed": 0.6753333210945129,
+        "shuffled": 0.6773333549499512,
+        "swapped": {
+          "accuracy_before": 0.684999993443489,
+          "accuracy_after": 0.684999993443489,
+          "other_class_before": 0.0,
+          "other_class_after": 0.0
+        }
+      },
+      "examples": [
+        {
+          "text": "where do i go to get that work tax form thing",
+          "true": "w2",
+          "predicted": "w2",
+          "retrieved": [
+            {
+              "text": "i need to do dishes put it on my to do list",
+              "label": "todo_list_update",
+              "weight": 0.005416217725723982
+            },
+            {
+              "text": "please put my acupuncture appointment on my to list",
+              "label": "todo_list_update",
+              "weight": 0.005267532542347908
+            },
+            {
+              "text": "add to my task list get carpet cleaned",
+              "label": "todo_list_update",
+              "weight": 0.004885754082351923
+            }
+          ]
+        },
+        {
+          "text": "who is the person that brought you to life",
+          "true": "who_made_you",
+          "predicted": "meaning_of_life",
+          "retrieved": [
+            {
+              "text": "no way",
+              "label": "no",
+              "weight": 0.0061603812500834465
+            },
+            {
+              "text": "no, that is not right",
+              "label": "no",
+              "weight": 0.006156192161142826
+            },
+            {
+              "text": "no, that can't be right",
+              "label": "no",
+              "weight": 0.006074090953916311
+            }
+          ]
+        },
+        {
+          "text": "what type of fuel does this car utilize",
+          "true": "gas_type",
+          "predicted": "gas_type",
+          "retrieved": [
+            {
+              "text": "give adam my gps coordinates",
+              "label": "share_location",
+              "weight": 0.009240016341209412
+            },
+            {
+              "text": "please allow dan to see my location",
+              "label": "share_location",
+              "weight": 0.00834880955517292
+            },
+            {
+              "text": "share my gps location with steve",
+              "label": "share_location",
+              "weight": 0.008242212235927582
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

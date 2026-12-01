@@ -1,0 +1,580 @@
+{
+  "split": "test",
+  "unseen_classes": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    11,
+    13,
+    18,
+    24,
+    29,
+    32,
+    34,
+    35,
+    39,
+    40,
+    41,
+    50,
+    51,
+    54,
+    57,
+    58,
+    60,
+    64,
+    69,
+    71,
+    76
+  ],
+  "per_seed": {
+    "27": {
+      "devices": [
+        "NVIDIA GeForce RTX 5060 Laptop GPU"
+      ],
+      "ckpt_sha256": {
+        "baseline": "7cef21eefc10694f57b6ab57476cc79ac2c73adefad09f605f836d414baf368c",
+        "hmem_open": "b0098f5e452b4f2e028203434cc2d0a00f0e479909efd0fd079fe94d2aa6a187"
+      },
+      "shots": {
+        "1": {
+          "scores": {
+            "baseline": {
+              "seen_acc": 0.8555,
+              "unseen_acc": 0.0,
+              "harmonic_mean": 0.0,
+              "acc": 0.5555194805194805,
+              "macro_f1": 0.4495534604804133
+            },
+            "hmem_open": {
+              "seen_acc": 0.7085,
+              "unseen_acc": 0.12037037037037036,
+              "harmonic_mean": 0.20577984316003484,
+              "acc": 0.5022727272727273,
+              "macro_f1": 0.459910412263735
+            },
+            "knn": {
+              "seen_acc": 0.8495,
+              "unseen_acc": 0.14537037037037037,
+              "harmonic_mean": 0.2482577294641029,
+              "acc": 0.6025974025974026,
+              "macro_f1": 0.5408022969037897
+            },
+            "prototype": {
+              "seen_acc": 0.837,
+              "unseen_acc": 0.18981481481481483,
+              "harmonic_mean": 0.3094520992641754,
+              "acc": 0.6100649350649351,
+              "macro_f1": 0.5613416605802314
+            },
+            "finetune_k": {
+              "seen_acc": 0.8355,
+              "unseen_acc": 0.10555555555555556,
+              "harmonic_mean": 0.18743137139146349,
+              "acc": 0.5795454545454546,
+              "macro_f1": 0.5114821737944291
+            }
+          },
+          "knn_k": 1,
+          "ranks": {
+            "any_new_example_top1": 0.1398148089647293,
+            "any_new_example_median_rank": 20.0,
+            "own_class_top1": 0.06388889253139496,
+            "own_class_median_rank": 71.0
+          },
+          "changes": {
+            "unchanged": 0.5022727251052856,
+            "zeroed": 0.012987012974917889,
+            "shuffled": 0.012012987397611141,
+            "swapped": {
+              "accuracy_before": 0.20750000048428774,
+              "accuracy_after": 0.0037500000558793544,
+              "other_class_before": 0.0037500000558793544,
+              "other_class_after": 0.20750000048428774
+            }
+          }
+        },
+        "5": {
+          "scores": {
+            "baseline": {
+              "seen_acc": 0.8555,
+              "unseen_acc": 0.0,
+              "harmonic_mean": 0.0,
+              "acc": 0.5555194805194805,
+              "macro_f1": 0.4495534604804133
+            },
+            "hmem_open": {
+              "seen_acc": 0.6925,
+              "unseen_acc": 0.25925925925925924,
+              "harmonic_mean": 0.3772740538962934,
+              "acc": 0.5405844155844156,
+              "macro_f1": 0.5247649996187729
+            },
+            "knn": {
+              "seen_acc": 0.822,
+              "unseen_acc": 0.3314814814814815,
+              "harmonic_mean": 0.47244413049062417,
+              "acc": 0.65,
+              "macro_f1": 0.6290937244322715
+            },
+            "prototype": {
+              "seen_acc": 0.829,
+              "unseen_acc": 0.23703703703703705,
+              "harmonic_mean": 0.36866205746447556,
+              "acc": 0.6214285714285714,
+              "macro_f1": 0.580172777739487
+            },
+            "finetune_k": {
+              "seen_acc": 0.837,
+              "unseen_acc": 0.5574074074074075,
+              "harmonic_mean": 0.6691731520093495,
+              "acc": 0.7389610389610389,
+              "macro_f1": 0.7314881564633138
+            }
+          },
+          "knn_k": 1,
+          "ranks": {
+            "any_new_example_top1": 0.41018518805503845,
+            "any_new_example_median_rank": 2.0,
+            "own_class_top1": 0.2101851850748062,
+            "own_class_median_rank": 13.0
+          },
+          "changes": {
+            "unchanged": 0.5405844449996948,
+            "zeroed": 0.012987012974917889,
+            "shuffled": 0.006168831139802933,
+            "swapped": {
+              "accuracy_before": 0.36374999582767487,
+              "accuracy_after": 0.002500000037252903,
+              "other_class_before": 0.002500000037252903,
+              "other_class_after": 0.36374999582767487
+            }
+          }
+        },
+        "10": {
+          "scores": {
+            "baseline": {
+              "seen_acc": 0.8555,
+              "unseen_acc": 0.0,
+              "harmonic_mean": 0.0,
+              "acc": 0.5555194805194805,
+              "macro_f1": 0.4495534604804133
+            },
+            "hmem_open": {
+              "seen_acc": 0.682,
+              "unseen_acc": 0.3175925925925926,
+              "harmonic_mean": 0.4333728556078402,
+              "acc": 0.5542207792207792,
+              "macro_f1": 0.5443143826002205
+            },
+            "knn": {
+              "seen_acc": 0.798,
+              "unseen_acc": 0.4398148148148148,
+              "harmonic_mean": 0.5670835702103467,
+              "acc": 0.6724025974025974,
+              "macro_f1": 0.6621848126260035
+            },
+            "prototype": {
+              "seen_acc": 0.828,
+              "unseen_acc": 0.2777777777777778,
+              "harmonic_mean": 0.41599678456591643,
+              "acc": 0.6350649350649351,
+              "macro_f1": 0.599957022747334
+            },
+            "finetune_k": {
+              "seen_acc": 0.8185,
+              "unseen_acc": 0.7083333333333334,
+              "harmonic_mean": 0.7594422006331187,
+              "acc": 0.7798701298701298,
+              "macro_f1": 0.7779885574742853
+            }
+          },
+          "knn_k": 1,
+          "ranks": {
+            "any_new_example_top1": 0.5638889074325562,
+            "any_new_example_median_rank": 1.0,
+            "own_class_top1": 0.3027777671813965,
+            "own_class_median_rank": 5.0
+          },
+          "changes": {
+            "unchanged": 0.5542207956314087,
+            "zeroed": 0.012987012974917889,
+            "shuffled": 0.008766233921051025,
+            "swapped": {
+              "accuracy_before": 0.41500000208616256,
+              "accuracy_after": 0.002500000037252903,
+              "other_class_before": 0.002500000037252903,
+              "other_class_after": 0.41500000208616256
+            }
+          }
+        }
+      }
+    },
+    "28": {
+      "devices": [
+        "NVIDIA GeForce RTX 5060 Laptop GPU"
+      ],
+      "ckpt_sha256": {
+        "baseline": "12dbcaa5fb738049f8f062240f32cc3a72a27aaff98d774a384c4c694b89912c",
+        "hmem_open": "858bb22421df9dc96a32f8a48647415fdbd28dd9991de1cc9ef0811134702ceb"
+      },
+      "shots": {
+        "1": {
+          "scores": {
+            "baseline": {
+              "seen_acc": 0.85,
+              "unseen_acc": 0.0,
+              "harmonic_mean": 0.0,
+              "acc": 0.551948051948052,
+              "macro_f1": 0.4463611653041698
+            },
+            "hmem_open": {
+              "seen_acc": 0.723,
+              "unseen_acc": 0.1638888888888889,
+              "harmonic_mean": 0.26720746680030066,
+              "acc": 0.5269480519480519,
+              "macro_f1": 0.48688311016059255
+            },
+            "knn": {
+              "seen_acc": 0.8355,
+              "unseen_acc": 0.10462962962962963,
+              "harmonic_mean": 0.18597021687316564,
+              "acc": 0.5792207792207792,
+              "macro_f1": 0.5103081015775172
+            },
+            "prototype": {
+              "seen_acc": 0.8205,
+              "unseen_acc": 0.15185185185185185,
+              "harmonic_mean": 0.2562744015083703,
+              "acc": 0.586038961038961,
+              "macro_f1": 0.530870315916317
+            },
+            "finetune_k": {
+              "seen_acc": 0.824,
+              "unseen_acc": 0.0962962962962963,
+              "harmonic_mean": 0.17244043786220217,
+              "acc": 0.5688311688311688,
+              "macro_f1": 0.5007095603031855
+            }
+          },
+          "knn_k": 1,
+          "ranks": {
+            "any_new_example_top1": 0.21203704178333282,
+            "any_new_example_median_rank": 14.0,
+            "own_class_top1": 0.10092592239379883,
+            "own_class_median_rank": 70.0
+          },
+          "changes": {
+            "unchanged": 0.5269480347633362,
+            "zeroed": 0.012987012974917889,
+            "shuffled": 0.015909090638160706,
+            "swapped": {
+              "accuracy_before": 0.21000000089406967,
+              "accuracy_after": 0.005000000167638063,
+              "other_class_before": 0.005000000167638063,
+              "other_class_after": 0.21000000089406967
+            }
+          }
+        },
+        "5": {
+          "scores": {
+            "baseline": {
+              "seen_acc": 0.85,
+              "unseen_acc": 0.0,
+              "harmonic_mean": 0.0,
+              "acc": 0.551948051948052,
+              "macro_f1": 0.4463611653041698
+            },
+            "hmem_open": {
+              "seen_acc": 0.691,
+              "unseen_acc": 0.2833333333333333,
+              "harmonic_mean": 0.4018816284639069,
+              "acc": 0.548051948051948,
+              "macro_f1": 0.5385773605711385
+            },
+            "knn": {
+              "seen_acc": 0.8075,
+              "unseen_acc": 0.2833333333333333,
+              "harmonic_mean": 0.4194805194805195,
+              "acc": 0.6237012987012988,
+              "macro_f1": 0.5973847772240549
+            },
+            "prototype": {
+              "seen_acc": 0.8265,
+              "unseen_acc": 0.2212962962962963,
+              "harmonic_mean": 0.3491163111291777,
+              "acc": 0.6142857142857143,
+              "macro_f1": 0.568423111265732
+            },
+            "finetune_k": {
+              "seen_acc": 0.83,
+              "unseen_acc": 0.46944444444444444,
+              "harmonic_mean": 0.5997007268063275,
+              "acc": 0.7035714285714286,
+              "macro_f1": 0.6893908303045052
+            }
+          },
+          "knn_k": 1,
+          "ranks": {
+            "any_new_example_top1": 0.49259260296821594,
+            "any_new_example_median_rank": 2.0,
+            "own_class_top1": 0.24351851642131805,
+            "own_class_median_rank": 8.0
+          },
+          "changes": {
+            "unchanged": 0.5480519533157349,
+            "zeroed": 0.012987012974917889,
+            "shuffled": 0.009415584616363049,
+            "swapped": {
+              "accuracy_before": 0.3649999976158142,
+              "accuracy_after": 0.0062500000931322575,
+              "other_class_before": 0.0062500000931322575,
+              "other_class_after": 0.3649999976158142
+            }
+          }
+        },
+        "10": {
+          "scores": {
+            "baseline": {
+              "seen_acc": 0.85,
+              "unseen_acc": 0.0,
+              "harmonic_mean": 0.0,
+              "acc": 0.551948051948052,
+              "macro_f1": 0.4463611653041698
+            },
+            "hmem_open": {
+              "seen_acc": 0.6935,
+              "unseen_acc": 0.35555555555555557,
+              "harmonic_mean": 0.4700947942593867,
+              "acc": 0.575,
+              "macro_f1": 0.5698284128358783
+            },
+            "knn": {
+              "seen_acc": 0.7795,
+              "unseen_acc": 0.4111111111111111,
+              "harmonic_mean": 0.5383136577854509,
+              "acc": 0.6503246753246753,
+              "macro_f1": 0.6411815537447848
+            },
+            "prototype": {
+              "seen_acc": 0.8215,
+              "unseen_acc": 0.29814814814814816,
+              "harmonic_mean": 0.4375101304973454,
+              "acc": 0.637987012987013,
+              "macro_f1": 0.6051735771053152
+            },
+            "finetune_k": {
+              "seen_acc": 0.811,
+              "unseen_acc": 0.6574074074074074,
+              "harmonic_mean": 0.7261709587106213,
+              "acc": 0.7571428571428571,
+              "macro_f1": 0.753383114125742
+            }
+          },
+          "knn_k": 1,
+          "ranks": {
+            "any_new_example_top1": 0.6101852059364319,
+            "any_new_example_median_rank": 1.0,
+            "own_class_top1": 0.33796295523643494,
+            "own_class_median_rank": 3.0
+          },
+          "changes": {
+            "unchanged": 0.574999988079071,
+            "zeroed": 0.012987012974917889,
+            "shuffled": 0.011688311584293842,
+            "swapped": {
+              "accuracy_before": 0.40000000670552255,
+              "accuracy_after": 0.0062500000931322575,
+              "other_class_before": 0.0062500000931322575,
+              "other_class_after": 0.40000000670552255
+            }
+          }
+        }
+      }
+    },
+    "29": {
+      "devices": [
+        "NVIDIA GeForce RTX 5060 Laptop GPU"
+      ],
+      "ckpt_sha256": {
+        "baseline": "739349726d59dd1e07dcc166f6df47469f16a7aa62738140eab3015e875b17dd",
+        "hmem_open": "fd04e72199da56fdd6964c7635c0f95e2756301240f33ffd3cc9b632afcdd132"
+      },
+      "shots": {
+        "1": {
+          "scores": {
+            "baseline": {
+              "seen_acc": 0.8445,
+              "unseen_acc": 0.0,
+              "harmonic_mean": 0.0,
+              "acc": 0.5483766233766234,
+              "macro_f1": 0.444646461581179
+            },
+            "hmem_open": {
+              "seen_acc": 0.703,
+              "unseen_acc": 0.1824074074074074,
+              "harmonic_mean": 0.2896574081820463,
+              "acc": 0.5204545454545455,
+              "macro_f1": 0.47623130875613984
+            },
+            "knn": {
+              "seen_acc": 0.8325,
+              "unseen_acc": 0.1,
+              "harmonic_mean": 0.17855227882037533,
+              "acc": 0.5756493506493506,
+              "macro_f1": 0.5062440819944031
+            },
+            "prototype": {
+              "seen_acc": 0.8195,
+              "unseen_acc": 0.13425925925925927,
+              "harmonic_mean": 0.23071956973380192,
+              "acc": 0.5792207792207792,
+              "macro_f1": 0.5179430790133617
+            },
+            "finetune_k": {
+              "seen_acc": 0.8225,
+              "unseen_acc": 0.08611111111111111,
+              "harmonic_mean": 0.15590033628859673,
+              "acc": 0.5642857142857143,
+              "macro_f1": 0.49165127764903704
+            }
+          },
+          "knn_k": 1,
+          "ranks": {
+            "any_new_example_top1": 0.17222222685813904,
+            "any_new_example_median_rank": 15.0,
+            "own_class_top1": 0.09907407313585281,
+            "own_class_median_rank": 128.0
+          },
+          "changes": {
+            "unchanged": 0.5204545259475708,
+            "zeroed": 0.012987012974917889,
+            "shuffled": 0.014935065060853958,
+            "swapped": {
+              "accuracy_before": 0.24875000286847354,
+              "accuracy_after": 0.002500000037252903,
+              "other_class_before": 0.002500000037252903,
+              "other_class_after": 0.24875000286847354
+            }
+          }
+        },
+        "5": {
+          "scores": {
+            "baseline": {
+              "seen_acc": 0.8445,
+              "unseen_acc": 0.0,
+              "harmonic_mean": 0.0,
+              "acc": 0.5483766233766234,
+              "macro_f1": 0.444646461581179
+            },
+            "hmem_open": {
+              "seen_acc": 0.691,
+              "unseen_acc": 0.28055555555555556,
+              "harmonic_mean": 0.3990793687099725,
+              "acc": 0.547077922077922,
+              "macro_f1": 0.5275855750057119
+            },
+            "knn": {
+              "seen_acc": 0.8055,
+              "unseen_acc": 0.2962962962962963,
+              "harmonic_mean": 0.4332319276602182,
+              "acc": 0.6269480519480519,
+              "macro_f1": 0.6016235048128015
+            },
+            "prototype": {
+              "seen_acc": 0.8205,
+              "unseen_acc": 0.22592592592592592,
+              "harmonic_mean": 0.3542959279381316,
+              "acc": 0.612012987012987,
+              "macro_f1": 0.5684172103188516
+            },
+            "finetune_k": {
+              "seen_acc": 0.8245,
+              "unseen_acc": 0.45092592592592595,
+              "harmonic_mean": 0.5830027732202749,
+              "acc": 0.6935064935064935,
+              "macro_f1": 0.6790106794114535
+            }
+          },
+          "knn_k": 1,
+          "ranks": {
+            "any_new_example_top1": 0.4472222328186035,
+            "any_new_example_median_rank": 2.0,
+            "own_class_top1": 0.24351851642131805,
+            "own_class_median_rank": 13.0
+          },
+          "changes": {
+            "unchanged": 0.5470778942108154,
+            "zeroed": 0.012987012974917889,
+            "shuffled": 0.011363636702299118,
+            "swapped": {
+              "accuracy_before": 0.3300000041723251,
+              "accuracy_after": 0.0037500000558793544,
+              "other_class_before": 0.0037500000558793544,
+              "other_class_after": 0.3300000041723251
+            }
+          }
+        },
+        "10": {
+          "scores": {
+            "baseline": {
+              "seen_acc": 0.8445,
+              "unseen_acc": 0.0,
+              "harmonic_mean": 0.0,
+              "acc": 0.5483766233766234,
+              "macro_f1": 0.444646461581179
+            },
+            "hmem_open": {
+              "seen_acc": 0.6845,
+              "unseen_acc": 0.3277777777777778,
+              "harmonic_mean": 0.4432852203501454,
+              "acc": 0.5594155844155844,
+              "macro_f1": 0.5474147065175243
+            },
+            "knn": {
+              "seen_acc": 0.7855,
+              "unseen_acc": 0.4305555555555556,
+              "harmonic_mean": 0.5562268719448125,
+              "acc": 0.6610389610389611,
+              "macro_f1": 0.6513417213632666
+            },
+            "prototype": {
+              "seen_acc": 0.818,
+              "unseen_acc": 0.2712962962962963,
+              "harmonic_mean": 0.40745639386624055,
+              "acc": 0.6262987012987012,
+              "macro_f1": 0.5918550857213714
+            },
+            "finetune_k": {
+              "seen_acc": 0.81,
+              "unseen_acc": 0.6675925925925926,
+              "harmonic_mean": 0.7319338262940218,
+              "acc": 0.7600649350649351,
+              "macro_f1": 0.7565645579019131
+            }
+          },
+          "knn_k": 1,
+          "ranks": {
+            "any_new_example_top1": 0.5703703761100769,
+            "any_new_example_median_rank": 1.0,
+            "own_class_top1": 0.31481480598449707,
+            "own_class_median_rank": 5.0
+          },
+          "changes": {
+            "unchanged": 0.5594155788421631,
+            "zeroed": 0.012987012974917889,
+            "shuffled": 0.008116883225739002,
+            "swapped": {
+              "accuracy_before": 0.3362500034272671,
+              "accuracy_after": 0.0062500000931322575,
+              "other_class_before": 0.0062500000931322575,
+              "other_class_after": 0.3362500034272671
+            }
+          }
+        }
+      }
+    }
+  }
+}

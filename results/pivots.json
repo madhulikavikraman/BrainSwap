@@ -58,6 +58,13 @@
     },
     {
       "rule": "P3",
+      "comparison": "lowdata-banking77-seen/n25",
+      "run": "lowdata-baseline-n25-seed29-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
       "comparison": "lowdata-banking77/n10",
       "run": "lowdata-hpool-n10-seed27-p2",
       "what": "best result came at the training limit",
@@ -146,6 +153,102 @@
       "run": "lowdata-analog-n25-seed29-p2",
       "what": "best result came at the training limit",
       "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P1",
+      "comparison": "lowdata-clinc150/n5",
+      "run": "lowdata-hpool-n5-seed28-p2",
+      "what": "best validation accuracy 0.6040, final 0.4950",
+      "action": "reported with an instability note; no rerun"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-clinc150/n5",
+      "run": "lowdata-baseline_wide-n5-seed29-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "run": "lowdata-spiking-n0-seed27-p2",
+      "what": "validation accuracy at chance",
+      "action": "validation grid, then rerun both modes"
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "run": "lowdata-analog-n0-seed27-p2",
+      "what": "validation accuracy at chance",
+      "action": "validation grid, then rerun both modes"
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "run": "lowdata-spiking-n0-seed28-p2",
+      "what": "validation accuracy at chance",
+      "action": "validation grid, then rerun both modes"
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "run": "lowdata-analog-n0-seed28-p2",
+      "what": "validation accuracy at chance",
+      "action": "validation grid, then rerun both modes"
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "run": "lowdata-spiking-n0-seed29-p2",
+      "what": "validation accuracy at chance",
+      "action": "validation grid, then rerun both modes"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "run": "lowdata-analog-n0-seed29-p2",
+      "what": "best result came at the training limit",
+      "action": "P2 comes first; P3 then checks the runs that use its chosen setting"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "run": "lowdata-spiking-n0-seed27-p2tuned",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-sst2/n0/recurrent",
+      "run": "lowdata-spiking-n0-seed27-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-sst2/n0/recurrent",
+      "run": "lowdata-analog-n0-seed27-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-sst2/n0/recurrent",
+      "run": "lowdata-spiking-n0-seed29-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P4",
+      "comparison": "H2, 5 new examples per intent",
+      "what": "hmem_open 0.2657 <= knn 0.3025",
+      "action": "reported as is, with the memory changes"
+    },
+    {
+      "rule": "P4",
+      "comparison": "H2, 10 new examples per intent",
+      "what": "hmem_open 0.3170 <= knn 0.4259",
+      "action": "reported as is, with the memory changes"
     }
   ],
   "reruns": [
@@ -176,6 +279,18 @@
     {
       "rule": "P3",
       "comparison": "lowdata-20ng/n25/recurrent",
+      "tag": "p2long",
+      "flags": [
+        "--max_steps",
+        "3000"
+      ],
+      "seeds": null,
+      "variants": null,
+      "score": true
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-banking77-seen/n25",
       "tag": "p2long",
       "flags": [
         "--max_steps",
@@ -220,7 +335,832 @@
       "seeds": null,
       "variants": null,
       "score": true
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-clinc150/n5",
+      "tag": "p2long",
+      "flags": [
+        "--max_steps",
+        "3000"
+      ],
+      "seeds": null,
+      "variants": null,
+      "score": true
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope2-theta0.5-truncation4",
+      "flags": [
+        "--slope",
+        "2",
+        "--theta",
+        "0.5",
+        "--truncation",
+        "4",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope2-theta0.5-truncation8",
+      "flags": [
+        "--slope",
+        "2",
+        "--theta",
+        "0.5",
+        "--truncation",
+        "8",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope2-theta0.5-truncation16",
+      "flags": [
+        "--slope",
+        "2",
+        "--theta",
+        "0.5",
+        "--truncation",
+        "16",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope2-theta1.0-truncation4",
+      "flags": [
+        "--slope",
+        "2",
+        "--theta",
+        "1.0",
+        "--truncation",
+        "4",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope2-theta1.0-truncation8",
+      "flags": [
+        "--slope",
+        "2",
+        "--theta",
+        "1.0",
+        "--truncation",
+        "8",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope2-theta1.0-truncation16",
+      "flags": [
+        "--slope",
+        "2",
+        "--theta",
+        "1.0",
+        "--truncation",
+        "16",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope2-theta1.5-truncation4",
+      "flags": [
+        "--slope",
+        "2",
+        "--theta",
+        "1.5",
+        "--truncation",
+        "4",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope2-theta1.5-truncation8",
+      "flags": [
+        "--slope",
+        "2",
+        "--theta",
+        "1.5",
+        "--truncation",
+        "8",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope2-theta1.5-truncation16",
+      "flags": [
+        "--slope",
+        "2",
+        "--theta",
+        "1.5",
+        "--truncation",
+        "16",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope5-theta0.5-truncation4",
+      "flags": [
+        "--slope",
+        "5",
+        "--theta",
+        "0.5",
+        "--truncation",
+        "4",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope5-theta0.5-truncation8",
+      "flags": [
+        "--slope",
+        "5",
+        "--theta",
+        "0.5",
+        "--truncation",
+        "8",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope5-theta0.5-truncation16",
+      "flags": [
+        "--slope",
+        "5",
+        "--theta",
+        "0.5",
+        "--truncation",
+        "16",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope5-theta1.0-truncation4",
+      "flags": [
+        "--slope",
+        "5",
+        "--theta",
+        "1.0",
+        "--truncation",
+        "4",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope5-theta1.0-truncation8",
+      "flags": [
+        "--slope",
+        "5",
+        "--theta",
+        "1.0",
+        "--truncation",
+        "8",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope5-theta1.0-truncation16",
+      "flags": [
+        "--slope",
+        "5",
+        "--theta",
+        "1.0",
+        "--truncation",
+        "16",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope5-theta1.5-truncation4",
+      "flags": [
+        "--slope",
+        "5",
+        "--theta",
+        "1.5",
+        "--truncation",
+        "4",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope5-theta1.5-truncation8",
+      "flags": [
+        "--slope",
+        "5",
+        "--theta",
+        "1.5",
+        "--truncation",
+        "8",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope5-theta1.5-truncation16",
+      "flags": [
+        "--slope",
+        "5",
+        "--theta",
+        "1.5",
+        "--truncation",
+        "16",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope10-theta0.5-truncation4",
+      "flags": [
+        "--slope",
+        "10",
+        "--theta",
+        "0.5",
+        "--truncation",
+        "4",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope10-theta0.5-truncation8",
+      "flags": [
+        "--slope",
+        "10",
+        "--theta",
+        "0.5",
+        "--truncation",
+        "8",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope10-theta0.5-truncation16",
+      "flags": [
+        "--slope",
+        "10",
+        "--theta",
+        "0.5",
+        "--truncation",
+        "16",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope10-theta1.0-truncation4",
+      "flags": [
+        "--slope",
+        "10",
+        "--theta",
+        "1.0",
+        "--truncation",
+        "4",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope10-theta1.0-truncation8",
+      "flags": [
+        "--slope",
+        "10",
+        "--theta",
+        "1.0",
+        "--truncation",
+        "8",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope10-theta1.0-truncation16",
+      "flags": [
+        "--slope",
+        "10",
+        "--theta",
+        "1.0",
+        "--truncation",
+        "16",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope10-theta1.5-truncation4",
+      "flags": [
+        "--slope",
+        "10",
+        "--theta",
+        "1.5",
+        "--truncation",
+        "4",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope10-theta1.5-truncation8",
+      "flags": [
+        "--slope",
+        "10",
+        "--theta",
+        "1.5",
+        "--truncation",
+        "8",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2grid-slope10-theta1.5-truncation16",
+      "flags": [
+        "--slope",
+        "10",
+        "--theta",
+        "1.5",
+        "--truncation",
+        "16",
+        "--max_steps",
+        "440"
+      ],
+      "seeds": [
+        27
+      ],
+      "variants": [
+        "spiking"
+      ],
+      "score": false
+    },
+    {
+      "rule": "P2",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2tuned",
+      "flags": [
+        "--slope",
+        "2",
+        "--theta",
+        "1.0",
+        "--truncation",
+        "16"
+      ],
+      "seeds": null,
+      "variants": null,
+      "score": true
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-imdb/n0/recurrent",
+      "tag": "p2tunedlong",
+      "flags": [
+        "--slope",
+        "2",
+        "--theta",
+        "1.0",
+        "--truncation",
+        "16",
+        "--max_steps",
+        "2640"
+      ],
+      "seeds": null,
+      "variants": null,
+      "score": true
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-sst2/n0/recurrent",
+      "tag": "p2long",
+      "flags": [
+        "--max_steps",
+        "7110"
+      ],
+      "seeds": null,
+      "variants": null,
+      "score": true
     }
   ],
-  "grids": {}
+  "grids": {
+    "lowdata-imdb/n0/recurrent": {
+      "variant": "spiking",
+      "grid": [
+        {
+          "slope": 2,
+          "theta": 0.5,
+          "truncation": 4,
+          "validation": 0.552
+        },
+        {
+          "slope": 2,
+          "theta": 0.5,
+          "truncation": 8,
+          "validation": 0.6504
+        },
+        {
+          "slope": 2,
+          "theta": 0.5,
+          "truncation": 16,
+          "validation": 0.6464
+        },
+        {
+          "slope": 2,
+          "theta": 1.0,
+          "truncation": 4,
+          "validation": 0.5516
+        },
+        {
+          "slope": 2,
+          "theta": 1.0,
+          "truncation": 8,
+          "validation": 0.52
+        },
+        {
+          "slope": 2,
+          "theta": 1.0,
+          "truncation": 16,
+          "validation": 0.8036
+        },
+        {
+          "slope": 2,
+          "theta": 1.5,
+          "truncation": 4,
+          "validation": 0.5892
+        },
+        {
+          "slope": 2,
+          "theta": 1.5,
+          "truncation": 8,
+          "validation": 0.5244
+        },
+        {
+          "slope": 2,
+          "theta": 1.5,
+          "truncation": 16,
+          "validation": 0.6456
+        },
+        {
+          "slope": 5,
+          "theta": 0.5,
+          "truncation": 4,
+          "validation": 0.5
+        },
+        {
+          "slope": 5,
+          "theta": 0.5,
+          "truncation": 8,
+          "validation": 0.5
+        },
+        {
+          "slope": 5,
+          "theta": 0.5,
+          "truncation": 16,
+          "validation": 0.5
+        },
+        {
+          "slope": 5,
+          "theta": 1.0,
+          "truncation": 4,
+          "validation": 0.5
+        },
+        {
+          "slope": 5,
+          "theta": 1.0,
+          "truncation": 8,
+          "validation": 0.5
+        },
+        {
+          "slope": 5,
+          "theta": 1.0,
+          "truncation": 16,
+          "validation": 0.5
+        },
+        {
+          "slope": 5,
+          "theta": 1.5,
+          "truncation": 4,
+          "validation": 0.5
+        },
+        {
+          "slope": 5,
+          "theta": 1.5,
+          "truncation": 8,
+          "validation": 0.5
+        },
+        {
+          "slope": 5,
+          "theta": 1.5,
+          "truncation": 16,
+          "validation": 0.5
+        },
+        {
+          "slope": 10,
+          "theta": 0.5,
+          "truncation": 4,
+          "validation": 0.5
+        },
+        {
+          "slope": 10,
+          "theta": 0.5,
+          "truncation": 8,
+          "validation": 0.5
+        },
+        {
+          "slope": 10,
+          "theta": 0.5,
+          "truncation": 16,
+          "validation": 0.5
+        },
+        {
+          "slope": 10,
+          "theta": 1.0,
+          "truncation": 4,
+          "validation": 0.5
+        },
+        {
+          "slope": 10,
+          "theta": 1.0,
+          "truncation": 8,
+          "validation": 0.5
+        },
+        {
+          "slope": 10,
+          "theta": 1.0,
+          "truncation": 16,
+          "validation": 0.5
+        },
+        {
+          "slope": 10,
+          "theta": 1.5,
+          "truncation": 4,
+          "validation": 0.5
+        },
+        {
+          "slope": 10,
+          "theta": 1.5,
+          "truncation": 8,
+          "validation": 0.5
+        },
+        {
+          "slope": 10,
+          "theta": 1.5,
+          "truncation": 16,
+          "validation": 0.5
+        }
+      ],
+      "choice": {
+        "slope": 2,
+        "theta": 1.0,
+        "truncation": 16
+      }
+    }
+  }
 }
