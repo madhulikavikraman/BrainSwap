@@ -1,0 +1,98 @@
+{
+  "data_dir": "/home/saatwik/Documents/Projects/BrainSwap/data/agnews/",
+  "results_base": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-agnews/",
+  "split": "test",
+  "by_per_class": {
+    "0": {
+      "variants": {
+        "spiking": {
+          "plain_name": "spiking network",
+          "seeds": [
+            27
+          ],
+          "per_seed_acc": [
+            89.53947368421052
+          ],
+          "mean_acc": 89.53947368421052,
+          "std_acc": 0.0,
+          "per_seed_macro_f1": [
+            89.49352529174799
+          ],
+          "mean_macro_f1": 89.49352529174799,
+          "std_macro_f1": 0.0,
+          "runs": {
+            "27": {
+              "activity_rates": {
+                "layer1": 0.06623966050926604,
+                "layer2": 0.13915955629445614,
+                "layer3": 0.15706298929952317,
+                "layer4": 0.2416606729823528
+              },
+              "mean_tokens": 46.69,
+              "arch": {
+                "embed_dim": 256,
+                "num_layers": 4,
+                "max_len": 128,
+                "theta": 1.0,
+                "slope": 5.0,
+                "truncation": 8
+              },
+              "acc": 0.8953947368421052,
+              "macro_f1": 0.8949352529174799,
+              "correct": 6805,
+              "total": 7600,
+              "ckpt_sha256": "869fe488354a0cd69f5706dd8164fc49d742206f8914f19e1440dc2c8d433459",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-agnews/lowdata-spiking-n0-seed27-p2",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            }
+          },
+          "vs": {}
+        },
+        "analog": {
+          "plain_name": "non-spiking twin",
+          "seeds": [
+            27
+          ],
+          "per_seed_acc": [
+            89.60526315789473
+          ],
+          "mean_acc": 89.60526315789473,
+          "std_acc": 0.0,
+          "per_seed_macro_f1": [
+            89.61562092124097
+          ],
+          "mean_macro_f1": 89.61562092124097,
+          "std_macro_f1": 0.0,
+          "runs": {
+            "27": {
+              "activity_rates": {
+                "layer1": 0.076871009146636,
+                "layer2": 0.16484361769329003,
+                "layer3": 0.19807391407441105,
+                "layer4": 0.25006901793629294
+              },
+              "mean_tokens": 46.69,
+              "arch": {
+                "embed_dim": 256,
+                "num_layers": 4,
+                "max_len": 128,
+                "theta": 1.0,
+                "slope": 5.0,
+                "truncation": 8
+              },
+              "acc": 0.8960526315789473,
+              "macro_f1": 0.8961562092124098,
+              "correct": 6810,
+              "total": 7600,
+              "ckpt_sha256": "03ba43b6857a609877feef0f0cc10cd5fc7cb2e95b25370135682266e1ae7b04",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-agnews/lowdata-analog-n0-seed27-p2",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            }
+          },
+          "vs": {}
+        }
+      },
+      "missing": []
+    }
+  }
+}

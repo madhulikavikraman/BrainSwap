@@ -2,8 +2,57 @@
   "notes": [
     {
       "rule": "P3",
+      "comparison": "gen-20ng/recurrent",
+      "run": "gen-spiking-seed27-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "gen-20ng/recurrent",
+      "run": "gen-analog-seed27-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "gen-20ng/recurrent",
+      "run": "gen-spiking-seed28-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "gen-20ng/recurrent",
+      "run": "gen-analog-seed28-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "gen-20ng/recurrent",
+      "run": "gen-spiking-seed29-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
       "comparison": "lowdata-20ng/n25",
       "run": "lowdata-baseline-n25-seed30-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-20ng/n25/recurrent",
+      "run": "lowdata-spiking-n25-seed27-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-20ng/n25/recurrent",
+      "run": "lowdata-spiking-n25-seed29-p2",
       "what": "best result came at the training limit",
       "action": "rerun the whole comparison with a higher limit"
     },
@@ -22,6 +71,34 @@
       "action": "rerun the whole comparison with a higher limit"
     },
     {
+      "rule": "P3",
+      "comparison": "lowdata-banking77/n10/recurrent",
+      "run": "lowdata-analog-n10-seed27-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-banking77/n10/recurrent",
+      "run": "lowdata-spiking-n10-seed28-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-banking77/n10/recurrent",
+      "run": "lowdata-analog-n10-seed28-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-banking77/n10/recurrent",
+      "run": "lowdata-spiking-n10-seed29-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
       "rule": "P1",
       "comparison": "lowdata-banking77/n25",
       "run": "lowdata-hpool-n25-seed27-p2",
@@ -34,9 +111,56 @@
       "run": "lowdata-hpool+hmem-n25-seed28-p2",
       "what": "best validation accuracy 0.7948, final 0.7130",
       "action": "reported with an instability note; no rerun"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-banking77/n25/recurrent",
+      "run": "lowdata-analog-n25-seed27-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-banking77/n25/recurrent",
+      "run": "lowdata-spiking-n25-seed28-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-banking77/n25/recurrent",
+      "run": "lowdata-analog-n25-seed28-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-banking77/n25/recurrent",
+      "run": "lowdata-spiking-n25-seed29-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-banking77/n25/recurrent",
+      "run": "lowdata-analog-n25-seed29-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
     }
   ],
   "reruns": [
+    {
+      "rule": "P3",
+      "comparison": "gen-20ng/recurrent",
+      "tag": "p2long",
+      "flags": [
+        "--max_epochs",
+        "30"
+      ],
+      "seeds": null,
+      "variants": null,
+      "score": true
+    },
     {
       "rule": "P3",
       "comparison": "lowdata-20ng/n25",
@@ -51,7 +175,43 @@
     },
     {
       "rule": "P3",
+      "comparison": "lowdata-20ng/n25/recurrent",
+      "tag": "p2long",
+      "flags": [
+        "--max_steps",
+        "3000"
+      ],
+      "seeds": null,
+      "variants": null,
+      "score": true
+    },
+    {
+      "rule": "P3",
       "comparison": "lowdata-banking77/n10",
+      "tag": "p2long",
+      "flags": [
+        "--max_steps",
+        "3000"
+      ],
+      "seeds": null,
+      "variants": null,
+      "score": true
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-banking77/n10/recurrent",
+      "tag": "p2long",
+      "flags": [
+        "--max_steps",
+        "3000"
+      ],
+      "seeds": null,
+      "variants": null,
+      "score": true
+    },
+    {
+      "rule": "P3",
+      "comparison": "lowdata-banking77/n25/recurrent",
       "tag": "p2long",
       "flags": [
         "--max_steps",

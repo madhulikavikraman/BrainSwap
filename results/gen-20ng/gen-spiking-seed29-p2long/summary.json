@@ -1,0 +1,11 @@
+{
+  "best_val_ppl": 176.1318094171455,
+  "variant": "spiking",
+  "best_pt_sha256": "d678e5eb295cdc861f3d5bbf53f3fc17fb5afb9e8eab3632136bd9189cfb67f6",
+  "last_pt_sha256": "0f9e980338f185e941f57179c3f910f993be55699b3a4648d898c2053fff71c2",
+  "best_epoch": 29,
+  "epochs_trained": 30,
+  "hit_cap": true,
+  "resumes": 0,
+  "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+}

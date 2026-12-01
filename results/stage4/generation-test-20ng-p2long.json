@@ -1,0 +1,127 @@
+{
+  "per_seed": {
+    "27": {
+      "spiking": {
+        "activity_rates": {
+          "layer1": 0.29367981649517416,
+          "layer2": 0.2645358993347943,
+          "layer3": 0.2749218139627467,
+          "layer4": 0.35922900075737546
+        },
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 182.30552491994314,
+        "test_nonunk_ppl": 192.53402266997028,
+        "greedy_unk_rate": 0.099375,
+        "n_params": 13448224,
+        "ckpt_sha256": "ffb183916c5ed3d0e02cfff43b1ccfc90f78da06e7542ce948bc63d81d834af0",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-spiking-seed27-p2long"
+      },
+      "analog": {
+        "activity_rates": {
+          "layer1": 0.09348274150619063,
+          "layer2": 0.15598863757684858,
+          "layer3": 0.19687788180009855,
+          "layer4": 0.29533318060015284
+        },
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 177.69202658720837,
+        "test_nonunk_ppl": 188.10015010864012,
+        "greedy_unk_rate": 0.1190625,
+        "n_params": 13448224,
+        "ckpt_sha256": "5e81843d7e809e099f55da480e0c71fc62fec0a6876da3a102e29b72c1c246ee",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-analog-seed27-p2long"
+      }
+    },
+    "28": {
+      "spiking": {
+        "activity_rates": {
+          "layer1": 0.2971495801103796,
+          "layer2": 0.2598053604853178,
+          "layer3": 0.31361165410536335,
+          "layer4": 0.3519424423136102
+        },
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 184.83216509192138,
+        "test_nonunk_ppl": 195.31745534429402,
+        "greedy_unk_rate": 0.0965625,
+        "n_params": 13448224,
+        "ckpt_sha256": "497bd737d3c796c5799c5359cb1e056aca3d38747995eaf400c7c21cf4f69804",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-spiking-seed28-p2long"
+      },
+      "analog": {
+        "activity_rates": {
+          "layer1": 0.07922313216186973,
+          "layer2": 0.1393884344285599,
+          "layer3": 0.18605630675603851,
+          "layer4": 0.2889077778934529
+        },
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 191.7399920515094,
+        "test_nonunk_ppl": 203.3947193117091,
+        "greedy_unk_rate": 0.1121875,
+        "n_params": 13448224,
+        "ckpt_sha256": "7c5d86125861e8c3d1b4accb5aaca1c655900fff8aa638e91302fd66bed767d9",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-analog-seed28-p2long"
+      }
+    },
+    "29": {
+      "spiking": {
+        "activity_rates": {
+          "layer1": 0.3090876324099926,
+          "layer2": 0.2811378046587553,
+          "layer3": 0.3022316958730507,
+          "layer4": 0.3700463483990547
+        },
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 183.4194714608824,
+        "test_nonunk_ppl": 194.10204457782862,
+        "greedy_unk_rate": 0.095,
+        "n_params": 13448224,
+        "ckpt_sha256": "d678e5eb295cdc861f3d5bbf53f3fc17fb5afb9e8eab3632136bd9189cfb67f6",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-spiking-seed29-p2long"
+      },
+      "analog": {
+        "activity_rates": {
+          "layer1": 0.10319926367525656,
+          "layer2": 0.16304331618457857,
+          "layer3": 0.20040389070081807,
+          "layer4": 0.2667740737054127
+        },
+        "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "test_ppl": 181.1730096331346,
+        "test_nonunk_ppl": 192.25151173988138,
+        "greedy_unk_rate": 0.1540625,
+        "n_params": 13448224,
+        "ckpt_sha256": "a5a02fbf0117e37f451c9a13d6c2bf47dcb52e6aad87ad239f0027f628ce4710",
+        "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/gen-20ng/gen-analog-seed29-p2long"
+      }
+    }
+  },
+  "summary": {
+    "analog": {
+      "per_seed_ppl": [
+        177.69202658720837,
+        191.7399920515094,
+        181.1730096331346
+      ],
+      "mean_ppl": 183.53500942395078,
+      "std_ppl": 7.315778542329615,
+      "mean_nonunk_ppl": 194.5821270534102,
+      "mean_greedy_unk_rate": 0.1284375,
+      "plain_name": "non-spiking twin"
+    },
+    "spiking": {
+      "per_seed_ppl": [
+        182.30552491994314,
+        184.83216509192138,
+        183.4194714608824
+      ],
+      "mean_ppl": 183.51905382424897,
+      "std_ppl": 1.2662602911660055,
+      "mean_nonunk_ppl": 193.98450753069764,
+      "mean_greedy_unk_rate": 0.09697916666666666,
+      "plain_name": "spiking network"
+    }
+  },
+  "split": "test"
+}

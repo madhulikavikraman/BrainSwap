@@ -1,0 +1,405 @@
+{
+  "data_dir": "/home/saatwik/Documents/Projects/BrainSwap/data/banking77/",
+  "results_base": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/",
+  "split": "test",
+  "by_per_class": {
+    "10": {
+      "variants": {
+        "spiking": {
+          "plain_name": "spiking network",
+          "seeds": [
+            27,
+            28,
+            29
+          ],
+          "per_seed_acc": [
+            16.3961038961039,
+            13.766233766233766,
+            16.233766233766232
+          ],
+          "mean_acc": 15.465367965367966,
+          "std_acc": 1.4737303515751714,
+          "per_seed_macro_f1": [
+            15.93882748666721,
+            13.563177663145181,
+            15.865198099235428
+          ],
+          "mean_macro_f1": 15.122401083015939,
+          "std_macro_f1": 1.3508288479590937,
+          "runs": {
+            "27": {
+              "activity_rates": {
+                "layer1": 0.15718934632206252,
+                "layer2": 0.15854281628855696,
+                "layer3": 0.18729948223054887,
+                "layer4": 0.3354825134917387
+              },
+              "mean_tokens": 12.694155844155844,
+              "arch": {
+                "embed_dim": 256,
+                "num_layers": 4,
+                "max_len": 128,
+                "theta": 1.0,
+                "slope": 5.0,
+                "truncation": 8
+              },
+              "acc": 0.16396103896103897,
+              "macro_f1": 0.1593882748666721,
+              "correct": 505,
+              "total": 3080,
+              "ckpt_sha256": "7d7a49b154da2e61f05ef9f64aa70d04a8425e37cc81a09424a283ade4c245e7",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-spiking-n10-seed27-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "28": {
+              "activity_rates": {
+                "layer1": 0.14597054197145634,
+                "layer2": 0.16490493439562126,
+                "layer3": 0.1697763072919331,
+                "layer4": 0.35010302636963525
+              },
+              "mean_tokens": 12.694155844155844,
+              "arch": {
+                "embed_dim": 256,
+                "num_layers": 4,
+                "max_len": 128,
+                "theta": 1.0,
+                "slope": 5.0,
+                "truncation": 8
+              },
+              "acc": 0.13766233766233765,
+              "macro_f1": 0.13563177663145182,
+              "correct": 424,
+              "total": 3080,
+              "ckpt_sha256": "a89c6e5e7db695c0c7e9e4a96157eb36253ab5092549a9067fb0885068ea6f53",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-spiking-n10-seed28-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "29": {
+              "activity_rates": {
+                "layer1": 0.1642575227633127,
+                "layer2": 0.16571939421453782,
+                "layer3": 0.19908107511893192,
+                "layer4": 0.3253369337945675
+              },
+              "mean_tokens": 12.694155844155844,
+              "arch": {
+                "embed_dim": 256,
+                "num_layers": 4,
+                "max_len": 128,
+                "theta": 1.0,
+                "slope": 5.0,
+                "truncation": 8
+              },
+              "acc": 0.16233766233766234,
+              "macro_f1": 0.15865198099235428,
+              "correct": 500,
+              "total": 3080,
+              "ckpt_sha256": "ea425b029e6a9e97e96d2161950ba9bcc22da8d5a3c83b35614bfc99d3c48406",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-spiking-n10-seed29-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            }
+          },
+          "vs": {}
+        },
+        "analog": {
+          "plain_name": "non-spiking twin",
+          "seeds": [
+            27,
+            28,
+            29
+          ],
+          "per_seed_acc": [
+            18.506493506493506,
+            18.409090909090907,
+            20.584415584415584
+          ],
+          "mean_acc": 19.166666666666668,
+          "std_acc": 1.22877207480837,
+          "per_seed_macro_f1": [
+            18.477501765833054,
+            17.93502493904329,
+            20.648278436416394
+          ],
+          "mean_macro_f1": 19.02026838043091,
+          "std_macro_f1": 1.4357516615673334,
+          "runs": {
+            "27": {
+              "activity_rates": {
+                "layer1": 0.12002859267318174,
+                "layer2": 0.13498575007240451,
+                "layer3": 0.14742305954555532,
+                "layer4": 0.26393126060824984
+              },
+              "mean_tokens": 12.694155844155844,
+              "arch": {
+                "embed_dim": 256,
+                "num_layers": 4,
+                "max_len": 128,
+                "theta": 1.0,
+                "slope": 5.0,
+                "truncation": 8
+              },
+              "acc": 0.18506493506493507,
+              "macro_f1": 0.18477501765833054,
+              "correct": 570,
+              "total": 3080,
+              "ckpt_sha256": "ffbd0ea58823983013a079f2fb5bbc82d4e3bfb94139a1e5e475bc3ea8f83f54",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-analog-n10-seed27-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "28": {
+              "activity_rates": {
+                "layer1": 0.10100695351345947,
+                "layer2": 0.12463757244057226,
+                "layer3": 0.1445294254374593,
+                "layer4": 0.25741724968200463
+              },
+              "mean_tokens": 12.694155844155844,
+              "arch": {
+                "embed_dim": 256,
+                "num_layers": 4,
+                "max_len": 128,
+                "theta": 1.0,
+                "slope": 5.0,
+                "truncation": 8
+              },
+              "acc": 0.18409090909090908,
+              "macro_f1": 0.1793502493904329,
+              "correct": 567,
+              "total": 3080,
+              "ckpt_sha256": "35512ccf38d4ebe45bb0b1a2e762081589a7197b87458f7fad6a4738aabce2f8",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-analog-n10-seed28-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "29": {
+              "activity_rates": {
+                "layer1": 0.11171362036493734,
+                "layer2": 0.11309995533676183,
+                "layer3": 0.13971407272375552,
+                "layer4": 0.20463936768795768
+              },
+              "mean_tokens": 12.694155844155844,
+              "arch": {
+                "embed_dim": 256,
+                "num_layers": 4,
+                "max_len": 128,
+                "theta": 1.0,
+                "slope": 5.0,
+                "truncation": 8
+              },
+              "acc": 0.20584415584415586,
+              "macro_f1": 0.20648278436416392,
+              "correct": 634,
+              "total": 3080,
+              "ckpt_sha256": "8294cfd4c11aed1eb16932fa72f94d9f782cd3a735496e7cd2e52a5a823bcdd0",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-analog-n10-seed29-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            }
+          },
+          "vs": {}
+        }
+      },
+      "missing": []
+    },
+    "25": {
+      "variants": {
+        "spiking": {
+          "plain_name": "spiking network",
+          "seeds": [
+            27,
+            28,
+            29
+          ],
+          "per_seed_acc": [
+            36.55844155844156,
+            35.84415584415584,
+            32.04545454545455
+          ],
+          "mean_acc": 34.816017316017316,
+          "std_acc": 2.4258121464015923,
+          "per_seed_macro_f1": [
+            36.762669158563405,
+            35.71214672110643,
+            32.00946935571826
+          ],
+          "mean_macro_f1": 34.828095078462695,
+          "std_macro_f1": 2.4968755618948237,
+          "runs": {
+            "27": {
+              "activity_rates": {
+                "layer1": 0.13552283684587446,
+                "layer2": 0.15247163377922143,
+                "layer3": 0.18450002637602947,
+                "layer4": 0.344385122800399
+              },
+              "mean_tokens": 12.694155844155844,
+              "arch": {
+                "embed_dim": 256,
+                "num_layers": 4,
+                "max_len": 128,
+                "theta": 1.0,
+                "slope": 5.0,
+                "truncation": 8
+              },
+              "acc": 0.36558441558441557,
+              "macro_f1": 0.36762669158563405,
+              "correct": 1126,
+              "total": 3080,
+              "ckpt_sha256": "5843492f9bf4b7ac13ece5768fcca2a06f22844efc3d06b6320649fe88df92bf",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-spiking-n25-seed27-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "28": {
+              "activity_rates": {
+                "layer1": 0.16035856613509641,
+                "layer2": 0.1597793924881068,
+                "layer3": 0.17829226798685355,
+                "layer4": 0.34828447906542537
+              },
+              "mean_tokens": 12.694155844155844,
+              "arch": {
+                "embed_dim": 256,
+                "num_layers": 4,
+                "max_len": 128,
+                "theta": 1.0,
+                "slope": 5.0,
+                "truncation": 8
+              },
+              "acc": 0.35844155844155845,
+              "macro_f1": 0.3571214672110643,
+              "correct": 1104,
+              "total": 3080,
+              "ckpt_sha256": "a6f72b915f4cf98121f69edf8f894d2220f2780ae9a7e19e9c1e1f030c09bb9c",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-spiking-n25-seed28-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "29": {
+              "activity_rates": {
+                "layer1": 0.13470108365517416,
+                "layer2": 0.15774194412118267,
+                "layer3": 0.1692819565578802,
+                "layer4": 0.3046236580195918
+              },
+              "mean_tokens": 12.694155844155844,
+              "arch": {
+                "embed_dim": 256,
+                "num_layers": 4,
+                "max_len": 128,
+                "theta": 1.0,
+                "slope": 5.0,
+                "truncation": 8
+              },
+              "acc": 0.32045454545454544,
+              "macro_f1": 0.32009469355718256,
+              "correct": 987,
+              "total": 3080,
+              "ckpt_sha256": "b6b55c2dc38444e5cce4a9e97d7a84082067c8f79d85eb1b5b22f1d15e40ab7a",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-spiking-n25-seed29-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            }
+          },
+          "vs": {}
+        },
+        "analog": {
+          "plain_name": "non-spiking twin",
+          "seeds": [
+            27,
+            28,
+            29
+          ],
+          "per_seed_acc": [
+            33.44155844155844,
+            33.47402597402597,
+            37.5
+          ],
+          "mean_acc": 34.80519480519481,
+          "std_acc": 2.3338262175294746,
+          "per_seed_macro_f1": [
+            32.92919875909438,
+            33.25384285933322,
+            37.28968487824176
+          ],
+          "mean_macro_f1": 34.49090883222312,
+          "std_macro_f1": 2.4292404090128175,
+          "runs": {
+            "27": {
+              "activity_rates": {
+                "layer1": 0.10604092427071808,
+                "layer2": 0.1120101426823303,
+                "layer3": 0.13863682174897266,
+                "layer4": 0.2401422673987942
+              },
+              "mean_tokens": 12.694155844155844,
+              "arch": {
+                "embed_dim": 256,
+                "num_layers": 4,
+                "max_len": 128,
+                "theta": 1.0,
+                "slope": 5.0,
+                "truncation": 8
+              },
+              "acc": 0.3344155844155844,
+              "macro_f1": 0.32929198759094386,
+              "correct": 1030,
+              "total": 3080,
+              "ckpt_sha256": "5d7b0e2aba5eb8f0431692b722cb9cfb2e231ec2c2bb231d481a5b8792d70a93",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-analog-n25-seed27-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "28": {
+              "activity_rates": {
+                "layer1": 0.0907926756046917,
+                "layer2": 0.11062941262652376,
+                "layer3": 0.13214902325575112,
+                "layer4": 0.21548941014788572
+              },
+              "mean_tokens": 12.694155844155844,
+              "arch": {
+                "embed_dim": 256,
+                "num_layers": 4,
+                "max_len": 128,
+                "theta": 1.0,
+                "slope": 5.0,
+                "truncation": 8
+              },
+              "acc": 0.3347402597402597,
+              "macro_f1": 0.3325384285933322,
+              "correct": 1031,
+              "total": 3080,
+              "ckpt_sha256": "5d9be6c31dc45e165bad39d52aed5432e841f3f61e37c77662035dba072ae39f",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-analog-n25-seed28-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            },
+            "29": {
+              "activity_rates": {
+                "layer1": 0.09266361347994442,
+                "layer2": 0.1122973080736102,
+                "layer3": 0.13107507187019218,
+                "layer4": 0.2211971515169826
+              },
+              "mean_tokens": 12.694155844155844,
+              "arch": {
+                "embed_dim": 256,
+                "num_layers": 4,
+                "max_len": 128,
+                "theta": 1.0,
+                "slope": 5.0,
+                "truncation": 8
+              },
+              "acc": 0.375,
+              "macro_f1": 0.3728968487824176,
+              "correct": 1155,
+              "total": 3080,
+              "ckpt_sha256": "ee57079b9f04962eb10a232a403a22dd00fc2dbc3ac178b713eeb68222ed978c",
+              "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-analog-n25-seed29-p2long",
+              "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+            }
+          },
+          "vs": {}
+        }
+      },
+      "missing": []
+    }
+  }
+}
