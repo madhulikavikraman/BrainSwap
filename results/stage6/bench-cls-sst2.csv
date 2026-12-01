@@ -1,0 +1,4 @@
+variant,plain_name,n_params,examples_per_s,pass_seconds,ms_per_batch,peak_mem_mib,batch_size,seq_len,examples_per_pass,warmup,reps,memory_size,device,device_name
+baseline,transformer,6683650,4003.5097674000513,0.194891;0.19473;0.281789,15.985973238067734,134.25146484375,64,128,896,1,3,0,cuda,NVIDIA GeForce RTX 5060 Laptop GPU
+spiking,spiking network,6679554,1779.132528363107,0.503603;0.503688;0.503558,35.972587190501926,82.93115234375,64,128,896,1,3,0,cuda,NVIDIA GeForce RTX 5060 Laptop GPU
+analog,non-spiking twin,6679554,1777.3612686760976,0.503849;0.504385;0.50412,36.0084362858158,82.93115234375,64,128,896,1,3,0,cuda,NVIDIA GeForce RTX 5060 Laptop GPU
