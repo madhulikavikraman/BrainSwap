@@ -1,0 +1,1133 @@
+{
+  "split": "test",
+  "runs": [
+    {
+      "variant": "hmem",
+      "per_class": 10,
+      "seed": 27,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hmem-n10-seed27-p2",
+      "ckpt_sha256": "ac27dd9f84e6d99610b7d6c573f8049507d028968d8525588247eb918438f78e",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.019480518996715546,
+        "top_label_is_predicted": 0.02110389620065689,
+        "entropy_nats": 6.603877067565918,
+        "effective_items": 738.0108642578125,
+        "memory_size": 770
+      },
+      "changes": {
+        "unchanged": 0.6993506550788879,
+        "zeroed": 0.6996753215789795,
+        "shuffled": 0.7003246545791626,
+        "swapped": {
+          "accuracy_before": 0.717499989271164,
+          "accuracy_after": 0.717499989271164,
+          "other_class_before": 0.0012500000186264515,
+          "other_class_after": 0.0012500000186264515
+        }
+      },
+      "examples": [
+        {
+          "text": "Why is there a random withdrawal in my app?",
+          "true": "cash_withdrawal_not_recognised",
+          "predicted": "cash_withdrawal_not_recognised",
+          "retrieved": [
+            {
+              "text": "I purchased something and already received it, why hasn't the money taken out?",
+              "label": "reverted_card_payment?",
+              "weight": 0.002601598622277379
+            },
+            {
+              "text": "I just found out from the seller that my money didn't go through. I checked my account and it was deducted at first but now it's back in my account. Can you  please fix this for me quickly?",
+              "label": "reverted_card_payment?",
+              "weight": 0.0025006041396409273
+            },
+            {
+              "text": "I already got my item but just got my money back",
+              "label": "reverted_card_payment?",
+              "weight": 0.0024786600843071938
+            }
+          ]
+        },
+        {
+          "text": "Can the card be mailed and used in Europe?",
+          "true": "country_support",
+          "predicted": "transfer_timing",
+          "retrieved": [
+            {
+              "text": "How can I find out where the funds are flow?",
+              "label": "verify_source_of_funds",
+              "weight": 0.002403122838586569
+            },
+            {
+              "text": "What is my source of funds?",
+              "label": "verify_source_of_funds",
+              "weight": 0.0023827562108635902
+            },
+            {
+              "text": "How do I find out where my funds came from?",
+              "label": "verify_source_of_funds",
+              "weight": 0.00236616563051939
+            }
+          ]
+        },
+        {
+          "text": "how can i change my details",
+          "true": "edit_personal_details",
+          "predicted": "edit_personal_details",
+          "retrieved": [
+            {
+              "text": "Why did you charge me extra?",
+              "label": "extra_charge_on_statement",
+              "weight": 0.0026486683636903763
+            },
+            {
+              "text": "Is it okay to hold money in multiple currencies?",
+              "label": "fiat_currency_support",
+              "weight": 0.0024230144917964935
+            },
+            {
+              "text": "Why do I see an extra \u20ac1 charge on my statement?",
+              "label": "extra_charge_on_statement",
+              "weight": 0.0023889956064522266
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hpool+hmem",
+      "per_class": 10,
+      "seed": 27,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hpool+hmem-n10-seed27-p2",
+      "ckpt_sha256": "5553a0a0055c299501db7a5cbe2ef1bfe017fc3f526c61825f6dab7aba6a2a45",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.01103896088898182,
+        "top_label_is_predicted": 0.00909090880304575,
+        "entropy_nats": 6.443984508514404,
+        "effective_items": 630.489501953125,
+        "memory_size": 770
+      },
+      "changes": {
+        "unchanged": 0.7042207717895508,
+        "zeroed": 0.7032467722892761,
+        "shuffled": 0.7025973796844482,
+        "swapped": {
+          "accuracy_before": 0.7337500095367432,
+          "accuracy_after": 0.731250011920929,
+          "other_class_before": 0.0,
+          "other_class_after": 0.0
+        }
+      },
+      "examples": [
+        {
+          "text": "Why is there a random withdrawal in my app?",
+          "true": "cash_withdrawal_not_recognised",
+          "predicted": "cash_withdrawal_not_recognised",
+          "retrieved": [
+            {
+              "text": "you got the exchange rate wrong for my cash withdrawal",
+              "label": "wrong_exchange_rate_for_cash_withdrawal",
+              "weight": 0.006456618197262287
+            },
+            {
+              "text": "I withdrew cash and I think the exchange rate is wrong.",
+              "label": "wrong_exchange_rate_for_cash_withdrawal",
+              "weight": 0.0060300063341856
+            },
+            {
+              "text": "Why did you give me so little currency?",
+              "label": "wrong_exchange_rate_for_cash_withdrawal",
+              "weight": 0.005636465735733509
+            }
+          ]
+        },
+        {
+          "text": "Can the card be mailed and used in Europe?",
+          "true": "country_support",
+          "predicted": "transfer_timing",
+          "retrieved": [
+            {
+              "text": "My PIN is not working, can you help?",
+              "label": "pin_blocked",
+              "weight": 0.004772017244249582
+            },
+            {
+              "text": "I am blocked now because I entered the wrong pin, need help.",
+              "label": "pin_blocked",
+              "weight": 0.004615996032953262
+            },
+            {
+              "text": "My PIN got blocked, help.",
+              "label": "pin_blocked",
+              "weight": 0.004468269646167755
+            }
+          ]
+        },
+        {
+          "text": "how can i change my details",
+          "true": "edit_personal_details",
+          "predicted": "edit_personal_details",
+          "retrieved": [
+            {
+              "text": "I wanted to know why a top-up I made has been reverted.",
+              "label": "top_up_reverted",
+              "weight": 0.009258104488253593
+            },
+            {
+              "text": "I went to look at my top-up and it was canceled, can you tell me why this happend?",
+              "label": "top_up_reverted",
+              "weight": 0.009197923354804516
+            },
+            {
+              "text": "I think my top up may have been reverted, what do I do?",
+              "label": "top_up_reverted",
+              "weight": 0.008879395201802254
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hmem",
+      "per_class": 10,
+      "seed": 28,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hmem-n10-seed28-p2",
+      "ckpt_sha256": "4ee996f2c9b03cc12274bdd02653bafdfb2920d2f3896f7aae3887ffd97a675a",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.006168831139802933,
+        "top_label_is_predicted": 0.004870129749178886,
+        "entropy_nats": 6.599451065063477,
+        "effective_items": 734.8247680664062,
+        "memory_size": 770
+      },
+      "changes": {
+        "unchanged": 0.7090908885002136,
+        "zeroed": 0.7084415555000305,
+        "shuffled": 0.708116888999939,
+        "swapped": {
+          "accuracy_before": 0.7112500011920929,
+          "accuracy_after": 0.7100000023841858,
+          "other_class_before": 0.0,
+          "other_class_after": 0.0
+        }
+      },
+      "examples": [
+        {
+          "text": "Why is there a random withdrawal in my app?",
+          "true": "cash_withdrawal_not_recognised",
+          "predicted": "cash_withdrawal_not_recognised",
+          "retrieved": [
+            {
+              "text": "I made a payment but it was returned.",
+              "label": "reverted_card_payment?",
+              "weight": 0.0029382870998233557
+            },
+            {
+              "text": "I didn't cancel my card payment.",
+              "label": "reverted_card_payment?",
+              "weight": 0.002933008596301079
+            },
+            {
+              "text": "My payment was terminated",
+              "label": "reverted_card_payment?",
+              "weight": 0.0028301167767494917
+            }
+          ]
+        },
+        {
+          "text": "Can the card be mailed and used in Europe?",
+          "true": "country_support",
+          "predicted": "fiat_currency_support",
+          "retrieved": [
+            {
+              "text": "Why is my contactless not working?",
+              "label": "contactless_not_working",
+              "weight": 0.0025714640505611897
+            },
+            {
+              "text": "I am having problems with my contactless.",
+              "label": "contactless_not_working",
+              "weight": 0.0025550727732479572
+            },
+            {
+              "text": "The contactless payments are not working.",
+              "label": "contactless_not_working",
+              "weight": 0.0025327634066343307
+            }
+          ]
+        },
+        {
+          "text": "how can i change my details",
+          "true": "edit_personal_details",
+          "predicted": "edit_personal_details",
+          "retrieved": [
+            {
+              "text": "There is a payment in my app that I did not make.  I have not used that card all day  Please reimburse my money.",
+              "label": "direct_debit_payment_not_recognised",
+              "weight": 0.00241948664188385
+            },
+            {
+              "text": "Can you help me figure out what is going on with a debit payment that is showing up on my account I am not sure is suppose to be there.",
+              "label": "direct_debit_payment_not_recognised",
+              "weight": 0.0023545867297798395
+            },
+            {
+              "text": "How do I dispute a debit that I didn't make?",
+              "label": "direct_debit_payment_not_recognised",
+              "weight": 0.002296948339790106
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hpool+hmem",
+      "per_class": 10,
+      "seed": 28,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hpool+hmem-n10-seed28-p2",
+      "ckpt_sha256": "e4fb917f18be266a2f02da978940b1bab8c1811f351262a8f861765c67ee74ad",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.007467532530426979,
+        "top_label_is_predicted": 0.0071428571827709675,
+        "entropy_nats": 6.440670013427734,
+        "effective_items": 628.7796020507812,
+        "memory_size": 770
+      },
+      "changes": {
+        "unchanged": 0.6974025964736938,
+        "zeroed": 0.6957792043685913,
+        "shuffled": 0.698051929473877,
+        "swapped": {
+          "accuracy_before": 0.6987500011920929,
+          "accuracy_after": 0.6987500011920929,
+          "other_class_before": 0.0,
+          "other_class_after": 0.0
+        }
+      },
+      "examples": [
+        {
+          "text": "Why is there a random withdrawal in my app?",
+          "true": "cash_withdrawal_not_recognised",
+          "predicted": "cash_withdrawal_not_recognised",
+          "retrieved": [
+            {
+              "text": "Why is my deposit still pending?",
+              "label": "balance_not_updated_after_cheque_or_cash_deposit",
+              "weight": 0.0059548416174948215
+            },
+            {
+              "text": "Last Saturday, I made a payment and the exchange rate was wrong.  I was charged too much.",
+              "label": "card_payment_wrong_exchange_rate",
+              "weight": 0.005726023111492395
+            },
+            {
+              "text": "The exchange rate for my card payment doesn't seem right.",
+              "label": "card_payment_wrong_exchange_rate",
+              "weight": 0.005678517743945122
+            }
+          ]
+        },
+        {
+          "text": "Can the card be mailed and used in Europe?",
+          "true": "country_support",
+          "predicted": "fiat_currency_support",
+          "retrieved": [
+            {
+              "text": "Why can't I withdraw cash?",
+              "label": "declined_cash_withdrawal",
+              "weight": 0.00610289117321372
+            },
+            {
+              "text": "Why can't I get cash from the ATM?",
+              "label": "declined_cash_withdrawal",
+              "weight": 0.005450449883937836
+            },
+            {
+              "text": "I can't get money out of the ATM. Is my card actually working? It's the first time I tried using it",
+              "label": "declined_cash_withdrawal",
+              "weight": 0.005449853837490082
+            }
+          ]
+        },
+        {
+          "text": "how can i change my details",
+          "true": "edit_personal_details",
+          "predicted": "edit_personal_details",
+          "retrieved": [
+            {
+              "text": "What is this $1 charge on my account?",
+              "label": "extra_charge_on_statement",
+              "weight": 0.007561857346445322
+            },
+            {
+              "text": "How come there is a $1 extra charge on my statement?",
+              "label": "extra_charge_on_statement",
+              "weight": 0.006772789638489485
+            },
+            {
+              "text": "I see a $1 charge in a transaction.",
+              "label": "extra_charge_on_statement",
+              "weight": 0.006314405240118504
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hmem",
+      "per_class": 10,
+      "seed": 29,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hmem-n10-seed29-p2",
+      "ckpt_sha256": "89fe40b45238645cb86d1f71559d60fa9db9faf95bbb15122b808e380389e4d0",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.006493506487458944,
+        "top_label_is_predicted": 0.006168831139802933,
+        "entropy_nats": 6.609725475311279,
+        "effective_items": 742.3587036132812,
+        "memory_size": 770
+      },
+      "changes": {
+        "unchanged": 0.6987013220787048,
+        "zeroed": 0.6987013220787048,
+        "shuffled": 0.6983765959739685,
+        "swapped": {
+          "accuracy_before": 0.7175000071525574,
+          "accuracy_after": 0.7162500083446502,
+          "other_class_before": 0.0,
+          "other_class_after": 0.0
+        }
+      },
+      "examples": [
+        {
+          "text": "Why is there a random withdrawal in my app?",
+          "true": "cash_withdrawal_not_recognised",
+          "predicted": "cash_withdrawal_not_recognised",
+          "retrieved": [
+            {
+              "text": "When did I get a $1 extra fee on my statement?",
+              "label": "extra_charge_on_statement",
+              "weight": 0.002307708142325282
+            },
+            {
+              "text": "Is the 1 pound charge going to be reimbursed on my card?",
+              "label": "extra_charge_on_statement",
+              "weight": 0.002255766186863184
+            },
+            {
+              "text": "I checked my account today and saw that I was charged an extra pound that I did not spend.",
+              "label": "extra_charge_on_statement",
+              "weight": 0.002212841995060444
+            }
+          ]
+        },
+        {
+          "text": "Can the card be mailed and used in Europe?",
+          "true": "country_support",
+          "predicted": "country_support",
+          "retrieved": [
+            {
+              "text": "Is it possible to do auto top up?",
+              "label": "automatic_top_up",
+              "weight": 0.002353719435632229
+            },
+            {
+              "text": "How do i receive a physical card?",
+              "label": "order_physical_card",
+              "weight": 0.0022920374758541584
+            },
+            {
+              "text": "Please tell me how I can receive a physical card",
+              "label": "order_physical_card",
+              "weight": 0.002291873563081026
+            }
+          ]
+        },
+        {
+          "text": "how can i change my details",
+          "true": "edit_personal_details",
+          "predicted": "edit_personal_details",
+          "retrieved": [
+            {
+              "text": "When I was abroad the exchange rate for me was wrong.",
+              "label": "wrong_exchange_rate_for_cash_withdrawal",
+              "weight": 0.0029198392294347286
+            },
+            {
+              "text": "Help me!  When I was abroad, the exchange rate was wrong.",
+              "label": "wrong_exchange_rate_for_cash_withdrawal",
+              "weight": 0.00284697231836617
+            },
+            {
+              "text": "I had the wrong exchange rate applied to some cash I got abroad.",
+              "label": "wrong_exchange_rate_for_cash_withdrawal",
+              "weight": 0.002739510266110301
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hpool+hmem",
+      "per_class": 10,
+      "seed": 29,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hpool+hmem-n10-seed29-p2",
+      "ckpt_sha256": "55213d7f1427654778de75e1bea9fcee34c1056ee0008076cc72b1527235b2df",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.008441558107733727,
+        "top_label_is_predicted": 0.009415584616363049,
+        "entropy_nats": 6.485344409942627,
+        "effective_items": 656.7509765625,
+        "memory_size": 770
+      },
+      "changes": {
+        "unchanged": 0.7022727131843567,
+        "zeroed": 0.6987013220787048,
+        "shuffled": 0.6983765959739685,
+        "swapped": {
+          "accuracy_before": 0.7300000011920929,
+          "accuracy_after": 0.7300000011920929,
+          "other_class_before": 0.0,
+          "other_class_after": 0.0
+        }
+      },
+      "examples": [
+        {
+          "text": "Why is there a random withdrawal in my app?",
+          "true": "cash_withdrawal_not_recognised",
+          "predicted": "cash_withdrawal_not_recognised",
+          "retrieved": [
+            {
+              "text": "I need a new PIN number.",
+              "label": "pin_blocked",
+              "weight": 0.004784764721989632
+            },
+            {
+              "text": "i need help finding the auto top up option.",
+              "label": "automatic_top_up",
+              "weight": 0.004604301881045103
+            },
+            {
+              "text": "Where do I find the auto top- up?",
+              "label": "automatic_top_up",
+              "weight": 0.004498896189033985
+            }
+          ]
+        },
+        {
+          "text": "Can the card be mailed and used in Europe?",
+          "true": "country_support",
+          "predicted": "country_support",
+          "retrieved": [
+            {
+              "text": "How long will the transfer take?",
+              "label": "pending_transfer",
+              "weight": 0.005733116064220667
+            },
+            {
+              "text": "I did a transfer but its still pending",
+              "label": "pending_transfer",
+              "weight": 0.004492351785302162
+            },
+            {
+              "text": "How long do I have to wait for the transfer to be finalized?",
+              "label": "pending_transfer",
+              "weight": 0.004366380162537098
+            }
+          ]
+        },
+        {
+          "text": "how can i change my details",
+          "true": "edit_personal_details",
+          "predicted": "edit_personal_details",
+          "retrieved": [
+            {
+              "text": "Why doesn't my passcode work?",
+              "label": "passcode_forgotten",
+              "weight": 0.012187246233224869
+            },
+            {
+              "text": "I can't log in",
+              "label": "passcode_forgotten",
+              "weight": 0.012102392502129078
+            },
+            {
+              "text": "Can you lookup my password?",
+              "label": "passcode_forgotten",
+              "weight": 0.011370426043868065
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hmem",
+      "per_class": 25,
+      "seed": 27,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hmem-n25-seed27-p2",
+      "ckpt_sha256": "3a8b98f46ea225e20c4ebd5b678e55a0afbd37cae67cdafb05fc72a95a781e24",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.013311687856912613,
+        "top_label_is_predicted": 0.013636363670229912,
+        "entropy_nats": 7.509456157684326,
+        "effective_items": 1825.8916015625,
+        "memory_size": 1925
+      },
+      "changes": {
+        "unchanged": 0.8133116960525513,
+        "zeroed": 0.8129870295524597,
+        "shuffled": 0.8129870295524597,
+        "swapped": {
+          "accuracy_before": 0.8037499904632568,
+          "accuracy_after": 0.8037499904632568,
+          "other_class_before": 0.0,
+          "other_class_after": 0.0
+        }
+      },
+      "examples": [
+        {
+          "text": "Why is there a random withdrawal in my app?",
+          "true": "cash_withdrawal_not_recognised",
+          "predicted": "cash_withdrawal_not_recognised",
+          "retrieved": [
+            {
+              "text": "How do I request a refund?",
+              "label": "request_refund",
+              "weight": 0.0014196668053045869
+            },
+            {
+              "text": "Can I get a refund on an item?",
+              "label": "request_refund",
+              "weight": 0.0013736514374613762
+            },
+            {
+              "text": "I want a refund",
+              "label": "request_refund",
+              "weight": 0.001341329887509346
+            }
+          ]
+        },
+        {
+          "text": "Can the card be mailed and used in Europe?",
+          "true": "country_support",
+          "predicted": "transfer_timing",
+          "retrieved": [
+            {
+              "text": "How do I go about topping up with Google Pay?",
+              "label": "apple_pay_or_google_pay",
+              "weight": 0.001551438937895
+            },
+            {
+              "text": "I do I top up from my Apple Watch?",
+              "label": "apple_pay_or_google_pay",
+              "weight": 0.001443751621991396
+            },
+            {
+              "text": "Help me please, My Apple Pay American Express top up does not work.",
+              "label": "apple_pay_or_google_pay",
+              "weight": 0.0014407363487407565
+            }
+          ]
+        },
+        {
+          "text": "how can i change my details",
+          "true": "edit_personal_details",
+          "predicted": "edit_personal_details",
+          "retrieved": [
+            {
+              "text": "I want to top up by using a credit card, which ones do you support?",
+              "label": "supported_cards_and_currencies",
+              "weight": 0.0008941859705373645
+            },
+            {
+              "text": "What currency can I use to pay for a top up?",
+              "label": "supported_cards_and_currencies",
+              "weight": 0.0008904451387934387
+            },
+            {
+              "text": "How can I transfer money using my credit card?",
+              "label": "topping_up_by_card",
+              "weight": 0.0008902780245989561
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hpool+hmem",
+      "per_class": 25,
+      "seed": 27,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hpool+hmem-n25-seed27-p2",
+      "ckpt_sha256": "beacfbd07287a05b84bce232d3d73b9a18c36ca62f1987bb910cc5766245ce49",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.0071428571827709675,
+        "top_label_is_predicted": 0.007792207878082991,
+        "entropy_nats": 7.333659648895264,
+        "effective_items": 1538.3096923828125,
+        "memory_size": 1925
+      },
+      "changes": {
+        "unchanged": 0.7983766198158264,
+        "zeroed": 0.7974026203155518,
+        "shuffled": 0.7980519533157349,
+        "swapped": {
+          "accuracy_before": 0.8162500023841858,
+          "accuracy_after": 0.8162500023841858,
+          "other_class_before": 0.0,
+          "other_class_after": 0.0
+        }
+      },
+      "examples": [
+        {
+          "text": "Why is there a random withdrawal in my app?",
+          "true": "cash_withdrawal_not_recognised",
+          "predicted": "cash_withdrawal_not_recognised",
+          "retrieved": [
+            {
+              "text": "Should my top-up be completed by now?",
+              "label": "pending_top_up",
+              "weight": 0.009682973846793175
+            },
+            {
+              "text": "How long should I wait for top up go go through ?",
+              "label": "pending_top_up",
+              "weight": 0.0082866745069623
+            },
+            {
+              "text": "Why hasn't my top-up finished pending yet?",
+              "label": "pending_top_up",
+              "weight": 0.007612462155520916
+            }
+          ]
+        },
+        {
+          "text": "Can the card be mailed and used in Europe?",
+          "true": "country_support",
+          "predicted": "card_delivery_estimate",
+          "retrieved": [
+            {
+              "text": "Hi I am trying to transfer money to another country but it is showing pending and it has been a long time.  I have checked numbers and they are correct.  Could you please help?",
+              "label": "pending_transfer",
+              "weight": 0.0032022064551711082
+            },
+            {
+              "text": "How do I get a PIN?",
+              "label": "get_physical_card",
+              "weight": 0.0031638210639357567
+            },
+            {
+              "text": "How long do I have to wait for the transfer to be finalized?",
+              "label": "pending_transfer",
+              "weight": 0.003144486341625452
+            }
+          ]
+        },
+        {
+          "text": "how can i change my details",
+          "true": "edit_personal_details",
+          "predicted": "edit_personal_details",
+          "retrieved": [
+            {
+              "text": "What if my top up is reverted?",
+              "label": "top_up_reverted",
+              "weight": 0.003329913131892681
+            },
+            {
+              "text": "I went to look at my top-up and it was canceled, can you tell me why this happend?",
+              "label": "top_up_reverted",
+              "weight": 0.0032181057613343
+            },
+            {
+              "text": "Reverted top up",
+              "label": "top_up_reverted",
+              "weight": 0.003012087196111679
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hmem",
+      "per_class": 25,
+      "seed": 28,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hmem-n25-seed28-p2",
+      "ckpt_sha256": "a62018e8071f25d597f13794ade3caebdd6793de2ffb591ef21d2897d1f6e052",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.004545454401522875,
+        "top_label_is_predicted": 0.0022727272007614374,
+        "entropy_nats": 7.51390266418457,
+        "effective_items": 1833.899658203125,
+        "memory_size": 1925
+      },
+      "changes": {
+        "unchanged": 0.8016234040260315,
+        "zeroed": 0.801948070526123,
+        "shuffled": 0.8009740114212036,
+        "swapped": {
+          "accuracy_before": 0.8225000023841857,
+          "accuracy_after": 0.8225000023841857,
+          "other_class_before": 0.0037500000558793544,
+          "other_class_after": 0.0037500000558793544
+        }
+      },
+      "examples": [
+        {
+          "text": "Why is there a random withdrawal in my app?",
+          "true": "cash_withdrawal_not_recognised",
+          "predicted": "cash_withdrawal_not_recognised",
+          "retrieved": [
+            {
+              "text": "When will my new card be delivered?",
+              "label": "card_arrival",
+              "weight": 0.0011236595455557108
+            },
+            {
+              "text": "Shouldn't my new card be here by now?",
+              "label": "card_arrival",
+              "weight": 0.0010532604064792395
+            },
+            {
+              "text": "Is my card lost? I am still waiting for it to be delivered.",
+              "label": "card_arrival",
+              "weight": 0.0010495686437934637
+            }
+          ]
+        },
+        {
+          "text": "Can the card be mailed and used in Europe?",
+          "true": "country_support",
+          "predicted": "country_support",
+          "retrieved": [
+            {
+              "text": "How long will it take to verify my account?",
+              "label": "unable_to_verify_identity",
+              "weight": 0.0010341182351112366
+            },
+            {
+              "text": "I'm not sure how disposable virtual cards work. Please help.",
+              "label": "get_disposable_virtual_card",
+              "weight": 0.0010077651822939515
+            },
+            {
+              "text": "Can you please explain disposable virtual cards for me?",
+              "label": "get_disposable_virtual_card",
+              "weight": 0.0009964192286133766
+            }
+          ]
+        },
+        {
+          "text": "how can i change my details",
+          "true": "edit_personal_details",
+          "predicted": "edit_personal_details",
+          "retrieved": [
+            {
+              "text": "The exchange rate looks wrong on a holiday purchase",
+              "label": "card_payment_wrong_exchange_rate",
+              "weight": 0.0015719346702098846
+            },
+            {
+              "text": "I'm going on a trip soon and I needed to convert my Russian ruble to UK pounds, but when I did, your company charged me above the exchange rate. Did you mess up my transaction?",
+              "label": "card_payment_wrong_exchange_rate",
+              "weight": 0.001564603764563799
+            },
+            {
+              "text": "The currency exchange for my purchase in foreign currency is incorrect.",
+              "label": "card_payment_wrong_exchange_rate",
+              "weight": 0.0014815793838351965
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hpool+hmem",
+      "per_class": 25,
+      "seed": 28,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hpool+hmem-n25-seed28-p2",
+      "ckpt_sha256": "82fefc9b64d08e8b94bcef28fc99b6bf2936e2af419ec01456dea5f78a8204e1",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.013311687856912613,
+        "top_label_is_predicted": 0.012662338092923164,
+        "entropy_nats": 7.3322272300720215,
+        "effective_items": 1538.0975341796875,
+        "memory_size": 1925
+      },
+      "changes": {
+        "unchanged": 0.8136363625526428,
+        "zeroed": 0.8139610290527344,
+        "shuffled": 0.8133116960525513,
+        "swapped": {
+          "accuracy_before": 0.8462499976158142,
+          "accuracy_after": 0.84375,
+          "other_class_before": 0.0,
+          "other_class_after": 0.0
+        }
+      },
+      "examples": [
+        {
+          "text": "Why is there a random withdrawal in my app?",
+          "true": "cash_withdrawal_not_recognised",
+          "predicted": "cash_withdrawal_not_recognised",
+          "retrieved": [
+            {
+              "text": "Does the fee for exchange change?",
+              "label": "card_payment_wrong_exchange_rate",
+              "weight": 0.003205375513061881
+            },
+            {
+              "text": "I want to change the wrong exchange rate.",
+              "label": "card_payment_wrong_exchange_rate",
+              "weight": 0.003141924738883972
+            },
+            {
+              "text": "The exchange rate looks wrong on a holiday purchase",
+              "label": "card_payment_wrong_exchange_rate",
+              "weight": 0.002879547653719783
+            }
+          ]
+        },
+        {
+          "text": "Can the card be mailed and used in Europe?",
+          "true": "country_support",
+          "predicted": "country_support",
+          "retrieved": [
+            {
+              "text": "The top-up card is verified how?",
+              "label": "verify_top_up",
+              "weight": 0.0034005865454673767
+            },
+            {
+              "text": "I can't see a top-up top-up verification code.",
+              "label": "verify_top_up",
+              "weight": 0.0025889354292303324
+            },
+            {
+              "text": "Tell me how I can verify a card top-up.",
+              "label": "verify_top_up",
+              "weight": 0.002489733509719372
+            }
+          ]
+        },
+        {
+          "text": "how can i change my details",
+          "true": "edit_personal_details",
+          "predicted": "edit_personal_details",
+          "retrieved": [
+            {
+              "text": "How long will it take to verify my account?",
+              "label": "unable_to_verify_identity",
+              "weight": 0.0026099637616425753
+            },
+            {
+              "text": "How can I change my account details?",
+              "label": "edit_personal_details",
+              "weight": 0.002042065840214491
+            },
+            {
+              "text": "How do I change my details?",
+              "label": "edit_personal_details",
+              "weight": 0.001925501856021583
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hmem",
+      "per_class": 25,
+      "seed": 29,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hmem-n25-seed29-p2",
+      "ckpt_sha256": "8f94048e035d4638ec1423a1214627cf3eef7889ac38a00012ef5ed67905050b",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.020454544574022293,
+        "top_label_is_predicted": 0.02110389620065689,
+        "entropy_nats": 7.503210544586182,
+        "effective_items": 1815.2188720703125,
+        "memory_size": 1925
+      },
+      "changes": {
+        "unchanged": 0.8035714030265808,
+        "zeroed": 0.8051947951316833,
+        "shuffled": 0.8058441281318665,
+        "swapped": {
+          "accuracy_before": 0.8025000035762787,
+          "accuracy_after": 0.8037500023841858,
+          "other_class_before": 0.0,
+          "other_class_after": 0.0
+        }
+      },
+      "examples": [
+        {
+          "text": "Why is there a random withdrawal in my app?",
+          "true": "cash_withdrawal_not_recognised",
+          "predicted": "cash_withdrawal_not_recognised",
+          "retrieved": [
+            {
+              "text": "Are visa and mastercard accepted",
+              "label": "visa_or_mastercard",
+              "weight": 0.002413240261375904
+            },
+            {
+              "text": "I need mastercard as well as visa",
+              "label": "visa_or_mastercard",
+              "weight": 0.0019415756687521935
+            },
+            {
+              "text": "Can you send me a Mastercard, instead of a Visa?",
+              "label": "visa_or_mastercard",
+              "weight": 0.001924015930853784
+            }
+          ]
+        },
+        {
+          "text": "Can the card be mailed and used in Europe?",
+          "true": "country_support",
+          "predicted": "country_support",
+          "retrieved": [
+            {
+              "text": "Is my child too young to sign up?",
+              "label": "age_limit",
+              "weight": 0.0009711565799079835
+            },
+            {
+              "text": "how much do I have to pay for exchange of currency?",
+              "label": "exchange_charge",
+              "weight": 0.000944128492847085
+            },
+            {
+              "text": "I have foreign currency i would like to change how much will it cost me?",
+              "label": "exchange_charge",
+              "weight": 0.0009259640937671065
+            }
+          ]
+        },
+        {
+          "text": "how can i change my details",
+          "true": "edit_personal_details",
+          "predicted": "edit_personal_details",
+          "retrieved": [
+            {
+              "text": "I want to inactivate my account.",
+              "label": "terminate_account",
+              "weight": 0.0011729535181075335
+            },
+            {
+              "text": "I'm not satisfied with the services that you are providing.  I would like to end my services and delete my account.",
+              "label": "terminate_account",
+              "weight": 0.0011712845880538225
+            },
+            {
+              "text": "I need to terminate my account.",
+              "label": "terminate_account",
+              "weight": 0.0011468433076515794
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hpool+hmem",
+      "per_class": 25,
+      "seed": 29,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-banking77/lowdata-hpool+hmem-n25-seed29-p2",
+      "ckpt_sha256": "59f40e5be688be35272164b433e0379909e3513161865d8dfca273f9f2205a9b",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.024025974795222282,
+        "top_label_is_predicted": 0.027272727340459824,
+        "entropy_nats": 7.325076103210449,
+        "effective_items": 1527.199951171875,
+        "memory_size": 1925
+      },
+      "changes": {
+        "unchanged": 0.7974026203155518,
+        "zeroed": 0.7983766198158264,
+        "shuffled": 0.7980519533157349,
+        "swapped": {
+          "accuracy_before": 0.7837500035762787,
+          "accuracy_after": 0.7837500035762787,
+          "other_class_before": 0.0012500000186264515,
+          "other_class_after": 0.0012500000186264515
+        }
+      },
+      "examples": [
+        {
+          "text": "Why is there a random withdrawal in my app?",
+          "true": "cash_withdrawal_not_recognised",
+          "predicted": "cash_withdrawal_not_recognised",
+          "retrieved": [
+            {
+              "text": "I am not sure where my phone is.",
+              "label": "lost_or_stolen_phone",
+              "weight": 0.009079467505216599
+            },
+            {
+              "text": "I don't know where my phone is.",
+              "label": "lost_or_stolen_phone",
+              "weight": 0.00853052083402872
+            },
+            {
+              "text": "I don't have my mobile device and am unable to make the payment because I forgot my details.",
+              "label": "lost_or_stolen_phone",
+              "weight": 0.008283273316919804
+            }
+          ]
+        },
+        {
+          "text": "Can the card be mailed and used in Europe?",
+          "true": "country_support",
+          "predicted": "country_support",
+          "retrieved": [
+            {
+              "text": "How long will the transfer take?",
+              "label": "pending_transfer",
+              "weight": 0.007558155804872513
+            },
+            {
+              "text": "Why is the transfer showing pending?",
+              "label": "pending_transfer",
+              "weight": 0.005372602958232164
+            },
+            {
+              "text": "How come I have pending transfers?",
+              "label": "pending_transfer",
+              "weight": 0.005131866782903671
+            }
+          ]
+        },
+        {
+          "text": "how can i change my details",
+          "true": "edit_personal_details",
+          "predicted": "edit_personal_details",
+          "retrieved": [
+            {
+              "text": "I thought I knew my password but I guess I was wrong, what can I do now?",
+              "label": "passcode_forgotten",
+              "weight": 0.004491566214710474
+            },
+            {
+              "text": "I need to reset my passcode, this one isn't working",
+              "label": "passcode_forgotten",
+              "weight": 0.0041949134320020676
+            },
+            {
+              "text": "I can't log in",
+              "label": "passcode_forgotten",
+              "weight": 0.004141871817409992
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

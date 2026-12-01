@@ -1,0 +1,1133 @@
+{
+  "split": "test",
+  "runs": [
+    {
+      "variant": "hmem",
+      "per_class": 10,
+      "seed": 27,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-20ng/lowdata-hmem-n10-seed27-p2",
+      "ckpt_sha256": "d1c8a9f0a40de8e8b303ee6d6de8639145985f163a6efa2e434ea1fe28fefe99",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.049787573516368866,
+        "top_label_is_predicted": 0.055894847959280014,
+        "entropy_nats": 5.2692437171936035,
+        "effective_items": 194.66079711914062,
+        "memory_size": 200
+      },
+      "changes": {
+        "unchanged": 0.18520976603031158,
+        "zeroed": 0.1833510398864746,
+        "shuffled": 0.1849442422389984,
+        "swapped": {
+          "accuracy_before": 0.17908356040716172,
+          "accuracy_after": 0.17920631915330887,
+          "other_class_before": 0.03541545798070729,
+          "other_class_after": 0.0351631170604378
+        }
+      },
+      "examples": [
+        {
+          "text": "\nDo I assume correctly from the above aricle that your mother has a historyy\nof cancer?  I was just wondeing, since you mentioned thhat she has an\noncologist.\n\nA bone scan is a nuclear scan.  Thperson receivving the scan is gven a\ndose of a radioactive tracer, and an imaging device is used to track ",
+          "true": "sci.med",
+          "predicted": "rec.motorcycles",
+          "retrieved": [
+            {
+              "text": "\nFirst off, let me congratulate you for not posting a flame about \"You sick\nperverts, you are immoral, you are all going to hell.\", which seems to be the\nusual \"religious\" post found on the alt.sex.* hierarchy.  Hopefully, you won't\nget flamed, either.\n\nYou will, however, be argued with.  I personal",
+              "label": "talk.religion.misc",
+              "weight": 0.006257614120841026
+            },
+            {
+              "text": "\n\nThere is a rite like this described in Joseph Campbell's\n_Occidental_Mythology_.  He also described levels of initiation, I think\n6?  I don't know where Campbell got his info, but I remember thinking he\nwas being a little eclectic.\n\n\nQuite a bit.  If you haven't read Campbell, give him a try.  \n",
+              "label": "talk.religion.misc",
+              "weight": 0.006222625728696585
+            },
+            {
+              "text": "DROPLET VOL 1, No 11, Part 3\n\nD R O P L E T\nFrom The Vast Ocean Of The Miraculous Qur'an\n\nTranslations from the Arabic and Turkish Writings of \nBediuzzaman Said Nursi, The Risale-i Noor\n\nVOL 1, No 11, Part 3\n------------------------------------------------------------------\n   \t\t NINETEENTH LETTER  ",
+              "label": "talk.religion.misc",
+              "weight": 0.006203049793839455
+            }
+          ]
+        },
+        {
+          "text": "\nHah.  Newbie bait.  Everyone knows the first motorcycle\nwasn't built until 1893 - there _were_ no pre-'80's motorcycles!\n\n\nYou've been watching too much Northern Exposure.\n\n\nWhy?  Because our wheels are repairable?\n\n\nHumph.  Obviously, more bait.  Everyone knows you don't discard\nMaytag boxes.  Eve",
+          "true": "rec.motorcycles",
+          "predicted": "comp.windows.x",
+          "retrieved": [
+            {
+              "text": "\nand bill james is not? yeah.  sure.  do you own \"the bill james players\nrating book\"?",
+              "label": "rec.sport.baseball",
+              "weight": 0.006382237654179335
+            },
+            {
+              "text": "\n\nYeah Valentine, how many rings does Clemens have? \n\nNothin' like good old fashioned Canadian logic...\n\nBTW: The only good thing I can say about the Jay's rotation this year\nis that it could have been worse.  Stewart might have stayed healthy.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n-- ",
+              "label": "rec.sport.baseball",
+              "weight": 0.00631743622943759
+            },
+            {
+              "text": "\nYou probably need an X server running on top of MS DOS.  I use Desqview/X\nbut any MS-DOS X server should do.\n\n-- ",
+              "label": "comp.graphics",
+              "weight": 0.0063035013154149055
+            }
+          ]
+        },
+        {
+          "text": "\nI believe it's legal to send DES code or equipment from the US to Canada\nwith no export license.  I think this is the only place you can do this - all\nother countries require a license.\n\nAs an aside, I've always thought it should be legal to send DES software\nanywhere, if you follow these rules:\n\n ",
+          "true": "sci.crypt",
+          "predicted": "comp.os.ms-windows.misc",
+          "retrieved": [
+            {
+              "text": "My family has never been particularly religious - singing Christmas\ncarols is about the limit for them. Thus I've never really believed in God and\nheaven, although I don't actually believe that they don't exist either -\nI'm sort of undecided, probably like a lot of people I guess.\n        Lately I'v",
+              "label": "soc.religion.christian",
+              "weight": 0.006819603033363819
+            },
+            {
+              "text": "Frank, I got your mailing on early historical references to Christianity.\nI'd like to respond, but I lost your address.  Please mail me.",
+              "label": "soc.religion.christian",
+              "weight": 0.0068166558630764484
+            },
+            {
+              "text": "\nI've sent the article.  In terms of the group discussion, I wanted to point\nout that \"non-liberal education\" (head in the sand) is not the same as\n\"abstinence education\".\n\nWe had \"non-liberal education\" regarding drugs when I was a kid in the 60's,\nwhich didn't do us a lot of good.  But \"abstinence",
+              "label": "soc.religion.christian",
+              "weight": 0.006776595953851938
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hpool+hmem",
+      "per_class": 10,
+      "seed": 27,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-20ng/lowdata-hpool+hmem-n10-seed27-p2",
+      "ckpt_sha256": "4dc08aae91bb3814fc57becce9e7eb3038ecd300bfaa6bc75d6903f8800ff2be",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.040626659989356995,
+        "top_label_is_predicted": 0.03836962208151817,
+        "entropy_nats": 5.239035129547119,
+        "effective_items": 188.82354736328125,
+        "memory_size": 200
+      },
+      "changes": {
+        "unchanged": 0.1922464221715927,
+        "zeroed": 0.1949017494916916,
+        "shuffled": 0.19304302334785461,
+        "swapped": {
+          "accuracy_before": 0.20096177756786346,
+          "accuracy_after": 0.200558540225029,
+          "other_class_before": 0.04226151835173368,
+          "other_class_after": 0.04226509854197502
+        }
+      },
+      "examples": [
+        {
+          "text": "\nDo I assume correctly from the above aricle that your mother has a historyy\nof cancer?  I was just wondeing, since you mentioned thhat she has an\noncologist.\n\nA bone scan is a nuclear scan.  Thperson receivving the scan is gven a\ndose of a radioactive tracer, and an imaging device is used to track ",
+          "true": "sci.med",
+          "predicted": "talk.politics.guns",
+          "retrieved": [
+            {
+              "text": "\nI was at a Cincinnati Cyclones game a year ago when the local country\nstation sponsored a kazoo giveaway.  After a particularly bad call by the\nunderexperienced ECHL ref, it was Kazoostorm time down on the ice.  I\nthought this was a pathetic display by the fans, but they were rightfully\nunhappy.",
+              "label": "rec.sport.hockey",
+              "weight": 0.008258743211627007
+            },
+            {
+              "text": "\n\nYes, it's a shame that the NHL lost a fine team in one of the best\nhockey markets in the country.  Being a North Stars fan, it is sad to\nsee all of the tradition of the last 26 years get thrown into oblivion\nat the hands of a truly crappy owner.\n\nHopefully the NHL will install an expansion franchi",
+              "label": "rec.sport.hockey",
+              "weight": 0.008201462216675282
+            },
+            {
+              "text": "boards injuring his shoulder and they blotted out the injury report.\n\nThe Wings player was Yves Racine, and he returned later in that same period.",
+              "label": "rec.sport.hockey",
+              "weight": 0.008195511996746063
+            }
+          ]
+        },
+        {
+          "text": "\nHah.  Newbie bait.  Everyone knows the first motorcycle\nwasn't built until 1893 - there _were_ no pre-'80's motorcycles!\n\n\nYou've been watching too much Northern Exposure.\n\n\nWhy?  Because our wheels are repairable?\n\n\nHumph.  Obviously, more bait.  Everyone knows you don't discard\nMaytag boxes.  Eve",
+          "true": "rec.motorcycles",
+          "predicted": "rec.motorcycles",
+          "retrieved": [
+            {
+              "text": "\nActually, the reboost will probably be done last, so that there is a fuel\nreserve during the EVAs (in case they have to chase down an adrift\nastronaut or something like that).  But yes, you've got the idea -- the\nreboost is done by taking the whole shuttle up.\n\n\nSomebody has to build that thruster ",
+              "label": "sci.space",
+              "weight": 0.0089879110455513
+            },
+            {
+              "text": "\nIt doesn't make a whole lot of difference, actually, since they weren't\nbuilding spares of the station hardware anyway.  (Dumb.)  At least this\nis only one launch to fail.",
+              "label": "sci.space",
+              "weight": 0.008865191601216793
+            },
+            {
+              "text": "\n\n\n\n\nThe HGA isn't all that reflective in the wavelengths that might \"cook the\nfocal elements\", nor is its figure good on those scales--the problem is\nthat the antenna _itself_ could not be exposed to Venus-level sunlight,\nlest like Icarus' wings it melt.  (I think it was glues and such, as well\nas ",
+              "label": "sci.space",
+              "weight": 0.008831281214952469
+            }
+          ]
+        },
+        {
+          "text": "\nI believe it's legal to send DES code or equipment from the US to Canada\nwith no export license.  I think this is the only place you can do this - all\nother countries require a license.\n\nAs an aside, I've always thought it should be legal to send DES software\nanywhere, if you follow these rules:\n\n ",
+          "true": "sci.crypt",
+          "predicted": "comp.os.ms-windows.misc",
+          "retrieved": [
+            {
+              "text": "",
+              "label": "comp.graphics",
+              "weight": 0.011751205660402775
+            },
+            {
+              "text": "",
+              "label": "alt.atheism",
+              "weight": 0.011751205660402775
+            },
+            {
+              "text": "",
+              "label": "alt.atheism",
+              "weight": 0.011751205660402775
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hmem",
+      "per_class": 10,
+      "seed": 28,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-20ng/lowdata-hmem-n10-seed28-p2",
+      "ckpt_sha256": "c1293e5c6b5ade3ae1bd25731328659d5ba1f45c6195cef49124112cf17cae2a",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.06479022651910782,
+        "top_label_is_predicted": 0.05310674384236336,
+        "entropy_nats": 5.269937038421631,
+        "effective_items": 194.6719512939453,
+        "memory_size": 200
+      },
+      "changes": {
+        "unchanged": 0.18056292831897736,
+        "zeroed": 0.17896972596645355,
+        "shuffled": 0.18056292831897736,
+        "swapped": {
+          "accuracy_before": 0.16331035569310187,
+          "accuracy_after": 0.16386302784085274,
+          "other_class_before": 0.03753694389015436,
+          "other_class_after": 0.037935140542685986
+        }
+      },
+      "examples": [
+        {
+          "text": "\nDo I assume correctly from the above aricle that your mother has a historyy\nof cancer?  I was just wondeing, since you mentioned thhat she has an\noncologist.\n\nA bone scan is a nuclear scan.  Thperson receivving the scan is gven a\ndose of a radioactive tracer, and an imaging device is used to track ",
+          "true": "sci.med",
+          "predicted": "sci.med",
+          "retrieved": [
+            {
+              "text": "\nJohn 1:1 says (NKJV - the little green gideon someone forced on me one day)\n\"In the beginning was the Word, and the Word was with God, and the Word was \nGod.\"  The Word refers to Jesus Christ so from this John declares that God\nand Jesus are one.  Therefore, \"The Lord\" refers to both.  Also, David ",
+              "label": "soc.religion.christian",
+              "weight": 0.009353945963084698
+            },
+            {
+              "text": "\nThe analogy does not depend on the premisses being true, because the \nquestion under discussion is not truth but arrogance. \n\nA similar analogy might be a medical doctor who believes that a blood \ntransfusion is necessary to save the life of a child whose parents are \nJehovah's Witnesses and so hav",
+              "label": "soc.religion.christian",
+              "weight": 0.009270741604268551
+            },
+            {
+              "text": "perhaps you can tell your friend that you feel pressured by his\ncontinual discussions of this topic -- surely he doesn't feel you\nshould be _pressured_ into something you feel uncomfortable about\n(since christianity should be a choice one should make on one's own).\nplease also realize that he is doi",
+              "label": "soc.religion.christian",
+              "weight": 0.009255420416593552
+            }
+          ]
+        },
+        {
+          "text": "\nHah.  Newbie bait.  Everyone knows the first motorcycle\nwasn't built until 1893 - there _were_ no pre-'80's motorcycles!\n\n\nYou've been watching too much Northern Exposure.\n\n\nWhy?  Because our wheels are repairable?\n\n\nHumph.  Obviously, more bait.  Everyone knows you don't discard\nMaytag boxes.  Eve",
+          "true": "rec.motorcycles",
+          "predicted": "rec.autos",
+          "retrieved": [
+            {
+              "text": "o Subaru Service Manuals ................................... $10.00\n     This is not a complete set, but includes sections 4, 5 \n     & 6 which cover MECHANICAL COMPONENTS (suspension, wheels \n     & axles, steering, brakes, pedals & control cables, heater \n     & ventilator, air conditioning), BODY",
+              "label": "rec.autos",
+              "weight": 0.007778877392411232
+            },
+            {
+              "text": "But, those chips are probably inside a custom chip, (to make it smaller and\nuse less power) and the preset/data pins are not going to be available.\nIt would probably not be TTL but might be CMOS \n(wider operating voltage range), not that the tecnology would make \nmuch difference.\nPlus the custom chi",
+              "label": "rec.autos",
+              "weight": 0.0077410475350916386
+            },
+            {
+              "text": "\ntoyota has cornered the market on ugly station wagons.\nafter seeing the new camry sedan, i had thought toyota would\nfinally turn out something nice-looking.  the new camry station\nwagon bears a strong resemblance to a hearse, and a weird looking\none at that.",
+              "label": "rec.autos",
+              "weight": 0.007714110426604748
+            }
+          ]
+        },
+        {
+          "text": "\nI believe it's legal to send DES code or equipment from the US to Canada\nwith no export license.  I think this is the only place you can do this - all\nother countries require a license.\n\nAs an aside, I've always thought it should be legal to send DES software\nanywhere, if you follow these rules:\n\n ",
+          "true": "sci.crypt",
+          "predicted": "comp.windows.x",
+          "retrieved": [
+            {
+              "text": "\nJohn 1:1 says (NKJV - the little green gideon someone forced on me one day)\n\"In the beginning was the Word, and the Word was with God, and the Word was \nGod.\"  The Word refers to Jesus Christ so from this John declares that God\nand Jesus are one.  Therefore, \"The Lord\" refers to both.  Also, David ",
+              "label": "soc.religion.christian",
+              "weight": 0.008090661838650703
+            },
+            {
+              "text": "Correction:\n\n  |The story I related is one of the seven apparitions\n  |approved by our Church as worthy of belief.  It happened\n  |in La Salle, France.\n  ^^^^^^^^^^^^^^^^^^^\n\nThat should be La Salette, France, 1846.\nI must admit, geography is not my forte.\n\n  |[...]\n\n  |Once again, the Lamb succeeds",
+              "label": "soc.religion.christian",
+              "weight": 0.0079515241086483
+            },
+            {
+              "text": "\nThe analogy does not depend on the premisses being true, because the \nquestion under discussion is not truth but arrogance. \n\nA similar analogy might be a medical doctor who believes that a blood \ntransfusion is necessary to save the life of a child whose parents are \nJehovah's Witnesses and so hav",
+              "label": "soc.religion.christian",
+              "weight": 0.00794295035302639
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hpool+hmem",
+      "per_class": 10,
+      "seed": 28,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-20ng/lowdata-hpool+hmem-n10-seed28-p2",
+      "ckpt_sha256": "c70ec8db7b68d128b8403871e19b1d6230a103cdc52516ec3106ac0eb386b0b5",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.057620819658041,
+        "top_label_is_predicted": 0.0487254373729229,
+        "entropy_nats": 5.240756988525391,
+        "effective_items": 189.0302276611328,
+        "memory_size": 200
+      },
+      "changes": {
+        "unchanged": 0.17312799394130707,
+        "zeroed": 0.17472119629383087,
+        "shuffled": 0.17419011890888214,
+        "swapped": {
+          "accuracy_before": 0.1498797208070755,
+          "accuracy_after": 0.15143683031201363,
+          "other_class_before": 0.03664862271398306,
+          "other_class_after": 0.03691973816603422
+        }
+      },
+      "examples": [
+        {
+          "text": "\nDo I assume correctly from the above aricle that your mother has a historyy\nof cancer?  I was just wondeing, since you mentioned thhat she has an\noncologist.\n\nA bone scan is a nuclear scan.  Thperson receivving the scan is gven a\ndose of a radioactive tracer, and an imaging device is used to track ",
+          "true": "sci.med",
+          "predicted": "rec.autos",
+          "retrieved": [
+            {
+              "text": "ITEM: Sony ES-CDPX229*\nCONDITION: excellent\nAGE: 1 year old\nPRICE: $300\n\n*includes TOS.LINK\n\nITEM: Sony CDP 770\nCONDITION: excellent\nAGE: 2.5 years old\nPRICE: $250\nEverything comes with the original packaging and manuals. These items have\nonly been played through audiophile system and are in excelle",
+              "label": "misc.forsale",
+              "weight": 0.008779482915997505
+            },
+            {
+              "text": "Followup-To:kedz@wpi.wpi.edu \nDistribution: ne\nOrganization: Worcester Polytechnic Institute\nKeywords: \n\nI am looking for an inexpensive motorcycle, nothing fancy, have to be able to do all maintinence my self. looking in the <$400 range.",
+              "label": "misc.forsale",
+              "weight": 0.008751606568694115
+            },
+            {
+              "text": "SOMEONE PLEASE BUY THESE BOOKS!!!!!  I AM NOT ASKING MUCH!!!!!!\n\nLIQUIDATION!!!!!! Send me your offer!  No reasonable offer refused!\nFirst come first served! I JUST WANT TO GET RID OF THESE BOOKS!!!\nJUST MAKE ME AN OFFER!!!!!  \n\n* Calculus w/ Analytic Geometry by Authur B. Simon (copyright date 1982",
+              "label": "misc.forsale",
+              "weight": 0.00863630324602127
+            }
+          ]
+        },
+        {
+          "text": "\nHah.  Newbie bait.  Everyone knows the first motorcycle\nwasn't built until 1893 - there _were_ no pre-'80's motorcycles!\n\n\nYou've been watching too much Northern Exposure.\n\n\nWhy?  Because our wheels are repairable?\n\n\nHumph.  Obviously, more bait.  Everyone knows you don't discard\nMaytag boxes.  Eve",
+          "true": "rec.motorcycles",
+          "predicted": "rec.autos",
+          "retrieved": [
+            {
+              "text": "The car might also need a front end alignment, particularly if you're\ndescribing wandering.\n",
+              "label": "rec.autos",
+              "weight": 0.008791189640760422
+            },
+            {
+              "text": "o Subaru Service Manuals ................................... $10.00\n     This is not a complete set, but includes sections 4, 5 \n     & 6 which cover MECHANICAL COMPONENTS (suspension, wheels \n     & axles, steering, brakes, pedals & control cables, heater \n     & ventilator, air conditioning), BODY",
+              "label": "rec.autos",
+              "weight": 0.008674632757902145
+            },
+            {
+              "text": "But, those chips are probably inside a custom chip, (to make it smaller and\nuse less power) and the preset/data pins are not going to be available.\nIt would probably not be TTL but might be CMOS \n(wider operating voltage range), not that the tecnology would make \nmuch difference.\nPlus the custom chi",
+              "label": "rec.autos",
+              "weight": 0.008646111004054546
+            }
+          ]
+        },
+        {
+          "text": "\nI believe it's legal to send DES code or equipment from the US to Canada\nwith no export license.  I think this is the only place you can do this - all\nother countries require a license.\n\nAs an aside, I've always thought it should be legal to send DES software\nanywhere, if you follow these rules:\n\n ",
+          "true": "sci.crypt",
+          "predicted": "comp.os.ms-windows.misc",
+          "retrieved": [
+            {
+              "text": "What is address interliving? and memmory modules  interliving?\nThanks in advance for the info.\nRobert.\n\n",
+              "label": "comp.sys.ibm.pc.hardware",
+              "weight": 0.00962296687066555
+            },
+            {
+              "text": "I am looking for information about this drive.  Switch settings, geometry..etc.\n\nConner CP3204F\n\nPlease reply via e-mail.  Many thanks in advance!\n",
+              "label": "comp.sys.ibm.pc.hardware",
+              "weight": 0.008811770007014275
+            },
+            {
+              "text": "\n   A program in the archive keymap00.zip on simtel and mirror sites in the \nmsdos/keyboard directory will do this.  It is written in assembler and it \nbest if you have a compiler to create a new keyboard map.  It is possible, \nhowever, to use a binary editor to edit the provided compiled keyboard \n",
+              "label": "comp.sys.ibm.pc.hardware",
+              "weight": 0.008695831522345543
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hmem",
+      "per_class": 10,
+      "seed": 29,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-20ng/lowdata-hmem-n10-seed29-p2",
+      "ckpt_sha256": "d229c4418df239bc2a500d68103af28ed38d4df8adca12f6bf2f08bc29ae2ee7",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.04434413090348244,
+        "top_label_is_predicted": 0.04195432737469673,
+        "entropy_nats": 5.2601318359375,
+        "effective_items": 192.8421173095703,
+        "memory_size": 200
+      },
+      "changes": {
+        "unchanged": 0.1875995695590973,
+        "zeroed": 0.189856618642807,
+        "shuffled": 0.1875995695590973,
+        "swapped": {
+          "accuracy_before": 0.18849725946784018,
+          "accuracy_after": 0.18849023357033728,
+          "other_class_before": 0.03601462906226516,
+          "other_class_after": 0.03600115524604917
+        }
+      },
+      "examples": [
+        {
+          "text": "\nDo I assume correctly from the above aricle that your mother has a historyy\nof cancer?  I was just wondeing, since you mentioned thhat she has an\noncologist.\n\nA bone scan is a nuclear scan.  Thperson receivving the scan is gven a\ndose of a radioactive tracer, and an imaging device is used to track ",
+          "true": "sci.med",
+          "predicted": "rec.autos",
+          "retrieved": [
+            {
+              "text": "\nPretty much like the people who buy the Mazda MX-5 (Miata) today.  Small \nfun and you can fool yourself (and a lot of other people) that you have the \nperformance of many far superior (and much more expensive) performnace cars.\n\n",
+              "label": "rec.autos",
+              "weight": 0.00646641431376338
+            },
+            {
+              "text": "\nno, but somebody's dropped a ford 302 V-8 into the miata, somewhat\nreminiscent of the shelby cobra.  the car's obviously not as nimble\nas before, but it's supposed to have a near 50/50 weight distribution\nand handle very well.  i'd sure love to drive one.",
+              "label": "rec.autos",
+              "weight": 0.0064187319949269295
+            },
+            {
+              "text": "Hi, maybe someone can help me here...\nI am looking to buy this 1990 Nissan Maxima GXE for CDN$14000 right now.\nThe car has 96000 km (or about 60000 miles) on it.\nA typical mileage for 1990 cars seem to be about 70000 km (or about 43K mi).\nThe seller just informed me that when he brought the car in f",
+              "label": "rec.autos",
+              "weight": 0.006417590193450451
+            }
+          ]
+        },
+        {
+          "text": "\nHah.  Newbie bait.  Everyone knows the first motorcycle\nwasn't built until 1893 - there _were_ no pre-'80's motorcycles!\n\n\nYou've been watching too much Northern Exposure.\n\n\nWhy?  Because our wheels are repairable?\n\n\nHumph.  Obviously, more bait.  Everyone knows you don't discard\nMaytag boxes.  Eve",
+          "true": "rec.motorcycles",
+          "predicted": "talk.politics.guns",
+          "retrieved": [
+            {
+              "text": "",
+              "label": "comp.sys.mac.hardware",
+              "weight": 0.009482013061642647
+            },
+            {
+              "text": "",
+              "label": "comp.graphics",
+              "weight": 0.009482013061642647
+            },
+            {
+              "text": "",
+              "label": "alt.atheism",
+              "weight": 0.009482013061642647
+            }
+          ]
+        },
+        {
+          "text": "\nI believe it's legal to send DES code or equipment from the US to Canada\nwith no export license.  I think this is the only place you can do this - all\nother countries require a license.\n\nAs an aside, I've always thought it should be legal to send DES software\nanywhere, if you follow these rules:\n\n ",
+          "true": "sci.crypt",
+          "predicted": "sci.crypt",
+          "retrieved": [
+            {
+              "text": "\n\nI won't even recommend books from my congregation.  What you ask sounds\nattractive but it is dangerous.  As a new Christian you don't want to be\ncontaminated with other people's interpretation.  Steep your self in\nscripture, and discuss with other christians.  Read if your must but\nremember that w",
+              "label": "soc.religion.christian",
+              "weight": 0.007176687940955162
+            },
+            {
+              "text": "I'm compiling a bibliography on religious perspectives on esotericism,\nhermeticism, gnosticism, mysticism, occultism, alchemy and magic, and\nam interested in sources that others have found particularly interesting\nand insightful.  I'm especially interested in medieval works, such as\n_The Chemical We",
+              "label": "soc.religion.christian",
+              "weight": 0.007049968000501394
+            },
+            {
+              "text": "I don't know if this is the sort of thing you guys like\nto discuss.  I guess it falls into the area of apologetics.\n\nThis is a question that seems to pop up now and again in\nconversations with non-christians.  It usually appears in\nthe following sort of unqualified statement:\n\"Well you know that rel",
+              "label": "soc.religion.christian",
+              "weight": 0.007007037289440632
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hpool+hmem",
+      "per_class": 10,
+      "seed": 29,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-20ng/lowdata-hpool+hmem-n10-seed29-p2",
+      "ckpt_sha256": "fb437afac30db3b0f18aa90d960c9328407d3792324a0e9686c0e4ab17596a0b",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.046866703778505325,
+        "top_label_is_predicted": 0.03292618319392204,
+        "entropy_nats": 5.234645843505859,
+        "effective_items": 187.88900756835938,
+        "memory_size": 200
+      },
+      "changes": {
+        "unchanged": 0.18242166936397552,
+        "zeroed": 0.18374933302402496,
+        "shuffled": 0.1826872080564499,
+        "swapped": {
+          "accuracy_before": 0.16806475520133973,
+          "accuracy_after": 0.16775075420737268,
+          "other_class_before": 0.03538424163125455,
+          "other_class_after": 0.03579223058186472
+        }
+      },
+      "examples": [
+        {
+          "text": "\nDo I assume correctly from the above aricle that your mother has a historyy\nof cancer?  I was just wondeing, since you mentioned thhat she has an\noncologist.\n\nA bone scan is a nuclear scan.  Thperson receivving the scan is gven a\ndose of a radioactive tracer, and an imaging device is used to track ",
+          "true": "sci.med",
+          "predicted": "rec.autos",
+          "retrieved": [
+            {
+              "text": "\nReally?  I don't get it... Genesis first says that God created the\nearth, then the animals, then humans; then it turns around and says\nthat humans were created before animals!  How can you escape this\ncontradiction?\n",
+              "label": "talk.religion.misc",
+              "weight": 0.009494613856077194
+            },
+            {
+              "text": "The Roman Catholic conservatives are coming out in the open to line\nup with Pat Robertson and his ultra Right Wing Christian Coalition.\nFormer Secretary of Education William Bennet, a Roman Catholic, stood\nbeside the Christian Coalition's spokesman Ralph Reed at a March 3\nconference in Washington.  ",
+              "label": "talk.religion.misc",
+              "weight": 0.009342864155769348
+            },
+            {
+              "text": "\nGlad to hear this, just a note, Osiris, Mithras and many other\ncult gods resurrected as well, so there's a good chance for all of\nus to maybe end up in a virtual reality simulator, and live forever,\nhurrah!\n\nSorry, this was a joke, some sort of one anyway. I'm the first\nthat connected Osiris with a",
+              "label": "talk.religion.misc",
+              "weight": 0.009194811806082726
+            }
+          ]
+        },
+        {
+          "text": "\nHah.  Newbie bait.  Everyone knows the first motorcycle\nwasn't built until 1893 - there _were_ no pre-'80's motorcycles!\n\n\nYou've been watching too much Northern Exposure.\n\n\nWhy?  Because our wheels are repairable?\n\n\nHumph.  Obviously, more bait.  Everyone knows you don't discard\nMaytag boxes.  Eve",
+          "true": "rec.motorcycles",
+          "predicted": "talk.politics.guns",
+          "retrieved": [
+            {
+              "text": "Hi everybody,\n\nCan anyone name an anonymous ftp-site where I can find the sources\nof the PBM-PLUS package (portable bit/gray/pixel map).\nI would like to compile and run it on a Sun Sparcstation.",
+              "label": "comp.graphics",
+              "weight": 0.010143530555069447
+            },
+            {
+              "text": "Yesterday I wrote a program to do bilinear interpolation ala Numerical\nRecipes, with the PBMPLUS libraries.  I'm pretty happy with the results,\nbut I'm looking for any already-coded non-linear interpolation schemes\nbefore I go ahead an try to write one.  Any pointers?\n\n--",
+              "label": "comp.graphics",
+              "weight": 0.010062165558338165
+            },
+            {
+              "text": "Hi to all out there.  We have this problem, and I'm not certain I'm solving it\nin the correct way.  I was wondering if anyone can shed light on this, or point\nme in the right place to look...\n\nWe have an X-ray imaging camera and a metallic tube with a cylindrical hole\npassing through it at a right a",
+              "label": "comp.graphics",
+              "weight": 0.010056748054921627
+            }
+          ]
+        },
+        {
+          "text": "\nI believe it's legal to send DES code or equipment from the US to Canada\nwith no export license.  I think this is the only place you can do this - all\nother countries require a license.\n\nAs an aside, I've always thought it should be legal to send DES software\nanywhere, if you follow these rules:\n\n ",
+          "true": "sci.crypt",
+          "predicted": "sci.crypt",
+          "retrieved": [
+            {
+              "text": "\nGlad to hear this, just a note, Osiris, Mithras and many other\ncult gods resurrected as well, so there's a good chance for all of\nus to maybe end up in a virtual reality simulator, and live forever,\nhurrah!\n\nSorry, this was a joke, some sort of one anyway. I'm the first\nthat connected Osiris with a",
+              "label": "talk.religion.misc",
+              "weight": 0.008770417422056198
+            },
+            {
+              "text": "\nReally?  I don't get it... Genesis first says that God created the\nearth, then the animals, then humans; then it turns around and says\nthat humans were created before animals!  How can you escape this\ncontradiction?\n",
+              "label": "talk.religion.misc",
+              "weight": 0.008441862650215626
+            },
+            {
+              "text": "For those missing the context of this thrilling discussion between\nJim and I, Jim wrote the following to me in e-mail after I pointed out\nthat he (Jim) had taken a quote out of context:\n\nHe directed a similar accusation of hypocrisy, again based on a lack of\nresponse to an article by Robert Weiss, t",
+              "label": "talk.religion.misc",
+              "weight": 0.008321073837578297
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hmem",
+      "per_class": 25,
+      "seed": 27,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-20ng/lowdata-hmem-n25-seed27-p2",
+      "ckpt_sha256": "44158eb690d3c6a0aaade4c47cf555edc8da65cc835d73932aef9d3d45175250",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.05363781377673149,
+        "top_label_is_predicted": 0.035847052931785583,
+        "entropy_nats": 6.169151306152344,
+        "effective_items": 480.4166259765625,
+        "memory_size": 500
+      },
+      "changes": {
+        "unchanged": 0.27389803528785706,
+        "zeroed": 0.27296867966651917,
+        "shuffled": 0.2736324965953827,
+        "swapped": {
+          "accuracy_before": 0.25874900072813034,
+          "accuracy_after": 0.2595388203859329,
+          "other_class_before": 0.033622204978019,
+          "other_class_after": 0.033622204978019
+        }
+      },
+      "examples": [
+        {
+          "text": "\nDo I assume correctly from the above aricle that your mother has a historyy\nof cancer?  I was just wondeing, since you mentioned thhat she has an\noncologist.\n\nA bone scan is a nuclear scan.  Thperson receivving the scan is gven a\ndose of a radioactive tracer, and an imaging device is used to track ",
+          "true": "sci.med",
+          "predicted": "sci.space",
+          "retrieved": [
+            {
+              "text": "",
+              "label": "comp.graphics",
+              "weight": 0.0028529702685773373
+            },
+            {
+              "text": "",
+              "label": "alt.atheism",
+              "weight": 0.0028529702685773373
+            },
+            {
+              "text": "",
+              "label": "alt.atheism",
+              "weight": 0.0028529702685773373
+            }
+          ]
+        },
+        {
+          "text": "\nHah.  Newbie bait.  Everyone knows the first motorcycle\nwasn't built until 1893 - there _were_ no pre-'80's motorcycles!\n\n\nYou've been watching too much Northern Exposure.\n\n\nWhy?  Because our wheels are repairable?\n\n\nHumph.  Obviously, more bait.  Everyone knows you don't discard\nMaytag boxes.  Eve",
+          "true": "rec.motorcycles",
+          "predicted": "talk.politics.guns",
+          "retrieved": [
+            {
+              "text": "Perhaps 1%, but most likely not more than 2%.  A new study\n(discrediting Kinsey) says so.",
+              "label": "talk.politics.misc",
+              "weight": 0.0036645897198468447
+            },
+            {
+              "text": "\n\nThis meaningless statement makes YOU look bad.\n\n",
+              "label": "talk.politics.misc",
+              "weight": 0.0036356018390506506
+            },
+            {
+              "text": "\n\nThat was hardly the point, was it? I was commenting on this all-too-common\nRepublican attitude that if people disagree with us, they must be idiots, they\nmust be sheep being led around by the Evil Liberal Media Conspiracy. This is\na dangerous attitude indeed. Because it's not a very big step from ",
+              "label": "talk.politics.misc",
+              "weight": 0.0036247523967176676
+            }
+          ]
+        },
+        {
+          "text": "\nI believe it's legal to send DES code or equipment from the US to Canada\nwith no export license.  I think this is the only place you can do this - all\nother countries require a license.\n\nAs an aside, I've always thought it should be legal to send DES software\nanywhere, if you follow these rules:\n\n ",
+          "true": "sci.crypt",
+          "predicted": "soc.religion.christian",
+          "retrieved": [
+            {
+              "text": "\n\nDo you have a terminal cold? Karabag is 'Turkish' and will remain \n'Turkish'. Here we are, almost at the end of the 20th century, and \na whole community, the Azeri Turks of x-Soviet Armenia and Karabag, \nis facing forced assimilation, torture and murder on one hand and \nforced exodus, expulsion an",
+              "label": "talk.politics.mideast",
+              "weight": 0.003178470302373171
+            },
+            {
+              "text": "\n\nBullshit.  You've been in Iceland for the past 30 years.  You told us\nso yourself.  It had something to do with not wanting to suffer the\nfate of your mother, who has lived with Jews for a long time or\nsomesuch.  Sounded awful.\n\n\nAre you as concerned about peace and justice in Palestine (Jordan)?\n",
+              "label": "talk.politics.mideast",
+              "weight": 0.0031113126315176487
+            },
+            {
+              "text": "\n[KT] HELLO, shit face david, I see that you are still around. I dont want to \n[KT] see your shitty writings posted here man. I told you.\n\nSo ... close your eyes and walk away.\n\n[KT] You are getting itchy as your fucking country.\n\nI have been defending the history of the Armenians on this network fo",
+              "label": "talk.politics.mideast",
+              "weight": 0.0031005253549665213
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hpool+hmem",
+      "per_class": 25,
+      "seed": 27,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-20ng/lowdata-hpool+hmem-n25-seed27-p2",
+      "ckpt_sha256": "d83a633421ac4f5b8717f24ca1c4f647685834edaf8a62e19fd2365c1418d37a",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.03903345763683319,
+        "top_label_is_predicted": 0.020180562511086464,
+        "entropy_nats": 6.1605353355407715,
+        "effective_items": 473.812255859375,
+        "memory_size": 500
+      },
+      "changes": {
+        "unchanged": 0.2668613791465759,
+        "zeroed": 0.2655337154865265,
+        "shuffled": 0.26646310091018677,
+        "swapped": {
+          "accuracy_before": 0.2503128841519356,
+          "accuracy_after": 0.25019864141941073,
+          "other_class_before": 0.0340211465023458,
+          "other_class_after": 0.03375530382618308
+        }
+      },
+      "examples": [
+        {
+          "text": "\nDo I assume correctly from the above aricle that your mother has a historyy\nof cancer?  I was just wondeing, since you mentioned thhat she has an\noncologist.\n\nA bone scan is a nuclear scan.  Thperson receivving the scan is gven a\ndose of a radioactive tracer, and an imaging device is used to track ",
+          "true": "sci.med",
+          "predicted": "talk.politics.guns",
+          "retrieved": [
+            {
+              "text": "I am having problems with a  Motif application that when run on another machine\n(with different X paths, etc) can't find the XKeysymDB file.   This causes a large\nwarning output:\n\nWarning: translation table syntax error: Unknown keysym name: osfActivate\nWarning: ... found while parsing '<Key>osfActi",
+              "label": "comp.windows.x",
+              "weight": 0.003031831933185458
+            },
+            {
+              "text": "Hello Everybody!\n\nI have a little question:\n\nDue to more features (PEX, Drag&Drop) many applications when linked with for\nexample Motif 1.2 instead Motif 1.1 need more memory in the Xserver.\nX-terminals only have limited memory (normally no swapping possible). So my\nquestion:\n\nIs there a possibility",
+              "label": "comp.windows.x",
+              "weight": 0.0030291045550256968
+            },
+            {
+              "text": "We developed a toolkit running on the X Window System.\nThe toolkit copes with any languages based on X11R5's i18n\nfacility. As you know, there are 2 kinds of i18n implementation from MIT's \nX11R5 release -- Xsi and Ximp. Our original implementation of the toolkit\nuses Xsi.\n\nOur toolkit manages each ",
+              "label": "comp.windows.x",
+              "weight": 0.0030049593187868595
+            }
+          ]
+        },
+        {
+          "text": "\nHah.  Newbie bait.  Everyone knows the first motorcycle\nwasn't built until 1893 - there _were_ no pre-'80's motorcycles!\n\n\nYou've been watching too much Northern Exposure.\n\n\nWhy?  Because our wheels are repairable?\n\n\nHumph.  Obviously, more bait.  Everyone knows you don't discard\nMaytag boxes.  Eve",
+          "true": "rec.motorcycles",
+          "predicted": "talk.politics.guns",
+          "retrieved": [
+            {
+              "text": "\nWhere does it say in the bible that Christians are supposed to persecute\nJews?  Isn't it love your enemies instead?  They may say they are \"Christian\"\nbut do their actions speak differently?  Do you believe what everyone tells\nyou?  I don't.  I came to believe in God by my own investigation and con",
+              "label": "talk.religion.misc",
+              "weight": 0.003941877745091915
+            },
+            {
+              "text": "DROPLET VOL 1, No 11, Part 3\n\nD R O P L E T\nFrom The Vast Ocean Of The Miraculous Qur'an\n\nTranslations from the Arabic and Turkish Writings of \nBediuzzaman Said Nursi, The Risale-i Noor\n\nVOL 1, No 11, Part 3\n------------------------------------------------------------------\n   \t\t NINETEENTH LETTER  ",
+              "label": "talk.religion.misc",
+              "weight": 0.003885930869728327
+            },
+            {
+              "text": "[deleted]\n\nThe person who was telling me about the Septuagint version said that the Greeks\nhad a wonderful library in Alexandria that was full of manuscripts/scrolls\nand that it was burned soon after the Septuagint version was translated \n(perhaps to conceal some changes in the different versions, o",
+              "label": "talk.religion.misc",
+              "weight": 0.0038809918332844973
+            }
+          ]
+        },
+        {
+          "text": "\nI believe it's legal to send DES code or equipment from the US to Canada\nwith no export license.  I think this is the only place you can do this - all\nother countries require a license.\n\nAs an aside, I've always thought it should be legal to send DES software\nanywhere, if you follow these rules:\n\n ",
+          "true": "sci.crypt",
+          "predicted": "sci.crypt",
+          "retrieved": [
+            {
+              "text": "\nLook up \"irony\", Keith.\n",
+              "label": "alt.atheism",
+              "weight": 0.003115854924544692
+            },
+            {
+              "text": "\n\nAnd you know why this is? Because you've conveniently _defined_ a theist as\nsomeone who can do no wrong, and you've _defined_ people who do wrong as\natheists. The above statement is circular (not to mention bigoting), and,\nas such, has no value.",
+              "label": "alt.atheism",
+              "weight": 0.0030608843080699444
+            },
+            {
+              "text": "\nTDB> 12. Disease introduced to Brazilian * oher S.Am. tribes: x million\n\nTo be fair, this was going to happen eventually.  Given time, the Americans\nwould have reached Europe on their own and the same thing would have \nhappened.  It was just a matter of who got together first.\n",
+              "label": "alt.atheism",
+              "weight": 0.003051485400646925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hmem",
+      "per_class": 25,
+      "seed": 28,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-20ng/lowdata-hmem-n25-seed28-p2",
+      "ckpt_sha256": "d4e7798ac688b4e260eabd3a0af709cdd5a0538e18bc663e92121f55722a9303",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.05934678763151169,
+        "top_label_is_predicted": 0.06625066697597504,
+        "entropy_nats": 6.1468095779418945,
+        "effective_items": 469.84967041015625,
+        "memory_size": 500
+      },
+      "changes": {
+        "unchanged": 0.28690919280052185,
+        "zeroed": 0.28690919280052185,
+        "shuffled": 0.2865108847618103,
+        "swapped": {
+          "accuracy_before": 0.25717832446098327,
+          "accuracy_after": 0.25602094233036043,
+          "other_class_before": 0.029209600202739237,
+          "other_class_after": 0.02908042799681425
+        }
+      },
+      "examples": [
+        {
+          "text": "\nDo I assume correctly from the above aricle that your mother has a historyy\nof cancer?  I was just wondeing, since you mentioned thhat she has an\noncologist.\n\nA bone scan is a nuclear scan.  Thperson receivving the scan is gven a\ndose of a radioactive tracer, and an imaging device is used to track ",
+          "true": "sci.med",
+          "predicted": "sci.med",
+          "retrieved": [
+            {
+              "text": "\nMel Hall signed with a Japanese team.\n",
+              "label": "rec.sport.baseball",
+              "weight": 0.0026512902695685625
+            },
+            {
+              "text": "Does anyone know if the Twins games are broadcast in\ngood ole Ames Iowa??????????????",
+              "label": "rec.sport.baseball",
+              "weight": 0.0026262779720127583
+            },
+            {
+              "text": "\n\n\nWell Sherri, I'd agree with you except that most 'kiddies' have more sense than\nto spew their obscenities in front of a group of adults..\n\nI try to edit this newsgroup and feed it to one of the local elementary schools,\nthey have a group of students that just love baseball and are learning to use",
+              "label": "rec.sport.baseball",
+              "weight": 0.0025923859793692827
+            }
+          ]
+        },
+        {
+          "text": "\nHah.  Newbie bait.  Everyone knows the first motorcycle\nwasn't built until 1893 - there _were_ no pre-'80's motorcycles!\n\n\nYou've been watching too much Northern Exposure.\n\n\nWhy?  Because our wheels are repairable?\n\n\nHumph.  Obviously, more bait.  Everyone knows you don't discard\nMaytag boxes.  Eve",
+          "true": "rec.motorcycles",
+          "predicted": "rec.motorcycles",
+          "retrieved": [
+            {
+              "text": "Mike> Is it possible to do a \"wheelie\" on a motorcycle with shaft-drive?\n\nSure.  In fact, you can do a wheelie on a shaft-drive motorcycle\nwithout even moving.  Just don't try countersteering.\n\n:-)",
+              "label": "rec.motorcycles",
+              "weight": 0.004054307006299496
+            },
+            {
+              "text": "\nI may not wave:  I just wink at you with one eye.  'Course, it's hard to see\nthat through a shield and sunglasses, but hey, if you're a \"true rider with \nthe real riding attitude,\" you'll sense it.  ",
+              "label": "rec.motorcycles",
+              "weight": 0.004030891228467226
+            },
+            {
+              "text": "\n\tDo I have to be the one to say it?\n\n\tDON'T BE SO STUPID AS TO LEAVE YOUR HELMET ON THE SEAT WHERE IT CAN\n\tFALL DOWN AND GO BOOM!\n\n\tThat kind of fall is what the helmet is designed to protect against.\nIf you fall with the helmet on and you hit the same spot the helmet landed\non during the drop, the",
+              "label": "rec.motorcycles",
+              "weight": 0.004003739915788174
+            }
+          ]
+        },
+        {
+          "text": "\nI believe it's legal to send DES code or equipment from the US to Canada\nwith no export license.  I think this is the only place you can do this - all\nother countries require a license.\n\nAs an aside, I've always thought it should be legal to send DES software\nanywhere, if you follow these rules:\n\n ",
+          "true": "sci.crypt",
+          "predicted": "comp.windows.x",
+          "retrieved": [
+            {
+              "text": "# #The argument that \"slavery was a dying institution\" was often made by\n# \t\t\t\t\t\t     ^^^\n# \t\t\t\t\t\t     (IS)\n# \n# #historians, mainly Southerners, who sought to divert attention from the \n# #institution as the central issue of the Civil War.  In fact, however,\n# #the argument is specious, at best.  M",
+              "label": "talk.politics.misc",
+              "weight": 0.003742929780855775
+            },
+            {
+              "text": "\n\n\n\n\n                          etc. etc.....\n\n\n     ^^^^^^\n\n***Sure!!! And what's .3 of a woman??? Any hypothesis??\n\n   How can you trust a report from people that have *no idea*\n   of what a MEDIAN is?\n\n   The same bullshit article reported that 22,5% of all the men have\n   sex 10 times or more a w",
+              "label": "talk.politics.misc",
+              "weight": 0.0037296670489013195
+            },
+            {
+              "text": "\n\n\n\n\nGOT HIM!  Cramer is now claiming that pedophilia is a sexual orientation\nrather than a chronicly homosexual condition.  This changes the whole\nargument in as much that is pedophilia is a sexual orientation all\nof its own peds cannot be called homosexual.  Peds are peds who\nmay have a preference",
+              "label": "talk.politics.misc",
+              "weight": 0.003682563081383705
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hpool+hmem",
+      "per_class": 25,
+      "seed": 28,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-20ng/lowdata-hpool+hmem-n25-seed28-p2",
+      "ckpt_sha256": "1e262299512861b2e885076c562e8415181fda1fe1d5eec9932b00f53bf3e378",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.039166223257780075,
+        "top_label_is_predicted": 0.024163568392395973,
+        "entropy_nats": 6.144556999206543,
+        "effective_items": 467.053955078125,
+        "memory_size": 500
+      },
+      "changes": {
+        "unchanged": 0.2734997272491455,
+        "zeroed": 0.27296867966651917,
+        "shuffled": 0.272835910320282,
+        "swapped": {
+          "accuracy_before": 0.2625603720545769,
+          "accuracy_after": 0.26245574802160265,
+          "other_class_before": 0.03916485570371151,
+          "other_class_after": 0.038895733281970025
+        }
+      },
+      "examples": [
+        {
+          "text": "\nDo I assume correctly from the above aricle that your mother has a historyy\nof cancer?  I was just wondeing, since you mentioned thhat she has an\noncologist.\n\nA bone scan is a nuclear scan.  Thperson receivving the scan is gven a\ndose of a radioactive tracer, and an imaging device is used to track ",
+          "true": "sci.med",
+          "predicted": "sci.med",
+          "retrieved": [
+            {
+              "text": "\n\nSounds more like an Opel GT.  Neat cars, fun to drive.  Sold through\nBuick from 196? through 1973 (if I remember correctly).  I believe it\nwas in '72 that there were some engine mods made such that parts\nwere not interchangeable with the older models.  Parts are thus much\nharder to come by for the",
+              "label": "rec.autos",
+              "weight": 0.004130011890083551
+            },
+            {
+              "text": "I am interested to know if there is any Pontiac e-mail car clubs out\nthere?  Has anyone started one, or is anybody thinking about starting one.\nThanks for any info you can give me",
+              "label": "rec.autos",
+              "weight": 0.0040894318372011185
+            },
+            {
+              "text": "I recently bought a monichrome VGA monitor for $99 that will do\n1024x768 non-interlaced, which seems like a good deal. However, it is\na fixed-scan rate monitor, and only handles 52 kHz horizontal, I\nthink. With my Trident card it works only in graphics modes 5e and 62\n- not much use, since just abou",
+              "label": "comp.sys.ibm.pc.hardware",
+              "weight": 0.003886273130774498
+            }
+          ]
+        },
+        {
+          "text": "\nHah.  Newbie bait.  Everyone knows the first motorcycle\nwasn't built until 1893 - there _were_ no pre-'80's motorcycles!\n\n\nYou've been watching too much Northern Exposure.\n\n\nWhy?  Because our wheels are repairable?\n\n\nHumph.  Obviously, more bait.  Everyone knows you don't discard\nMaytag boxes.  Eve",
+          "true": "rec.motorcycles",
+          "predicted": "rec.motorcycles",
+          "retrieved": [
+            {
+              "text": "I'm getting ready to buy a multimedia workstation and would like a little\nadvice.  I need a graphics card that will do video in and out under windows.\nI was originally thinking of a Targa+ but that doesn't work under Windows.\nWhat cards should I be looking into?\n\nThanks,\nCraig\n",
+              "label": "comp.graphics",
+              "weight": 0.004189050756394863
+            },
+            {
+              "text": "I am interested in any information on stereoscopic imaging on a sun\nworkstation.  For the most part, I need to know if there is any hardware\navailable to interface the system and whether the refresh rates are\nsufficient to produce quality image representations.  Any information\nabout the subject wou",
+              "label": "comp.graphics",
+              "weight": 0.004090669099241495
+            },
+            {
+              "text": "Is there an FTP archive for United States Geological Services (USGS)\nterrain data? If so, where?\n",
+              "label": "comp.graphics",
+              "weight": 0.0040403068996965885
+            }
+          ]
+        },
+        {
+          "text": "\nI believe it's legal to send DES code or equipment from the US to Canada\nwith no export license.  I think this is the only place you can do this - all\nother countries require a license.\n\nAs an aside, I've always thought it should be legal to send DES software\nanywhere, if you follow these rules:\n\n ",
+          "true": "sci.crypt",
+          "predicted": "comp.windows.x",
+          "retrieved": [
+            {
+              "text": "Someone writing anonymously asks:\n\n\nI *did* become a Christian without having been indoctrinated by my parents, and\nhaving studied Buddhism fairly carefully and other religions to a lesser\ndegree.  I made a decision to accept the truth-claims of Christianity after\nhaving given it a lot of thought.  ",
+              "label": "soc.religion.christian",
+              "weight": 0.004255358129739761
+            },
+            {
+              "text": "<< < For example: why does the universe exist at all?  \n\n<Whether there is a \"why\" or not we have to find it. This is Pascal's(?) wager.\n<If there is no why and we spend our lives searching, then we have merely\n<wasted our lives, which were meaningless anyway. If there is a why and we\n..\n<Suppose th",
+              "label": "soc.religion.christian",
+              "weight": 0.004151021130383015
+            },
+            {
+              "text": "I have stated before that I do not consider myself an atheist, but \ndefinitely do not believe in the christian god.  The recent discussion\nabout atheists and hell, combined with a post to another group (to the\neffect of 'you will all go to hell') has me interested in the consensus \nas to how a god m",
+              "label": "soc.religion.christian",
+              "weight": 0.0041235266253352165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hmem",
+      "per_class": 25,
+      "seed": 29,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-20ng/lowdata-hmem-n25-seed29-p2",
+      "ckpt_sha256": "1b1f1324ef24a2c87c8c6cf03301724e50763e709837945cf06c2c09468fd149",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.0487254373729229,
+        "top_label_is_predicted": 0.04368029907345772,
+        "entropy_nats": 6.143493175506592,
+        "effective_items": 466.9594421386719,
+        "memory_size": 500
+      },
+      "changes": {
+        "unchanged": 0.281067430973053,
+        "zeroed": 0.2815985083580017,
+        "shuffled": 0.281067430973053,
+        "swapped": {
+          "accuracy_before": 0.3315323948860168,
+          "accuracy_after": 0.33193731904029844,
+          "other_class_before": 0.03659313311800361,
+          "other_class_after": 0.03608320476487279
+        }
+      },
+      "examples": [
+        {
+          "text": "\nDo I assume correctly from the above aricle that your mother has a historyy\nof cancer?  I was just wondeing, since you mentioned thhat she has an\noncologist.\n\nA bone scan is a nuclear scan.  Thperson receivving the scan is gven a\ndose of a radioactive tracer, and an imaging device is used to track ",
+          "true": "sci.med",
+          "predicted": "talk.politics.mideast",
+          "retrieved": [
+            {
+              "text": "Could some kind soul out there e-mail me the 411 on where I can find the mlb.c  \nprogram?  I'm interested in some road trips this year....\n",
+              "label": "rec.sport.baseball",
+              "weight": 0.00795661099255085
+            },
+            {
+              "text": "My god, hope we don't have to put up with this kind of junk all season!\n\n\nHow many home runs by Tartabull?  Just 1, right, you must be thinking\nof Dean Palmer or Juan Gonzalez (both of Texas) who each had 2 homers.\n\n\nI don't know how many to follow, but he was 1 for 4.\n",
+              "label": "rec.sport.baseball",
+              "weight": 0.0052857715636491776
+            },
+            {
+              "text": "Don't knock Vaughn for being a spring training .400 hitter\nbut a .250 regular season hitter.\nAround 30 games played isn't an indication of how good any\nhitter is, and the quality of pitching is way down.\n\nRyan Robbins\nPenobscot Hall\nUniversity of Maine",
+              "label": "rec.sport.baseball",
+              "weight": 0.005192770157009363
+            }
+          ]
+        },
+        {
+          "text": "\nHah.  Newbie bait.  Everyone knows the first motorcycle\nwasn't built until 1893 - there _were_ no pre-'80's motorcycles!\n\n\nYou've been watching too much Northern Exposure.\n\n\nWhy?  Because our wheels are repairable?\n\n\nHumph.  Obviously, more bait.  Everyone knows you don't discard\nMaytag boxes.  Eve",
+          "true": "rec.motorcycles",
+          "predicted": "rec.sport.baseball",
+          "retrieved": [
+            {
+              "text": "Could some kind soul out there e-mail me the 411 on where I can find the mlb.c  \nprogram?  I'm interested in some road trips this year....\n",
+              "label": "rec.sport.baseball",
+              "weight": 0.008214483968913555
+            },
+            {
+              "text": "Two questions:\n1: I'm trying to figure out how to access cmos advanced chip setting on a\nEISA motherboard (AIR) that has AMI bios..specifically I would like to set\nthe atclk or wait states or bus speed on this board, I can't seem to be\nable to do it..any help in this area would be greatly appreciate",
+              "label": "comp.sys.ibm.pc.hardware",
+              "weight": 0.00580555247142911
+            },
+            {
+              "text": "KM>  Is the 486DX3/99 anything more than a myth?  I haven't heard of it\nKM>from any source that I trust, and I sure don't see any ads for DX3/99\nKM>machines in Computer Shopper.  Intel is pretty busy with the Pentium\nKM>right now; I can't seem them introducing their own competition.\n\nI heard the rum",
+              "label": "comp.sys.ibm.pc.hardware",
+              "weight": 0.005583686754107475
+            }
+          ]
+        },
+        {
+          "text": "\nI believe it's legal to send DES code or equipment from the US to Canada\nwith no export license.  I think this is the only place you can do this - all\nother countries require a license.\n\nAs an aside, I've always thought it should be legal to send DES software\nanywhere, if you follow these rules:\n\n ",
+          "true": "sci.crypt",
+          "predicted": "sci.crypt",
+          "retrieved": [
+            {
+              "text": "\nWhats the difference between a V.32bis modem and a V.32bis modem?\n\nI'm not being entirely silly here: what I'm pointing out is that the\nmodems that they have already approved for data transmission will work\njust fine to transmit scrambled vocoded voice.\n\n--\nPerry Metzger\t\tpmetzger@shearson.com",
+              "label": "sci.crypt",
+              "weight": 0.0036717127077281475
+            },
+            {
+              "text": "completely\never be\nis \ndifference\netc....",
+              "label": "comp.sys.mac.hardware",
+              "weight": 0.0034415661357343197
+            },
+            {
+              "text": "\nThats the file...",
+              "label": "comp.os.ms-windows.misc",
+              "weight": 0.003428706666454673
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "hpool+hmem",
+      "per_class": 25,
+      "seed": 29,
+      "run_dir": "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-20ng/lowdata-hpool+hmem-n25-seed29-p2",
+      "ckpt_sha256": "aa6b5e861c7249997cc4b954eac362a72abff8cb1a80090aa06ef9aa112bb907",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "retrieval": {
+        "top_label_is_true": 0.047265004366636276,
+        "top_label_is_predicted": 0.02628783881664276,
+        "entropy_nats": 6.11952018737793,
+        "effective_items": 456.9346923828125,
+        "memory_size": 500
+      },
+      "changes": {
+        "unchanged": 0.26354220509529114,
+        "zeroed": 0.26486989855766296,
+        "shuffled": 0.26327669620513916,
+        "swapped": {
+          "accuracy_before": 0.2539207756519318,
+          "accuracy_after": 0.25288412272930144,
+          "other_class_before": 0.02398498132824898,
+          "other_class_after": 0.022708494029939175
+        }
+      },
+      "examples": [
+        {
+          "text": "\nDo I assume correctly from the above aricle that your mother has a historyy\nof cancer?  I was just wondeing, since you mentioned thhat she has an\noncologist.\n\nA bone scan is a nuclear scan.  Thperson receivving the scan is gven a\ndose of a radioactive tracer, and an imaging device is used to track ",
+          "true": "sci.med",
+          "predicted": "sci.crypt",
+          "retrieved": [
+            {
+              "text": "  You're drifting off topic.  In any case, if you check on any of the\ntopics devoted to gun rights issues, you will find ample evidence that\nthe \"misinformation\" is your assertion that the term \"the people\" in\nthe Second Amendment has mysteriously taken on a meaning diametrically\nopposite the meanin",
+              "label": "sci.crypt",
+              "weight": 0.0035410933196544647
+            },
+            {
+              "text": "\nPerhaps the trusted escrow agencies can be the ones who come up with\nS1 and S2, and if these agencies are really trusted (ACLU & NRA is an\ninteresting example), we can hope that they'll use some physical\nprocess to come up with truly random numbers. If the NSA comes up with\nthe numbers, that's a tr",
+              "label": "sci.crypt",
+              "weight": 0.0035074837505817413
+            },
+            {
+              "text": "Fascinating.  Most of the content of the White House announcements was\nin what was *not* said.  It gives us almost nothing of value, threatens to\ntake away a lot, and does it with a sincere smile on its face,\nand the nice friendly word \"Management\".\n\n\t\t\t      FACT SHEET\n\t\t     PUBLIC ENCRYPTION MANA",
+              "label": "sci.crypt",
+              "weight": 0.003506731940433383
+            }
+          ]
+        },
+        {
+          "text": "\nHah.  Newbie bait.  Everyone knows the first motorcycle\nwasn't built until 1893 - there _were_ no pre-'80's motorcycles!\n\n\nYou've been watching too much Northern Exposure.\n\n\nWhy?  Because our wheels are repairable?\n\n\nHumph.  Obviously, more bait.  Everyone knows you don't discard\nMaytag boxes.  Eve",
+          "true": "rec.motorcycles",
+          "predicted": "rec.sport.hockey",
+          "retrieved": [
+            {
+              "text": "Anyone know of a phillies mailing list out there? .... they don't get much\ncoverage up here in Grand Rapids, MI *sob*\n\n--",
+              "label": "rec.sport.baseball",
+              "weight": 0.004043960478156805
+            },
+            {
+              "text": "\nyup.  with onions, of all things.",
+              "label": "rec.sport.baseball",
+              "weight": 0.003901601769030094
+            },
+            {
+              "text": "\nIn another post-game interview, LaRussa claimed that Sparky was \"the\nbest manager in basebal,\" explaining that to be part of the history\nof Sparky softened the blow of losing.\n\nGo Tigers!!!\n Tim\n\n Timothy Law Snyder\n Department of Computer Science\n Reiss 225\n Georgetown University\n Washington, DC 2",
+              "label": "rec.sport.baseball",
+              "weight": 0.0038986399304121733
+            }
+          ]
+        },
+        {
+          "text": "\nI believe it's legal to send DES code or equipment from the US to Canada\nwith no export license.  I think this is the only place you can do this - all\nother countries require a license.\n\nAs an aside, I've always thought it should be legal to send DES software\nanywhere, if you follow these rules:\n\n ",
+          "true": "sci.crypt",
+          "predicted": "sci.crypt",
+          "retrieved": [
+            {
+              "text": "\n\nYes I fully agree with that, but is it \"I don't believe gods exist\", or\n\"I believe no gods exist\"? As MANDTBACKA@FINABO.ABO.FI (Mats Andtbacka)\npointed out, it all hinges on what you take the word \"believe\" to mean.\n\nUnfortunately this is bound up in the definitions of strong and weak\natheism, at ",
+              "label": "alt.atheism",
+              "weight": 0.004043056629598141
+            },
+            {
+              "text": "\nYes, but whose freedom?  The world in general doesn't seem to value the\nfreedom of Tibetans, for example.\n",
+              "label": "alt.atheism",
+              "weight": 0.003908353392034769
+            },
+            {
+              "text": "\n\nSee, we are disagreeing on the definition of moral here.  Earlier, you said\nthat it must be a conscious act.  By your definition, no instinctive\nbehavior pattern could be an act of morality.  You are trying to apply\nhuman terms to non-humans.  I think that even if someone is not conscious\nof an al",
+              "label": "alt.atheism",
+              "weight": 0.003896703477948904
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
