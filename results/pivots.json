@@ -239,6 +239,48 @@
       "action": "rerun the whole comparison with a higher limit"
     },
     {
+      "rule": "P3",
+      "comparison": "recall",
+      "run": "recall-bank64-seed27-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "recall",
+      "run": "recall-attn-seed28-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "recall",
+      "run": "recall-bank64-seed28-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "recall",
+      "run": "recall-bank64+steps2-seed28-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "recall",
+      "run": "recall-bank64-seed29-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P3",
+      "comparison": "recall",
+      "run": "recall-bank64+steps2-seed29-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
       "rule": "P4",
       "comparison": "H2, 5 new examples per intent",
       "what": "hmem_open 0.2657 <= knn 0.3025",
@@ -983,6 +1025,18 @@
       "flags": [
         "--max_steps",
         "7110"
+      ],
+      "seeds": null,
+      "variants": null,
+      "score": true
+    },
+    {
+      "rule": "P3",
+      "comparison": "recall",
+      "tag": "p2long",
+      "flags": [
+        "--max_steps",
+        "6000"
       ],
       "seeds": null,
       "variants": null,

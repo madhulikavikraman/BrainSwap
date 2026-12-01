@@ -114,3 +114,9 @@ scope_limits:
 | 2026-11-30 | P4 | H2, 10 new examples per intent | hmem_open 0.3170 <= knn 0.4259 | reported as is, with the memory changes |
 | 2026-12-01 | P2 | lowdata-imdb/n0/recurrent | grid finished | chosen setting: {'slope': 2, 'theta': 1.0, 'truncation': 16} |
 | 2026-12-01 | P3 | lowdata-imdb/n0/recurrent / lowdata-spiking-n0-seed27-p2tuned | best result came at the training limit | rerun the whole comparison with a higher limit |
+| 2026-12-01 | P3 | recall / recall-bank64-seed27-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| 2026-12-01 | P3 | recall / recall-attn-seed28-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| 2026-12-01 | P3 | recall / recall-bank64-seed28-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| 2026-12-01 | P3 | recall / recall-bank64+steps2-seed28-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| 2026-12-01 | P3 | recall / recall-bank64-seed29-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| 2026-12-01 | P3 | recall / recall-bank64+steps2-seed29-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |

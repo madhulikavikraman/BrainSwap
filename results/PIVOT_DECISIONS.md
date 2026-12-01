@@ -38,6 +38,12 @@ Copy new rows into the log in `docs/PIVOTS.md` and add the date.
 | P3 | lowdata-sst2/n0/recurrent / lowdata-spiking-n0-seed27-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
 | P3 | lowdata-sst2/n0/recurrent / lowdata-analog-n0-seed27-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
 | P3 | lowdata-sst2/n0/recurrent / lowdata-spiking-n0-seed29-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| P3 | recall / recall-bank64-seed27-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| P3 | recall / recall-attn-seed28-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| P3 | recall / recall-bank64-seed28-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| P3 | recall / recall-bank64+steps2-seed28-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| P3 | recall / recall-bank64-seed29-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| P3 | recall / recall-bank64+steps2-seed29-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
 | P4 | H2, 5 new examples per intent | hmem_open 0.2657 <= knn 0.3025 | reported as is, with the memory changes |
 | P4 | H2, 10 new examples per intent | hmem_open 0.3170 <= knn 0.4259 | reported as is, with the memory changes |
 | P2 | lowdata-imdb/n0/recurrent | grid finished | chosen setting: {'slope': 2, 'theta': 1.0, 'truncation': 16} |
