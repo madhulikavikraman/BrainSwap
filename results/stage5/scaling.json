@@ -1,0 +1,167 @@
+{
+  "rows": [
+    {
+      "variant": "baseline",
+      "length": 512,
+      "batch_size": 4,
+      "oom": false,
+      "seconds_per_example": [
+        0.002688708000277984,
+        0.002933280251454562,
+        0.0030659352505608695
+      ],
+      "peak_mem_mib": 347.95751953125
+    },
+    {
+      "variant": "baseline",
+      "length": 1024,
+      "batch_size": 4,
+      "oom": false,
+      "seconds_per_example": [
+        0.010035060500740656,
+        0.010256657249556156,
+        0.009593484999641078
+      ],
+      "peak_mem_mib": 955.82861328125
+    },
+    {
+      "variant": "baseline",
+      "length": 2048,
+      "batch_size": 4,
+      "oom": false,
+      "seconds_per_example": [
+        0.031892290000541834,
+        0.03180326349865936,
+        0.04276448000018718
+      ],
+      "peak_mem_mib": 3273.08642578125
+    },
+    {
+      "variant": "baseline",
+      "length": 4096,
+      "batch_size": 4,
+      "oom": true
+    },
+    {
+      "variant": "spiking",
+      "length": 512,
+      "batch_size": 4,
+      "oom": false,
+      "seconds_per_example": [
+        0.12785263499972643,
+        0.12741785700018227,
+        0.12830316049985413
+      ],
+      "peak_mem_mib": 176.30224609375
+    },
+    {
+      "variant": "spiking",
+      "length": 1024,
+      "batch_size": 4,
+      "oom": false,
+      "seconds_per_example": [
+        0.25963877600042906,
+        0.27396330074952857,
+        0.2614433127491793
+      ],
+      "peak_mem_mib": 302.26806640625
+    },
+    {
+      "variant": "spiking",
+      "length": 2048,
+      "batch_size": 4,
+      "oom": false,
+      "seconds_per_example": [
+        0.5291443215010077,
+        0.5296590612488217,
+        0.5423447060002218
+      ],
+      "peak_mem_mib": 555.86669921875
+    },
+    {
+      "variant": "spiking",
+      "length": 4096,
+      "batch_size": 4,
+      "oom": false,
+      "seconds_per_example": [
+        1.3606941734997235,
+        1.344798695999998,
+        1.3629918102506053
+      ],
+      "peak_mem_mib": 1060.70263671875
+    },
+    {
+      "variant": "analog",
+      "length": 512,
+      "batch_size": 4,
+      "oom": false,
+      "seconds_per_example": [
+        0.11978444674969069,
+        0.12033447500107286,
+        0.11969061674972181
+      ],
+      "peak_mem_mib": 176.30224609375
+    },
+    {
+      "variant": "analog",
+      "length": 1024,
+      "batch_size": 4,
+      "oom": false,
+      "seconds_per_example": [
+        0.24398813624975446,
+        0.24486919324954215,
+        0.2534929972498503
+      ],
+      "peak_mem_mib": 302.26806640625
+    },
+    {
+      "variant": "analog",
+      "length": 2048,
+      "batch_size": 4,
+      "oom": false,
+      "seconds_per_example": [
+        0.5105318219993933,
+        0.4952596959992661,
+        0.4902644459998555
+      ],
+      "peak_mem_mib": 555.86669921875
+    },
+    {
+      "variant": "analog",
+      "length": 4096,
+      "batch_size": 4,
+      "oom": false,
+      "seconds_per_example": [
+        1.336016442250184,
+        1.3210030594982527,
+        1.3220510027495038
+      ],
+      "peak_mem_mib": 1060.70263671875
+    }
+  ],
+  "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "run_info": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "nvidia_smi": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "hostname": "arch",
+    "platform": "Linux-7.3.6-arch1-1-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "slurm_job_id": null,
+    "colab": false,
+    "utc_time": "2026-12-01T13:53:16+00:00",
+    "argv": [
+      "/home/saatwik/Documents/Projects/BrainSwap/src/cost_tests.py",
+      "scaling",
+      "--device",
+      "cuda",
+      "--output",
+      "/home/saatwik/Documents/Projects/BrainSwap/results/stage5/scaling.json"
+    ],
+    "git_hash": "24a8976c62d04a3d20f2cc5bdbce0b4629de3227",
+    "git_dirty": false,
+    "git_branch": "phase2-final"
+  }
+}
