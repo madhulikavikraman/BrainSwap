@@ -1,0 +1,81 @@
+Setting,Model,Metric,Mean,SD,Seeds,Source
+"Banking77, 10 per class",transformer,accuracy (%),69.604,0.677,5,stage1/lowdata-test-banking77.json
+"Banking77, 10 per class",transformer,macro-F1 (%),69.285,0.814,5,stage1/lowdata-test-banking77.json
+"Banking77, 10 per class",transformer + learned-query pooling,accuracy (%),65.260,1.106,3,stage1/lowdata-test-banking77.json
+"Banking77, 10 per class",transformer + learned-query pooling,macro-F1 (%),64.939,1.079,3,stage1/lowdata-test-banking77.json
+"Banking77, 10 per class",transformer + memory of labeled examples,accuracy (%),69.974,0.555,5,stage1/lowdata-test-banking77.json
+"Banking77, 10 per class",transformer + memory of labeled examples,macro-F1 (%),69.694,0.638,5,stage1/lowdata-test-banking77.json
+"Banking77, 10 per class",learned-query pooling + memory of labeled examples,accuracy (%),70.130,0.351,3,stage1/lowdata-test-banking77.json
+"Banking77, 10 per class",learned-query pooling + memory of labeled examples,macro-F1 (%),70.003,0.394,3,stage1/lowdata-test-banking77.json
+"Banking77, 10 per class",wider transformer (size-matched),accuracy (%),70.076,1.275,3,stage2/lowdata-test-banking77.json
+"Banking77, 10 per class",wider transformer (size-matched),macro-F1 (%),69.868,1.354,3,stage2/lowdata-test-banking77.json
+"Banking77, 10 per class",nearest-neighbour lookup on frozen transformer features,accuracy (%),70.162,0.426,3,"controls-banking77/controls-n10-seed27-p2/summary.json, controls-banking77/controls-n10-seed28-p2/summary.json, controls-banking77/controls-n10-seed29-p2/summary.json"
+"Banking77, 10 per class",nearest-neighbour lookup on frozen transformer features,macro-F1 (%),69.930,0.378,3,"controls-banking77/controls-n10-seed27-p2/summary.json, controls-banking77/controls-n10-seed28-p2/summary.json, controls-banking77/controls-n10-seed29-p2/summary.json"
+"Banking77, 10 per class",soft lookup on frozen transformer features,accuracy (%),70.141,0.347,3,"controls-banking77/controls-n10-seed27-p2/summary.json, controls-banking77/controls-n10-seed28-p2/summary.json, controls-banking77/controls-n10-seed29-p2/summary.json"
+"Banking77, 10 per class",soft lookup on frozen transformer features,macro-F1 (%),69.911,0.305,3,"controls-banking77/controls-n10-seed27-p2/summary.json, controls-banking77/controls-n10-seed28-p2/summary.json, controls-banking77/controls-n10-seed29-p2/summary.json"
+"Banking77, 10 per class",word-frequency features + logistic regression,accuracy (%),67.760,0.458,3,"controls-banking77/controls-n10-seed27-p2/summary.json, controls-banking77/controls-n10-seed28-p2/summary.json, controls-banking77/controls-n10-seed29-p2/summary.json"
+"Banking77, 10 per class",word-frequency features + logistic regression,macro-F1 (%),67.101,0.327,3,"controls-banking77/controls-n10-seed27-p2/summary.json, controls-banking77/controls-n10-seed28-p2/summary.json, controls-banking77/controls-n10-seed29-p2/summary.json"
+"Banking77, 25 per class",transformer,accuracy (%),81.331,1.332,5,stage1/lowdata-test-banking77.json
+"Banking77, 25 per class",transformer,macro-F1 (%),81.261,1.390,5,stage1/lowdata-test-banking77.json
+"Banking77, 25 per class",transformer + learned-query pooling,accuracy (%),77.110,0.776,3,stage1/lowdata-test-banking77.json
+"Banking77, 25 per class",transformer + learned-query pooling,macro-F1 (%),77.093,0.729,3,stage1/lowdata-test-banking77.json
+"Banking77, 25 per class",transformer + memory of labeled examples,accuracy (%),80.948,0.636,5,stage1/lowdata-test-banking77.json
+"Banking77, 25 per class",transformer + memory of labeled examples,macro-F1 (%),80.910,0.641,5,stage1/lowdata-test-banking77.json
+"Banking77, 25 per class",learned-query pooling + memory of labeled examples,accuracy (%),80.314,0.910,3,stage1/lowdata-test-banking77.json
+"Banking77, 25 per class",learned-query pooling + memory of labeled examples,macro-F1 (%),80.242,0.862,3,stage1/lowdata-test-banking77.json
+"Banking77, 25 per class",wider transformer (size-matched),accuracy (%),80.606,0.344,3,stage2/lowdata-test-banking77.json
+"Banking77, 25 per class",wider transformer (size-matched),macro-F1 (%),80.620,0.394,3,stage2/lowdata-test-banking77.json
+"Banking77, 25 per class",nearest-neighbour lookup on frozen transformer features,accuracy (%),81.883,1.006,3,"controls-banking77/controls-n25-seed27-p2/summary.json, controls-banking77/controls-n25-seed28-p2/summary.json, controls-banking77/controls-n25-seed29-p2/summary.json"
+"Banking77, 25 per class",nearest-neighbour lookup on frozen transformer features,macro-F1 (%),81.847,0.999,3,"controls-banking77/controls-n25-seed27-p2/summary.json, controls-banking77/controls-n25-seed28-p2/summary.json, controls-banking77/controls-n25-seed29-p2/summary.json"
+"Banking77, 25 per class",soft lookup on frozen transformer features,accuracy (%),81.970,0.764,3,"controls-banking77/controls-n25-seed27-p2/summary.json, controls-banking77/controls-n25-seed28-p2/summary.json, controls-banking77/controls-n25-seed29-p2/summary.json"
+"Banking77, 25 per class",soft lookup on frozen transformer features,macro-F1 (%),81.917,0.759,3,"controls-banking77/controls-n25-seed27-p2/summary.json, controls-banking77/controls-n25-seed28-p2/summary.json, controls-banking77/controls-n25-seed29-p2/summary.json"
+"Banking77, 25 per class",word-frequency features + logistic regression,accuracy (%),78.290,0.921,3,"controls-banking77/controls-n25-seed27-p2/summary.json, controls-banking77/controls-n25-seed28-p2/summary.json, controls-banking77/controls-n25-seed29-p2/summary.json"
+"Banking77, 25 per class",word-frequency features + logistic regression,macro-F1 (%),78.062,0.984,3,"controls-banking77/controls-n25-seed27-p2/summary.json, controls-banking77/controls-n25-seed28-p2/summary.json, controls-banking77/controls-n25-seed29-p2/summary.json"
+"20 Newsgroups, 10 per class",transformer,accuracy (%),17.690,0.537,5,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",transformer,macro-F1 (%),17.200,0.770,5,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",transformer + learned-query pooling,accuracy (%),16.180,0.809,3,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",transformer + learned-query pooling,macro-F1 (%),15.270,0.470,3,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",transformer + memory of labeled examples,accuracy (%),17.860,0.851,5,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",transformer + memory of labeled examples,macro-F1 (%),17.157,0.872,5,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",learned-query pooling + memory of labeled examples,accuracy (%),18.260,0.956,3,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",learned-query pooling + memory of labeled examples,macro-F1 (%),17.737,1.066,3,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",wider transformer (size-matched),accuracy (%),18.419,1.056,3,stage2/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",wider transformer (size-matched),macro-F1 (%),17.687,0.998,3,stage2/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",nearest-neighbour lookup on frozen transformer features,accuracy (%),17.959,0.471,3,"controls-20ng/controls-n10-seed27-p2/summary.json, controls-20ng/controls-n10-seed28-p2/summary.json, controls-20ng/controls-n10-seed29-p2/summary.json"
+"20 Newsgroups, 10 per class",nearest-neighbour lookup on frozen transformer features,macro-F1 (%),17.387,0.716,3,"controls-20ng/controls-n10-seed27-p2/summary.json, controls-20ng/controls-n10-seed28-p2/summary.json, controls-20ng/controls-n10-seed29-p2/summary.json"
+"20 Newsgroups, 10 per class",soft lookup on frozen transformer features,accuracy (%),17.910,0.471,3,"controls-20ng/controls-n10-seed27-p2/summary.json, controls-20ng/controls-n10-seed28-p2/summary.json, controls-20ng/controls-n10-seed29-p2/summary.json"
+"20 Newsgroups, 10 per class",soft lookup on frozen transformer features,macro-F1 (%),17.404,0.791,3,"controls-20ng/controls-n10-seed27-p2/summary.json, controls-20ng/controls-n10-seed28-p2/summary.json, controls-20ng/controls-n10-seed29-p2/summary.json"
+"20 Newsgroups, 10 per class",word-frequency features + logistic regression,accuracy (%),31.762,0.562,3,"controls-20ng/controls-n10-seed27-p2/summary.json, controls-20ng/controls-n10-seed28-p2/summary.json, controls-20ng/controls-n10-seed29-p2/summary.json"
+"20 Newsgroups, 10 per class",word-frequency features + logistic regression,macro-F1 (%),30.347,0.695,3,"controls-20ng/controls-n10-seed27-p2/summary.json, controls-20ng/controls-n10-seed28-p2/summary.json, controls-20ng/controls-n10-seed29-p2/summary.json"
+"20 Newsgroups, 25 per class",transformer,accuracy (%),27.637,1.159,5,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",transformer,macro-F1 (%),27.027,1.377,5,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",transformer + learned-query pooling,accuracy (%),25.553,0.401,3,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",transformer + learned-query pooling,macro-F1 (%),25.074,0.679,3,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",transformer + memory of labeled examples,accuracy (%),28.040,0.649,5,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",transformer + memory of labeled examples,macro-F1 (%),27.324,0.872,5,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",learned-query pooling + memory of labeled examples,accuracy (%),26.797,0.507,3,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",learned-query pooling + memory of labeled examples,macro-F1 (%),25.963,0.400,3,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",wider transformer (size-matched),accuracy (%),27.669,0.787,3,stage2/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",wider transformer (size-matched),macro-F1 (%),27.014,0.609,3,stage2/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",nearest-neighbour lookup on frozen transformer features,accuracy (%),26.567,1.547,3,"controls-20ng/controls-n25-seed27-p2/summary.json, controls-20ng/controls-n25-seed28-p2/summary.json, controls-20ng/controls-n25-seed29-p2/summary.json"
+"20 Newsgroups, 25 per class",nearest-neighbour lookup on frozen transformer features,macro-F1 (%),26.868,1.834,3,"controls-20ng/controls-n25-seed27-p2/summary.json, controls-20ng/controls-n25-seed28-p2/summary.json, controls-20ng/controls-n25-seed29-p2/summary.json"
+"20 Newsgroups, 25 per class",soft lookup on frozen transformer features,accuracy (%),27.660,1.554,3,"controls-20ng/controls-n25-seed27-p2/summary.json, controls-20ng/controls-n25-seed28-p2/summary.json, controls-20ng/controls-n25-seed29-p2/summary.json"
+"20 Newsgroups, 25 per class",soft lookup on frozen transformer features,macro-F1 (%),27.056,1.901,3,"controls-20ng/controls-n25-seed27-p2/summary.json, controls-20ng/controls-n25-seed28-p2/summary.json, controls-20ng/controls-n25-seed29-p2/summary.json"
+"20 Newsgroups, 25 per class",word-frequency features + logistic regression,accuracy (%),41.189,1.475,3,"controls-20ng/controls-n25-seed27-p2/summary.json, controls-20ng/controls-n25-seed28-p2/summary.json, controls-20ng/controls-n25-seed29-p2/summary.json"
+"20 Newsgroups, 25 per class",word-frequency features + logistic regression,macro-F1 (%),40.027,1.776,3,"controls-20ng/controls-n25-seed27-p2/summary.json, controls-20ng/controls-n25-seed28-p2/summary.json, controls-20ng/controls-n25-seed29-p2/summary.json"
+"CLINC150, 5 per class",transformer,accuracy (%),67.444,1.207,5,stage5/lowdata-test-clinc150.json
+"CLINC150, 5 per class",transformer,macro-F1 (%),66.701,1.180,5,stage5/lowdata-test-clinc150.json
+"CLINC150, 5 per class",transformer + learned-query pooling,accuracy (%),61.156,1.589,3,stage5/lowdata-test-clinc150.json
+"CLINC150, 5 per class",transformer + learned-query pooling,macro-F1 (%),60.165,1.712,3,stage5/lowdata-test-clinc150.json
+"CLINC150, 5 per class",transformer + memory of labeled examples,accuracy (%),67.493,1.223,5,stage5/lowdata-test-clinc150.json
+"CLINC150, 5 per class",transformer + memory of labeled examples,macro-F1 (%),66.744,1.248,5,stage5/lowdata-test-clinc150.json
+"CLINC150, 5 per class",learned-query pooling + memory of labeled examples,accuracy (%),67.089,0.822,3,stage5/lowdata-test-clinc150.json
+"CLINC150, 5 per class",learned-query pooling + memory of labeled examples,macro-F1 (%),66.204,0.795,3,stage5/lowdata-test-clinc150.json
+"CLINC150, 5 per class",wider transformer (size-matched),accuracy (%),67.304,1.213,3,stage5/lowdata-test-clinc150.json
+"CLINC150, 5 per class",wider transformer (size-matched),macro-F1 (%),66.650,1.125,3,stage5/lowdata-test-clinc150.json
+"CLINC150, 5 per class",nearest-neighbour lookup on frozen transformer features,accuracy (%),67.556,1.412,3,"controls-clinc150/controls-n5-seed27-p2/summary.json, controls-clinc150/controls-n5-seed28-p2/summary.json, controls-clinc150/controls-n5-seed29-p2/summary.json"
+"CLINC150, 5 per class",nearest-neighbour lookup on frozen transformer features,macro-F1 (%),66.869,1.436,3,"controls-clinc150/controls-n5-seed27-p2/summary.json, controls-clinc150/controls-n5-seed28-p2/summary.json, controls-clinc150/controls-n5-seed29-p2/summary.json"
+"CLINC150, 5 per class",soft lookup on frozen transformer features,accuracy (%),67.578,1.447,3,"controls-clinc150/controls-n5-seed27-p2/summary.json, controls-clinc150/controls-n5-seed28-p2/summary.json, controls-clinc150/controls-n5-seed29-p2/summary.json"
+"CLINC150, 5 per class",soft lookup on frozen transformer features,macro-F1 (%),66.886,1.467,3,"controls-clinc150/controls-n5-seed27-p2/summary.json, controls-clinc150/controls-n5-seed28-p2/summary.json, controls-clinc150/controls-n5-seed29-p2/summary.json"
+"CLINC150, 5 per class",word-frequency features + logistic regression,accuracy (%),67.926,0.790,3,"controls-clinc150/controls-n5-seed27-p2/summary.json, controls-clinc150/controls-n5-seed28-p2/summary.json, controls-clinc150/controls-n5-seed29-p2/summary.json"
+"CLINC150, 5 per class",word-frequency features + logistic regression,macro-F1 (%),66.991,0.793,3,"controls-clinc150/controls-n5-seed27-p2/summary.json, controls-clinc150/controls-n5-seed28-p2/summary.json, controls-clinc150/controls-n5-seed29-p2/summary.json"

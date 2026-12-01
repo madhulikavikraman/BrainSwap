@@ -1,0 +1,8 @@
+Comparison,Kind,Unit,Prediction,Result,95% interval (seeds),95% interval (test examples),Wilcoxon p,Seeds,Verdict,Source
+"Banking77, 10 per class: spiking − non-spiking",primary,accuracy (points),within -2 to +2,-4.75,"[-9.33, -0.18]","[-5.56, -3.96]",0.250,3,not supported,stage4/lowdata-test-banking77.json
+"Banking77, 10 per class: spiking − non-spiking, longer training (P3)",secondary,accuracy (points),within -2 to +2,-3.70,"[-7.14, -0.26]","[-4.56, -2.87]",0.250,3,not supported,stage4/lowdata-test-banking77-p2long.json
+"Banking77, 25 per class: spiking − non-spiking",primary,accuracy (points),within -2 to +2,-2.51,"[-4.59, -0.43]","[-3.33, -1.68]",0.250,3,not supported,stage4/lowdata-test-banking77.json
+"Banking77, 25 per class: spiking − non-spiking, longer training (P3)",secondary,accuracy (points),within -2 to +2,0.01,"[-11.78, +11.81]","[-1.01, +1.03]",1.000,3,not supported (negligible size),stage4/lowdata-test-banking77-p2long.json
+"20 Newsgroups, 10 per class: spiking − non-spiking",primary,accuracy (points),within -2 to +2,-0.46,"[-5.40, +4.49]","[-0.93, +0.03]",0.750,3,not supported (negligible size),stage4/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class: spiking − non-spiking",primary,accuracy (points),within -2 to +2,0.80,"[-2.24, +3.84]","[+0.28, +1.32]",0.500,3,not supported (negligible size),stage4/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class: spiking − non-spiking, longer training (P3)",secondary,accuracy (points),within -2 to +2,1.67,"[-5.04, +8.39]","[+1.13, +2.22]",0.500,3,not supported,stage4/lowdata-test-20ng-p2long.json

@@ -1,0 +1,13 @@
+Setting,Model,Metric,Mean,SD,Seeds,Source
+"IMDB bytes, 512 tokens, seed 27",transformer,accuracy (%),pending,pending,0,pending
+"IMDB bytes, 1024 tokens, seed 27",transformer,accuracy (%),pending,pending,0,pending
+"IMDB bytes, 2048 tokens, seed 27",transformer,accuracy (%),pending,pending,0,pending
+"IMDB bytes, 4096 tokens, seed 27",transformer,accuracy (%),pending,pending,0,pending
+"IMDB bytes, 512 tokens, seed 27",spiking network,accuracy (%),pending,pending,0,pending
+"IMDB bytes, 1024 tokens, seed 27",spiking network,accuracy (%),pending,pending,0,pending
+"IMDB bytes, 2048 tokens, seed 27",spiking network,accuracy (%),pending,pending,0,pending
+"IMDB bytes, 4096 tokens, seed 27",spiking network,accuracy (%),pending,pending,0,pending
+"IMDB bytes, 512 tokens, seed 27",non-spiking twin,accuracy (%),pending,pending,0,pending
+"IMDB bytes, 1024 tokens, seed 27",non-spiking twin,accuracy (%),pending,pending,0,pending
+"IMDB bytes, 2048 tokens, seed 27",non-spiking twin,accuracy (%),pending,pending,0,pending
+"IMDB bytes, 4096 tokens, seed 27",non-spiking twin,accuracy (%),pending,pending,0,pending

@@ -1,0 +1,10 @@
+Comparison,Kind,Unit,Prediction,Result,95% interval (seeds),95% interval (test examples),Wilcoxon p,Seeds,Verdict,Source
+"Memory effect, fixed sharpness (64 slots − no slots)",primary,perplexity,below 0,11.52,"[+6.84, +16.19]","[+11.14, +11.90]",0.250,3,opposite,"stage1/generation-test-20ng.json, stage2/generation-test-20ng.json"
+"Memory effect, learned sharpness (64 slots − no slots)",primary,perplexity,below 0,11.37,"[+6.40, +16.35]","[+11.00, +11.75]",0.250,3,opposite,"stage1/generation-test-20ng.json, stage2/generation-test-20ng.json"
+Sharpness effect without slots,decomposition,perplexity,no prediction,0.07,"[-0.00, +0.15]","[+0.06, +0.08]",0.250,3,descriptive (negligible size),"stage1/generation-test-20ng.json, stage2/generation-test-20ng.json"
+Sharpness effect with 64 slots,decomposition,perplexity,no prediction,-0.07,"[-0.39, +0.25]","[-0.09, -0.05]",0.500,3,descriptive (negligible size),"stage1/generation-test-20ng.json, stage2/generation-test-20ng.json"
+Code and starting-weight effect,decomposition,perplexity,no prediction,7.08,"[+4.69, +9.46]","[+6.80, +7.35]",0.250,3,descriptive,"stage1/generation-test-20ng.json, stage2/generation-test-20ng.json"
+Code effect with the transformer's starting weights,decomposition,perplexity,no prediction,-0.89,"[-2.89, +1.11]","[-1.09, -0.68]",0.500,3,descriptive (negligible size),"stage1/generation-test-20ng.json, stage2/generation-test-20ng.json"
+16 learned memory slots − no slots,exploratory,perplexity,no prediction,7.01,"[+6.43, +7.59]","[+6.70, +7.32]",0.250,3,descriptive,stage2/generation-test-20ng.json
+256 learned memory slots − no slots,exploratory,perplexity,no prediction,13.07,"[+9.62, +16.52]","[+12.65, +13.50]",0.250,3,descriptive,stage2/generation-test-20ng.json
+"64 learned memory slots, two lookup rounds − no slots",exploratory,perplexity,no prediction,11.35,"[+9.42, +13.28]","[+10.93, +11.77]",0.250,3,descriptive,stage2/generation-test-20ng.json

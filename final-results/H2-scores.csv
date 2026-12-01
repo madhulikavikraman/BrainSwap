@@ -1,0 +1,76 @@
+Setting,Model,Metric,Mean,SD,Seeds,Source
+1 new example per intent,transformer,seen accuracy (%),85.017,0.525,3,stage5/open-intents.json
+1 new example per intent,transformer,unseen accuracy (%),0.000,0.000,3,stage5/open-intents.json
+1 new example per intent,transformer,harmonic mean (%),0.000,0.000,3,stage5/open-intents.json
+1 new example per intent,transformer,accuracy (%),55.206,0.341,3,stage5/open-intents.json
+1 new example per intent,transformer,macro-F1 (%),44.705,0.224,3,stage5/open-intents.json
+1 new example per intent,"memory of labeled examples, open-label readout",seen accuracy (%),70.867,1.484,3,stage5/open-intents.json
+1 new example per intent,"memory of labeled examples, open-label readout",unseen accuracy (%),16.327,3.476,3,stage5/open-intents.json
+1 new example per intent,"memory of labeled examples, open-label readout",harmonic mean (%),26.429,4.764,3,stage5/open-intents.json
+1 new example per intent,"memory of labeled examples, open-label readout",accuracy (%),51.742,1.998,3,stage5/open-intents.json
+1 new example per intent,"memory of labeled examples, open-label readout",macro-F1 (%),47.610,2.272,3,stage5/open-intents.json
+1 new example per intent,nearest-neighbour lookup on frozen transformer features,seen accuracy (%),83.917,0.907,3,stage5/open-intents.json
+1 new example per intent,nearest-neighbour lookup on frozen transformer features,unseen accuracy (%),11.512,2.660,3,stage5/open-intents.json
+1 new example per intent,nearest-neighbour lookup on frozen transformer features,harmonic mean (%),20.179,4.092,3,stage5/open-intents.json
+1 new example per intent,nearest-neighbour lookup on frozen transformer features,accuracy (%),58.528,1.522,3,stage5/open-intents.json
+1 new example per intent,nearest-neighbour lookup on frozen transformer features,macro-F1 (%),51.807,2.002,3,stage5/open-intents.json
+1 new example per intent,class-average lookup on frozen transformer features,seen accuracy (%),82.583,0.967,3,stage5/open-intents.json
+1 new example per intent,class-average lookup on frozen transformer features,unseen accuracy (%),15.741,3.002,3,stage5/open-intents.json
+1 new example per intent,class-average lookup on frozen transformer features,harmonic mean (%),26.366,4.258,3,stage5/open-intents.json
+1 new example per intent,class-average lookup on frozen transformer features,accuracy (%),59.145,1.658,3,stage5/open-intents.json
+1 new example per intent,class-average lookup on frozen transformer features,macro-F1 (%),53.634,2.276,3,stage5/open-intents.json
+1 new example per intent,transformer fine-tuned on the new examples,seen accuracy (%),83.217,0.711,3,stage5/open-intents.json
+1 new example per intent,transformer fine-tuned on the new examples,unseen accuracy (%),9.228,1.567,3,stage5/open-intents.json
+1 new example per intent,transformer fine-tuned on the new examples,harmonic mean (%),16.585,2.553,3,stage5/open-intents.json
+1 new example per intent,transformer fine-tuned on the new examples,accuracy (%),57.273,0.592,3,stage5/open-intents.json
+1 new example per intent,transformer fine-tuned on the new examples,macro-F1 (%),50.155,0.954,3,stage5/open-intents.json
+5 new examples per intent,transformer,seen accuracy (%),85.017,0.525,3,stage5/open-intents.json
+5 new examples per intent,transformer,unseen accuracy (%),0.000,0.000,3,stage5/open-intents.json
+5 new examples per intent,transformer,harmonic mean (%),0.000,0.000,3,stage5/open-intents.json
+5 new examples per intent,transformer,accuracy (%),55.206,0.341,3,stage5/open-intents.json
+5 new examples per intent,transformer,macro-F1 (%),44.705,0.224,3,stage5/open-intents.json
+5 new examples per intent,"memory of labeled examples, open-label readout",seen accuracy (%),69.517,1.087,3,stage5/open-intents.json
+5 new examples per intent,"memory of labeled examples, open-label readout",unseen accuracy (%),26.574,4.271,3,stage5/open-intents.json
+5 new examples per intent,"memory of labeled examples, open-label readout",harmonic mean (%),38.334,4.698,3,stage5/open-intents.json
+5 new examples per intent,"memory of labeled examples, open-label readout",accuracy (%),54.459,2.105,3,stage5/open-intents.json
+5 new examples per intent,"memory of labeled examples, open-label readout",macro-F1 (%),52.661,2.706,3,stage5/open-intents.json
+5 new examples per intent,nearest-neighbour lookup on frozen transformer features,seen accuracy (%),81.183,0.884,3,stage5/open-intents.json
+5 new examples per intent,nearest-neighbour lookup on frozen transformer features,unseen accuracy (%),30.247,2.555,3,stage5/open-intents.json
+5 new examples per intent,nearest-neighbour lookup on frozen transformer features,harmonic mean (%),44.042,2.817,3,stage5/open-intents.json
+5 new examples per intent,nearest-neighbour lookup on frozen transformer features,accuracy (%),63.323,1.457,3,stage5/open-intents.json
+5 new examples per intent,nearest-neighbour lookup on frozen transformer features,macro-F1 (%),60.865,1.774,3,stage5/open-intents.json
+5 new examples per intent,class-average lookup on frozen transformer features,seen accuracy (%),82.483,0.520,3,stage5/open-intents.json
+5 new examples per intent,class-average lookup on frozen transformer features,unseen accuracy (%),22.963,0.791,3,stage5/open-intents.json
+5 new examples per intent,class-average lookup on frozen transformer features,harmonic mean (%),35.920,0.979,3,stage5/open-intents.json
+5 new examples per intent,class-average lookup on frozen transformer features,accuracy (%),61.613,0.466,3,stage5/open-intents.json
+5 new examples per intent,class-average lookup on frozen transformer features,macro-F1 (%),57.250,0.665,3,stage5/open-intents.json
+5 new examples per intent,transformer fine-tuned on the new examples,seen accuracy (%),83.167,0.473,3,stage5/open-intents.json
+5 new examples per intent,transformer fine-tuned on the new examples,unseen accuracy (%),49.290,5.655,3,stage5/open-intents.json
+5 new examples per intent,transformer fine-tuned on the new examples,harmonic mean (%),61.784,4.509,3,stage5/open-intents.json
+5 new examples per intent,transformer fine-tuned on the new examples,accuracy (%),71.288,2.289,3,stage5/open-intents.json
+5 new examples per intent,transformer fine-tuned on the new examples,macro-F1 (%),70.076,2.691,3,stage5/open-intents.json
+10 new examples per intent,transformer,seen accuracy (%),85.017,0.525,3,stage5/open-intents.json
+10 new examples per intent,transformer,unseen accuracy (%),0.000,0.000,3,stage5/open-intents.json
+10 new examples per intent,transformer,harmonic mean (%),0.000,0.000,3,stage5/open-intents.json
+10 new examples per intent,transformer,accuracy (%),55.206,0.341,3,stage5/open-intents.json
+10 new examples per intent,transformer,macro-F1 (%),44.705,0.224,3,stage5/open-intents.json
+10 new examples per intent,"memory of labeled examples, open-label readout",seen accuracy (%),69.117,1.514,3,stage5/open-intents.json
+10 new examples per intent,"memory of labeled examples, open-label readout",unseen accuracy (%),31.698,4.497,3,stage5/open-intents.json
+10 new examples per intent,"memory of labeled examples, open-label readout",harmonic mean (%),43.364,4.545,3,stage5/open-intents.json
+10 new examples per intent,"memory of labeled examples, open-label readout",accuracy (%),55.996,2.452,3,stage5/open-intents.json
+10 new examples per intent,"memory of labeled examples, open-label readout",macro-F1 (%),54.931,2.812,3,stage5/open-intents.json
+10 new examples per intent,nearest-neighbour lookup on frozen transformer features,seen accuracy (%),78.800,0.934,3,stage5/open-intents.json
+10 new examples per intent,nearest-neighbour lookup on frozen transformer features,unseen accuracy (%),42.593,1.437,3,stage5/open-intents.json
+10 new examples per intent,nearest-neighbour lookup on frozen transformer features,harmonic mean (%),55.292,1.439,3,stage5/open-intents.json
+10 new examples per intent,nearest-neighbour lookup on frozen transformer features,accuracy (%),66.104,1.105,3,stage5/open-intents.json
+10 new examples per intent,nearest-neighbour lookup on frozen transformer features,macro-F1 (%),65.119,1.054,3,stage5/open-intents.json
+10 new examples per intent,class-average lookup on frozen transformer features,seen accuracy (%),82.167,0.625,3,stage5/open-intents.json
+10 new examples per intent,class-average lookup on frozen transformer features,unseen accuracy (%),28.549,1.105,3,stage5/open-intents.json
+10 new examples per intent,class-average lookup on frozen transformer features,harmonic mean (%),42.366,1.201,3,stage5/open-intents.json
+10 new examples per intent,class-average lookup on frozen transformer features,accuracy (%),63.366,0.518,3,stage5/open-intents.json
+10 new examples per intent,class-average lookup on frozen transformer features,macro-F1 (%),59.963,0.572,3,stage5/open-intents.json
+10 new examples per intent,transformer fine-tuned on the new examples,seen accuracy (%),81.450,0.377,3,stage5/open-intents.json
+10 new examples per intent,transformer fine-tuned on the new examples,unseen accuracy (%),67.685,2.751,3,stage5/open-intents.json
+10 new examples per intent,transformer fine-tuned on the new examples,harmonic mean (%),73.917,1.779,3,stage5/open-intents.json
+10 new examples per intent,transformer fine-tuned on the new examples,accuracy (%),76.623,1.203,3,stage5/open-intents.json
+10 new examples per intent,transformer fine-tuned on the new examples,macro-F1 (%),76.305,1.312,3,stage5/open-intents.json

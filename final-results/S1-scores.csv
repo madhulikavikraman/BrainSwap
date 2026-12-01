@@ -1,0 +1,33 @@
+Setting,Model,Metric,Mean,SD,Seeds,Source
+"Banking77, 10 per class",spiking network,accuracy (%),11.472,0.401,3,stage4/lowdata-test-banking77.json
+"Banking77, 10 per class",non-spiking twin,accuracy (%),16.223,1.727,3,stage4/lowdata-test-banking77.json
+"Banking77, 10 per class",transformer,accuracy (%),69.604,0.677,5,stage1/lowdata-test-banking77.json
+"Banking77, 10 per class",word-frequency features + logistic regression,accuracy (%),67.760,0.458,3,"controls-banking77/controls-n10-seed27-p2/summary.json, controls-banking77/controls-n10-seed28-p2/summary.json, controls-banking77/controls-n10-seed29-p2/summary.json"
+"Banking77, 10 per class",spiking network,macro-F1 (%),11.122,0.429,3,stage4/lowdata-test-banking77.json
+"Banking77, 10 per class",non-spiking twin,macro-F1 (%),16.010,1.837,3,stage4/lowdata-test-banking77.json
+"Banking77, 10 per class",transformer,macro-F1 (%),69.285,0.814,5,stage1/lowdata-test-banking77.json
+"Banking77, 10 per class",word-frequency features + logistic regression,macro-F1 (%),67.101,0.327,3,"controls-banking77/controls-n10-seed27-p2/summary.json, controls-banking77/controls-n10-seed28-p2/summary.json, controls-banking77/controls-n10-seed29-p2/summary.json"
+"Banking77, 25 per class",spiking network,accuracy (%),16.580,1.292,3,stage4/lowdata-test-banking77.json
+"Banking77, 25 per class",non-spiking twin,accuracy (%),19.091,1.031,3,stage4/lowdata-test-banking77.json
+"Banking77, 25 per class",transformer,accuracy (%),81.331,1.332,5,stage1/lowdata-test-banking77.json
+"Banking77, 25 per class",word-frequency features + logistic regression,accuracy (%),78.290,0.921,3,"controls-banking77/controls-n25-seed27-p2/summary.json, controls-banking77/controls-n25-seed28-p2/summary.json, controls-banking77/controls-n25-seed29-p2/summary.json"
+"Banking77, 25 per class",spiking network,macro-F1 (%),15.354,1.456,3,stage4/lowdata-test-banking77.json
+"Banking77, 25 per class",non-spiking twin,macro-F1 (%),17.729,1.290,3,stage4/lowdata-test-banking77.json
+"Banking77, 25 per class",transformer,macro-F1 (%),81.261,1.390,5,stage1/lowdata-test-banking77.json
+"Banking77, 25 per class",word-frequency features + logistic regression,macro-F1 (%),78.062,0.984,3,"controls-banking77/controls-n25-seed27-p2/summary.json, controls-banking77/controls-n25-seed28-p2/summary.json, controls-banking77/controls-n25-seed29-p2/summary.json"
+"20 Newsgroups, 10 per class",spiking network,accuracy (%),7.625,0.745,3,stage4/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",non-spiking twin,accuracy (%),8.081,1.354,3,stage4/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",transformer,accuracy (%),17.690,0.537,5,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",word-frequency features + logistic regression,accuracy (%),31.762,0.562,3,"controls-20ng/controls-n10-seed27-p2/summary.json, controls-20ng/controls-n10-seed28-p2/summary.json, controls-20ng/controls-n10-seed29-p2/summary.json"
+"20 Newsgroups, 10 per class",spiking network,macro-F1 (%),6.450,0.354,3,stage4/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",non-spiking twin,macro-F1 (%),6.992,1.427,3,stage4/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",transformer,macro-F1 (%),17.200,0.770,5,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 10 per class",word-frequency features + logistic regression,macro-F1 (%),30.347,0.695,3,"controls-20ng/controls-n10-seed27-p2/summary.json, controls-20ng/controls-n10-seed28-p2/summary.json, controls-20ng/controls-n10-seed29-p2/summary.json"
+"20 Newsgroups, 25 per class",spiking network,accuracy (%),9.648,0.500,3,stage4/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",non-spiking twin,accuracy (%),8.847,0.729,3,stage4/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",transformer,accuracy (%),27.637,1.159,5,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",word-frequency features + logistic regression,accuracy (%),41.189,1.475,3,"controls-20ng/controls-n25-seed27-p2/summary.json, controls-20ng/controls-n25-seed28-p2/summary.json, controls-20ng/controls-n25-seed29-p2/summary.json"
+"20 Newsgroups, 25 per class",spiking network,macro-F1 (%),8.732,0.789,3,stage4/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",non-spiking twin,macro-F1 (%),7.719,1.268,3,stage4/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",transformer,macro-F1 (%),27.027,1.377,5,stage1/lowdata-test-20ng.json
+"20 Newsgroups, 25 per class",word-frequency features + logistic regression,macro-F1 (%),40.027,1.776,3,"controls-20ng/controls-n25-seed27-p2/summary.json, controls-20ng/controls-n25-seed28-p2/summary.json, controls-20ng/controls-n25-seed29-p2/summary.json"

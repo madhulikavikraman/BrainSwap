@@ -22,14 +22,14 @@ Work on one plan at a time. "Stage" is the number used by `run_all.py`, `smoke.p
 
 | Plan | Outcome | Stage | Status |
 | --- | --- | --- | --- |
-| 1. Make training safe on the laptop | Interrupted GPU runs resume, and training fits in 8 GB | 0 | Code done; GPU check on the laptop pending |
-| 2. Reproduce Phase 1 and score it on the test set | Final memory-model results | 1 | Code and review done; runs pending |
-| 3. Add controls and separate memory from sharpness | Fair memory comparisons, and task H5 | 2 | Code done; runs pending |
-| 4. Explain the memory results | Diagnostics | 3 | Code done; runs pending |
-| 5. Build and test the spiking network | Tasks S1 and S5 | 4 | Code done and learning check passed on CPU; GPU learning check, AG News check and runs pending |
-| 6. Run the remaining required tasks | CLINC150 (H1), H2 and S2 | 5 | Code done; runs pending |
-| 7. Run the extra tasks if time allows | H3, H4, S3 and S4, in that order | 5 | Code done; runs pending |
-| 8. Measure efficiency and collect the results | Final tables, figures and summary | 6–7 | Code done; runs pending |
+| 1. Make training safe on the laptop | Interrupted GPU runs resume, and training fits in 8 GB | 0 | Done: all 10 GPU tests passed on the laptop |
+| 2. Reproduce Phase 1 and score it on the test set | Final memory-model results | 1 | Done: all 19 reproduction checks passed |
+| 3. Add controls and separate memory from sharpness | Fair memory comparisons, and task H5 | 2 | Done |
+| 4. Explain the memory results | Diagnostics | 3 | Done |
+| 5. Build and test the spiking network | Tasks S1 and S5 | 4 | Done: the GPU learning check passed. Both AG News scores were above the expected ranges; we chose to continue (explained in `docs/FINAL_SUMMARY.md`) |
+| 6. Run the remaining required tasks | CLINC150 (H1), H2 and S2 | 5 | Done |
+| 7. Run the extra tasks if time allows | H3, H4, S3 and S4, in that order | 5 | Done: no task was dropped. S3's accuracy training was left out (about 28 hours) |
+| 8. Measure efficiency and collect the results | Final tables, figures and summary | 6–7 | Done: see `final-results/` and `docs/FINAL_SUMMARY.md` |
 
 The code for all eight plans is built and tested before any real training starts. [`docs/LAPTOP_RUN.md`](docs/LAPTOP_RUN.md) tells Claude on the laptop how to do the real runs and write the final summary. Claude can go from one plan to the next without asking, except at the stop points listed there. Each plan's "Done when" list still applies.
 

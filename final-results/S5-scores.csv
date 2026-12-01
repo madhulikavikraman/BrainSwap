@@ -1,0 +1,10 @@
+Setting,Model,Metric,Mean,SD,Seeds,Source
+20 Newsgroups,transformer,perplexity,134.582,0.665,3,stage1/generation-test-20ng.json
+20 Newsgroups,transformer,"perplexity, known words only",141.363,0.815,3,stage1/generation-test-20ng.json
+20 Newsgroups,transformer,unknown-word rate in generated text,0.188,0.034,3,stage1/generation-test-20ng.json
+20 Newsgroups,spiking network,perplexity,190.644,3.053,3,stage4/generation-test-20ng.json
+20 Newsgroups,non-spiking twin,perplexity,183.628,6.494,3,stage4/generation-test-20ng.json
+20 Newsgroups,spiking network,"perplexity, known words only",201.885,2.469,3,stage4/generation-test-20ng.json
+20 Newsgroups,non-spiking twin,"perplexity, known words only",194.352,6.665,3,stage4/generation-test-20ng.json
+20 Newsgroups,spiking network,unknown-word rate in generated text,0.102,0.066,3,stage4/generation-test-20ng.json
+20 Newsgroups,non-spiking twin,unknown-word rate in generated text,0.140,0.045,3,stage4/generation-test-20ng.json

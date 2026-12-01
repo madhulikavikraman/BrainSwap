@@ -1,0 +1,13 @@
+Comparison,Kind,Unit,Prediction,Result,95% interval (seeds),95% interval (test examples),Wilcoxon p,Seeds,Verdict,Source
+"Banking77, transformer: cost at 100% ÷ at 10% of the text, measured time (above 5)",primary,ratio,above 5,11.50,"[+7.04, +15.97]",n/a,0.250,3,supported,stage5/streaming-banking77.json
+"Banking77, transformer: cost at 100% ÷ at 10% of the text, operation count (above 5)",primary,ratio,above 5,10.58,"[+10.58, +10.58]",n/a,0.250,3,supported,stage5/streaming-banking77.json
+"Banking77, spiking network: cost at 100% ÷ at 10% of the text, measured time (within 0.8–1.25)",primary,ratio,within +0.8 to +1.25,0.99,"[+0.96, +1.03]",n/a,0.250,3,supported,stage5/streaming-banking77.json
+"Banking77, spiking network: cost at 100% ÷ at 10% of the text, operation count (within 0.8–1.25)",primary,ratio,within +0.8 to +1.25,1.00,"[+1.00, +1.00]",n/a,0.250,3,supported,stage5/streaming-banking77.json
+"Banking77, non-spiking twin: cost at 100% ÷ at 10% of the text, measured time (within 0.8–1.25)",primary,ratio,within +0.8 to +1.25,1.00,"[+0.97, +1.02]",n/a,0.250,3,supported,stage5/streaming-banking77.json
+"Banking77, non-spiking twin: cost at 100% ÷ at 10% of the text, operation count (within 0.8–1.25)",primary,ratio,within +0.8 to +1.25,1.00,"[+1.00, +1.00]",n/a,0.250,3,supported,stage5/streaming-banking77.json
+"IMDB, transformer: cost at 100% ÷ at 10% of the text, measured time (above 5)",primary,ratio,above 5,10.84,"[+8.59, +13.10]",n/a,0.250,3,supported,stage5/streaming-imdb.json
+"IMDB, transformer: cost at 100% ÷ at 10% of the text, operation count (above 5)",primary,ratio,above 5,10.58,"[+10.58, +10.58]",n/a,0.250,3,supported,stage5/streaming-imdb.json
+"IMDB, spiking network (settings chosen by rule P2): cost at 100% ÷ at 10% of the text, measured time (within 0.8–1.25)",primary,ratio,within +0.8 to +1.25,1.00,"[+0.98, +1.02]",n/a,0.250,3,supported,stage5/streaming-imdb.json
+"IMDB, spiking network (settings chosen by rule P2): cost at 100% ÷ at 10% of the text, operation count (within 0.8–1.25)",primary,ratio,within +0.8 to +1.25,1.00,"[+1.00, +1.00]",n/a,0.250,3,supported,stage5/streaming-imdb.json
+"IMDB, non-spiking twin (settings chosen by rule P2): cost at 100% ÷ at 10% of the text, measured time (within 0.8–1.25)",primary,ratio,within +0.8 to +1.25,1.01,"[+0.97, +1.04]",n/a,0.250,3,supported,stage5/streaming-imdb.json
+"IMDB, non-spiking twin (settings chosen by rule P2): cost at 100% ÷ at 10% of the text, operation count (within 0.8–1.25)",primary,ratio,within +0.8 to +1.25,1.00,"[+1.00, +1.00]",n/a,0.250,3,supported,stage5/streaming-imdb.json

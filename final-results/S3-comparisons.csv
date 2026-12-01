@@ -1,0 +1,7 @@
+Comparison,Kind,Unit,Prediction,Result,95% interval (seeds),95% interval (test examples),Wilcoxon p,Seeds,Verdict,Source
+"transformer: time slope, 1k–4k tokens (above 1.5, or out of memory)",primary,log-log slope,above 1.5,pending,pending,pending,pending,3 timed repeats,supported (ran out of GPU memory),stage5/scaling.json
+"transformer: peak memory slope, 1k–4k tokens (above 1.5, or out of memory)",primary,log-log slope,above 1.5,pending,pending,pending,pending,1 measurement,supported (ran out of GPU memory),stage5/scaling.json
+"spiking network: time slope, 1k–4k tokens (within 0.8–1.2)",primary,log-log slope,within +0.8 to +1.2,1.18,"[+1.11, +1.24]",n/a,0.250,3 timed repeats,not supported,stage5/scaling.json
+"spiking network: peak memory slope, 1k–4k tokens (within 0.8–1.2)",primary,log-log slope,within +0.8 to +1.2,0.91,n/a,n/a,n/a,1 measurement,supported,stage5/scaling.json
+"non-spiking twin: time slope, 1k–4k tokens (within 0.8–1.2)",primary,log-log slope,within +0.8 to +1.2,1.21,"[+1.17, +1.26]",n/a,0.250,3 timed repeats,not supported,stage5/scaling.json
+"non-spiking twin: peak memory slope, 1k–4k tokens (within 0.8–1.2)",primary,log-log slope,within +0.8 to +1.2,0.91,n/a,n/a,n/a,1 measurement,supported,stage5/scaling.json

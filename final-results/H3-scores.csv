@@ -1,0 +1,145 @@
+Setting,Model,Metric,Mean,SD,Seeds,Source
+"Banking77, 25 per class, missing words, 0% damage",transformer,accuracy (%),81.385,1.803,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, missing words, 10% damage",transformer,accuracy (%),75.487,1.527,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, missing words, 30% damage",transformer,accuracy (%),62.424,1.650,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, missing words, 60% damage",transformer,accuracy (%),38.431,1.644,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, missing words, 0% damage",wider transformer (size-matched),accuracy (%),80.606,0.344,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, missing words, 10% damage",wider transformer (size-matched),accuracy (%),75.195,0.357,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, missing words, 30% damage",wider transformer (size-matched),accuracy (%),61.537,0.650,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, missing words, 60% damage",wider transformer (size-matched),accuracy (%),38.139,0.783,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, missing words, 0% damage",transformer + memory of labeled examples,accuracy (%),80.617,0.626,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, missing words, 10% damage",transformer + memory of labeled examples,accuracy (%),75.130,0.684,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, missing words, 30% damage",transformer + memory of labeled examples,accuracy (%),61.288,0.635,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, missing words, 60% damage",transformer + memory of labeled examples,accuracy (%),38.344,0.292,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, typos, 0% damage",transformer,accuracy (%),81.385,1.803,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, typos, 10% damage",transformer,accuracy (%),74.621,2.212,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, typos, 30% damage",transformer,accuracy (%),56.861,3.617,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, typos, 60% damage",transformer,accuracy (%),26.688,5.504,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, typos, 0% damage",wider transformer (size-matched),accuracy (%),80.606,0.344,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, typos, 10% damage",wider transformer (size-matched),accuracy (%),73.550,0.779,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, typos, 30% damage",wider transformer (size-matched),accuracy (%),53.907,0.406,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, typos, 60% damage",wider transformer (size-matched),accuracy (%),23.041,0.557,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, typos, 0% damage",transformer + memory of labeled examples,accuracy (%),80.617,0.626,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, typos, 10% damage",transformer + memory of labeled examples,accuracy (%),74.113,1.007,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, typos, 30% damage",transformer + memory of labeled examples,accuracy (%),55.790,2.520,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, typos, 60% damage",transformer + memory of labeled examples,accuracy (%),26.277,1.688,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, shortened text, 0% damage",transformer,accuracy (%),81.385,1.803,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, shortened text, 10% damage",transformer,accuracy (%),80.714,1.653,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, shortened text, 30% damage",transformer,accuracy (%),64.058,1.492,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, shortened text, 60% damage",transformer,accuracy (%),32.911,1.230,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, shortened text, 0% damage",wider transformer (size-matched),accuracy (%),80.606,0.344,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, shortened text, 10% damage",wider transformer (size-matched),accuracy (%),79.881,0.486,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, shortened text, 30% damage",wider transformer (size-matched),accuracy (%),63.171,1.068,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, shortened text, 60% damage",wider transformer (size-matched),accuracy (%),31.883,0.640,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, shortened text, 0% damage",transformer + memory of labeled examples,accuracy (%),80.617,0.626,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, shortened text, 10% damage",transformer + memory of labeled examples,accuracy (%),80.141,0.525,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, shortened text, 30% damage",transformer + memory of labeled examples,accuracy (%),62.976,0.244,3,stage5/corruption-banking77.json
+"Banking77, 25 per class, shortened text, 60% damage",transformer + memory of labeled examples,accuracy (%),32.089,0.628,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, missing words, 0% damage",transformer,accuracy (%),70.000,0.325,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, missing words, 10% damage",transformer,accuracy (%),65.022,0.411,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, missing words, 30% damage",transformer,accuracy (%),53.896,0.446,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, missing words, 60% damage",transformer,accuracy (%),33.442,0.325,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, missing words, 0% damage",wider transformer (size-matched),accuracy (%),70.076,1.275,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, missing words, 10% damage",wider transformer (size-matched),accuracy (%),65.281,0.536,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, missing words, 30% damage",wider transformer (size-matched),accuracy (%),54.069,0.884,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, missing words, 60% damage",wider transformer (size-matched),accuracy (%),34.697,0.689,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, missing words, 0% damage",transformer + memory of labeled examples,accuracy (%),70.238,0.582,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, missing words, 10% damage",transformer + memory of labeled examples,accuracy (%),65.000,0.835,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, missing words, 30% damage",transformer + memory of labeled examples,accuracy (%),54.037,0.497,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, missing words, 60% damage",transformer + memory of labeled examples,accuracy (%),33.539,0.086,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, typos, 0% damage",transformer,accuracy (%),70.000,0.325,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, typos, 10% damage",transformer,accuracy (%),63.615,0.726,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, typos, 30% damage",transformer,accuracy (%),48.095,2.258,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, typos, 60% damage",transformer,accuracy (%),23.117,3.010,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, typos, 0% damage",wider transformer (size-matched),accuracy (%),70.076,1.275,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, typos, 10% damage",wider transformer (size-matched),accuracy (%),63.745,1.094,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, typos, 30% damage",wider transformer (size-matched),accuracy (%),46.613,1.887,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, typos, 60% damage",wider transformer (size-matched),accuracy (%),21.385,1.966,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, typos, 0% damage",transformer + memory of labeled examples,accuracy (%),70.238,0.582,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, typos, 10% damage",transformer + memory of labeled examples,accuracy (%),63.506,1.412,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, typos, 30% damage",transformer + memory of labeled examples,accuracy (%),46.591,3.494,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, typos, 60% damage",transformer + memory of labeled examples,accuracy (%),20.455,3.864,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, shortened text, 0% damage",transformer,accuracy (%),70.000,0.325,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, shortened text, 10% damage",transformer,accuracy (%),69.286,0.320,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, shortened text, 30% damage",transformer,accuracy (%),55.119,0.309,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, shortened text, 60% damage",transformer,accuracy (%),27.673,0.479,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, shortened text, 0% damage",wider transformer (size-matched),accuracy (%),70.076,1.275,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, shortened text, 10% damage",wider transformer (size-matched),accuracy (%),69.448,0.852,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, shortened text, 30% damage",wider transformer (size-matched),accuracy (%),55.617,0.536,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, shortened text, 60% damage",wider transformer (size-matched),accuracy (%),28.571,0.369,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, shortened text, 0% damage",transformer + memory of labeled examples,accuracy (%),70.238,0.582,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, shortened text, 10% damage",transformer + memory of labeled examples,accuracy (%),69.535,0.450,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, shortened text, 30% damage",transformer + memory of labeled examples,accuracy (%),55.736,1.375,3,stage5/corruption-banking77.json
+"Banking77, 10 per class, shortened text, 60% damage",transformer + memory of labeled examples,accuracy (%),27.424,0.338,3,stage5/corruption-banking77.json
+"20 Newsgroups, 25 per class, missing words, 0% damage",transformer,accuracy (%),27.717,1.617,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, missing words, 10% damage",transformer,accuracy (%),26.416,1.192,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, missing words, 30% damage",transformer,accuracy (%),24.000,1.032,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, missing words, 60% damage",transformer,accuracy (%),19.238,1.059,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, missing words, 0% damage",wider transformer (size-matched),accuracy (%),27.669,0.787,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, missing words, 10% damage",wider transformer (size-matched),accuracy (%),26.491,1.066,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, missing words, 30% damage",wider transformer (size-matched),accuracy (%),23.761,0.817,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, missing words, 60% damage",wider transformer (size-matched),accuracy (%),19.070,1.382,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, missing words, 0% damage",transformer + memory of labeled examples,accuracy (%),28.062,0.652,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, missing words, 10% damage",transformer + memory of labeled examples,accuracy (%),27.142,0.371,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, missing words, 30% damage",transformer + memory of labeled examples,accuracy (%),24.805,0.885,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, missing words, 60% damage",transformer + memory of labeled examples,accuracy (%),20.127,0.414,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, typos, 0% damage",transformer,accuracy (%),27.717,1.617,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, typos, 10% damage",transformer,accuracy (%),22.783,0.836,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, typos, 30% damage",transformer,accuracy (%),10.444,2.879,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, typos, 60% damage",transformer,accuracy (%),5.713,0.594,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, typos, 0% damage",wider transformer (size-matched),accuracy (%),27.669,0.787,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, typos, 10% damage",wider transformer (size-matched),accuracy (%),23.022,1.840,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, typos, 30% damage",wider transformer (size-matched),accuracy (%),10.546,3.782,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, typos, 60% damage",wider transformer (size-matched),accuracy (%),6.236,1.017,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, typos, 0% damage",transformer + memory of labeled examples,accuracy (%),28.062,0.652,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, typos, 10% damage",transformer + memory of labeled examples,accuracy (%),25.407,1.768,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, typos, 30% damage",transformer + memory of labeled examples,accuracy (%),15.919,2.471,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, typos, 60% damage",transformer + memory of labeled examples,accuracy (%),8.555,2.011,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, shortened text, 0% damage",transformer,accuracy (%),27.717,1.617,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, shortened text, 10% damage",transformer,accuracy (%),26.779,0.731,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, shortened text, 30% damage",transformer,accuracy (%),24.287,1.135,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, shortened text, 60% damage",transformer,accuracy (%),21.008,0.974,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, shortened text, 0% damage",wider transformer (size-matched),accuracy (%),27.669,0.787,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, shortened text, 10% damage",wider transformer (size-matched),accuracy (%),26.668,1.298,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, shortened text, 30% damage",wider transformer (size-matched),accuracy (%),24.310,1.100,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, shortened text, 60% damage",wider transformer (size-matched),accuracy (%),20.473,1.233,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, shortened text, 0% damage",transformer + memory of labeled examples,accuracy (%),28.062,0.652,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, shortened text, 10% damage",transformer + memory of labeled examples,accuracy (%),27.332,0.313,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, shortened text, 30% damage",transformer + memory of labeled examples,accuracy (%),25.429,0.917,3,stage5/corruption-20ng.json
+"20 Newsgroups, 25 per class, shortened text, 60% damage",transformer + memory of labeled examples,accuracy (%),21.845,1.170,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, missing words, 0% damage",transformer,accuracy (%),17.941,0.478,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, missing words, 10% damage",transformer,accuracy (%),17.357,0.669,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, missing words, 30% damage",transformer,accuracy (%),15.587,0.174,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, missing words, 60% damage",transformer,accuracy (%),12.781,0.307,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, missing words, 0% damage",wider transformer (size-matched),accuracy (%),18.419,1.056,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, missing words, 10% damage",wider transformer (size-matched),accuracy (%),17.397,0.575,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, missing words, 30% damage",wider transformer (size-matched),accuracy (%),15.959,0.826,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, missing words, 60% damage",wider transformer (size-matched),accuracy (%),12.272,0.136,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, missing words, 0% damage",transformer + memory of labeled examples,accuracy (%),18.446,0.358,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, missing words, 10% damage",transformer + memory of labeled examples,accuracy (%),17.662,0.423,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, missing words, 30% damage",transformer + memory of labeled examples,accuracy (%),15.994,0.111,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, missing words, 60% damage",transformer + memory of labeled examples,accuracy (%),13.007,0.445,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, typos, 0% damage",transformer,accuracy (%),17.941,0.478,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, typos, 10% damage",transformer,accuracy (%),13.170,0.794,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, typos, 30% damage",transformer,accuracy (%),6.014,1.610,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, typos, 60% damage",transformer,accuracy (%),4.669,0.736,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, typos, 0% damage",wider transformer (size-matched),accuracy (%),18.419,1.056,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, typos, 10% damage",wider transformer (size-matched),accuracy (%),13.985,0.653,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, typos, 30% damage",wider transformer (size-matched),accuracy (%),6.205,1.622,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, typos, 60% damage",wider transformer (size-matched),accuracy (%),4.842,0.580,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, typos, 0% damage",transformer + memory of labeled examples,accuracy (%),18.446,0.358,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, typos, 10% damage",transformer + memory of labeled examples,accuracy (%),14.210,0.796,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, typos, 30% damage",transformer + memory of labeled examples,accuracy (%),6.470,0.762,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, typos, 60% damage",transformer + memory of labeled examples,accuracy (%),4.120,1.055,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, shortened text, 0% damage",transformer,accuracy (%),17.941,0.478,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, shortened text, 10% damage",transformer,accuracy (%),17.255,0.595,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, shortened text, 30% damage",transformer,accuracy (%),16.348,0.879,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, shortened text, 60% damage",transformer,accuracy (%),13.733,0.361,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, shortened text, 0% damage",wider transformer (size-matched),accuracy (%),18.419,1.056,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, shortened text, 10% damage",wider transformer (size-matched),accuracy (%),17.627,1.162,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, shortened text, 30% damage",wider transformer (size-matched),accuracy (%),16.016,0.299,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, shortened text, 60% damage",wider transformer (size-matched),accuracy (%),12.883,0.675,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, shortened text, 0% damage",transformer + memory of labeled examples,accuracy (%),18.446,0.358,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, shortened text, 10% damage",transformer + memory of labeled examples,accuracy (%),17.950,0.638,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, shortened text, 30% damage",transformer + memory of labeled examples,accuracy (%),16.565,0.721,3,stage5/corruption-20ng.json
+"20 Newsgroups, 10 per class, shortened text, 60% damage",transformer + memory of labeled examples,accuracy (%),14.051,0.810,3,stage5/corruption-20ng.json
