@@ -2,10 +2,10 @@
 CPU smoke test on tiny synthetic data. Must pass before any real run, and the tested stage (not the
 stages it needs) must finish in < 15 min.
 
-    python scripts/smoke.py --stage 0          # setup: unit tests + every Phase 1 script end to end
-    python scripts/smoke.py --stage 0 --keep   # keep the temp folder to inspect outputs
-    python scripts/smoke.py --stage 5          # tiny versions of the stages it needs, then Stage 5
-    python scripts/smoke.py --stage 7          # the whole project: Stages 1-7
+    python src/smoke.py --stage 0          # setup: unit tests + every Phase 1 script end to end
+    python src/smoke.py --stage 0 --keep   # keep the temp folder to inspect outputs
+    python src/smoke.py --stage 5          # tiny versions of the stages it needs, then Stage 5
+    python src/smoke.py --stage 7          # the whole project: Stages 1-7
 
 Stages 2-7 train in parallel shards to save time. The numbers produced mean nothing; the smoke test
 only shows that every script runs, finds its inputs and writes its outputs.
@@ -22,7 +22,6 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SRC = os.path.join(ROOT, "src")
 PY = sys.executable
 BUDGET_S = 15 * 60
 
@@ -58,7 +57,7 @@ def stage0(s: Smoke):
     res_cls = os.path.join(w, "results", "lowdata-tiny")
     res_gen = os.path.join(w, "results", "gen-tiny")
     s.run("pytest (all unit tests)", [PY, "-m", "pytest", "-q", "-p", "no:cacheprovider"])
-    s.run("tiny synthetic data", [PY, "scripts/make_tiny_data.py", "--out_dir", data,
+    s.run("tiny synthetic data", [PY, "src/make_tiny_data.py", "--out_dir", data,
                                   "--num_classes", "5", "--per_class_train", "30"],
           expect=[os.path.join(data, "config.json")])
     s.run("train_lowdata.py: 4 variants x 1 seed, 20 steps",
@@ -97,8 +96,8 @@ def stage0(s: Smoke):
            "--device", "cpu", "--out", os.path.join(w, "results", "bench-gen.csv")],
           expect=[os.path.join(w, "results", "bench-gen.csv")])
     s.run("runinfo.py header", [PY, "src/runinfo.py"])
-    s.run("provenance + NAMES.md check", [PY, "scripts/provenance.py", "check"])
-    s.run("gen_names.py --check", [PY, "scripts/gen_names.py", "--check"])
+    s.run("provenance + NAMES.md check", [PY, "src/provenance.py", "check"])
+    s.run("gen_names.py --check", [PY, "src/gen_names.py", "--check"])
 
 
 SHARDS = 4
@@ -133,7 +132,7 @@ def _run_shards(s, stage, cfg):
     ok = True
     for part in ("cls", "gen", "recall"):
         procs = [subprocess.Popen(
-            [PY, "scripts/run_all.py", "--stage", str(stage), "--paths", cfg, "--device", "cpu",
+            [PY, "src/run_all.py", "--stage", str(stage), "--paths", cfg, "--device", "cpu",
              "--smoke", "--part", part, "--shard", f"{k}/{SHARDS}"], cwd=ROOT, env=env,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             for k in range(1, SHARDS + 1)]
@@ -158,7 +157,7 @@ def later_stage(s: Smoke, stage: int):
     for n in (*NEEDS[stage], stage):
         s.budget_start = time.time()
         jobs = stage_jobs.jobs_for(n, P, "cpu", smoke=True)
-        cmd = [PY, "scripts/run_all.py", "--stage", str(n), "--paths", cfg, "--device", "cpu", "--smoke"]
+        cmd = [PY, "src/run_all.py", "--stage", str(n), "--paths", cfg, "--device", "cpu", "--smoke"]
         if n == 4:
             _check_stage4_waits(s, cmd, P)
         if any(j.part in stage_jobs.TRAIN_PARTS for j in jobs):
@@ -202,7 +201,7 @@ def stage1(s: Smoke):
     for ds, nc in (("banking77", 6), ("20ng", 4)):
         make(os.path.join(w, "data", ds), num_classes=nc, per_class_train=30)
     cfg = _write_paths(w)
-    ra = [PY, "scripts/run_all.py", "--stage", "1", "--paths", cfg, "--device", "cpu", "--smoke"]
+    ra = [PY, "src/run_all.py", "--stage", "1", "--paths", cfg, "--device", "cpu", "--smoke"]
     s.run("run_all --list (77 jobs)", ra + ["--list"])
     s.run("run_all cls, shard 1/2 (half the classification runs)", ra + ["--part", "cls", "--shard", "1/2"])
     s.run("run_all score before training finishes: waits, no output", ra + ["--part", "score"])
@@ -240,8 +239,6 @@ def main():
     ap.add_argument("--stage", type=int, default=0, choices=range(8))
     ap.add_argument("--keep", action="store_true")
     a = ap.parse_args()
-    sys.path.insert(0, SRC)
-    sys.path.insert(0, HERE)
     work = tempfile.mkdtemp(prefix="brainswap-smoke-")
     s = Smoke(work)
     try:

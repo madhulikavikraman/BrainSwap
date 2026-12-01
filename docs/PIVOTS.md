@@ -1,6 +1,6 @@
 # Pivot rules (pre-registered)
 
-Written on 2026-11-29, before any Phase 2 result exists. These rules decide what happens when a run goes wrong or a result comes out a certain way, so the decision can't be bent to the result. A script (`scripts/decide_pivot.py`) applies the rules, and stops if a trigger in the YAML block below no longer matches its code. Thresholds are never changed after results exist; if one has to change, the change is logged below with its date and reason, and both versions are reported.
+Written on 2026-11-29, before any Phase 2 result exists. These rules decide what happens when a run goes wrong or a result comes out a certain way, so the decision can't be bent to the result. A script (`src/decide_pivot.py`) applies the rules, and stops if a trigger in the YAML block below no longer matches its code. Thresholds are never changed after results exist; if one has to change, the change is logged below with its date and reason, and both versions are reported.
 
 **Ground rule.** Every trigger reads validation numbers or training logs, never test numbers. The only exception is P4, which changes what we *report*, not what we train. No retuning on test, ever.
 

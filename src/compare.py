@@ -7,18 +7,16 @@ original Phase 1 summaries (phase1/results). Pass rule, per configuration:
     generation:     |mean_new - mean_orig| <= max(SD_orig, 2% of mean_orig)
 (the brief: "within the original mean ± 1 SD or 1 pp / 2% PPL", whichever is looser).
 
-    python scripts/compare.py --results_dir results --out results/stage1/REPRO_REPORT.md
+    python src/compare.py --results_dir results --out results/stage1/REPRO_REPORT.md
 """
 import argparse
 import glob
 import json
 import os
 import statistics as st
-import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(ROOT, "src"))
 ORIG = os.path.join(ROOT, "phase1", "results")
 GROUPS = ["lowdata-banking77", "lowdata-20ng", "gen-20ng"]
 

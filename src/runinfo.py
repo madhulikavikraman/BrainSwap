@@ -19,7 +19,7 @@ import sys
 
 import torch
 
-CODE_PATHS = ("src", "scripts", "configs", "requirements.txt")
+CODE_PATHS = ("src", "configs", "requirements.txt")
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # git runs from here
 
 

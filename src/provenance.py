@@ -2,9 +2,9 @@
 Provenance of src/: where each file came from, and a hash snapshot of the read-only
 Phase 1 folder so an accidental edit there is caught by tests/test_provenance.py.
 
-    python scripts/provenance.py record   # Stage 0 only: write checksums/provenance.json
-    python scripts/provenance.py check    # verify (also run by pytest)
-    python scripts/provenance.py mark src/train_lowdata.py "stage1: resume support"
+    python src/provenance.py record   # Stage 0 only: write checksums/provenance.json
+    python src/provenance.py check    # verify (also run by pytest)
+    python src/provenance.py mark src/train_lowdata.py "stage1: resume support"
                                           # record a deliberate later change to a copied file
 """
 import glob
@@ -21,7 +21,8 @@ HANDOFF = "phase1/code_update"
 READONLY_DIRS = ["phase1"]
 OVERLAY = ["generation_models.py", "train_generation.py", "generation_test.py", "hopfield_layers.py"]
 DROPPED = {
-    f"{P1}/make_smoke_data.py": "replaced by scripts/make_tiny_data.py (Phase 1 version hard-codes data/)",
+    f"{P1}/make_smoke_data.py": "replaced by src/make_tiny_data.py (Phase 1 version hard-codes data/)",
+    f"{P1}/train.py": "unused in Phase 2 (train_lowdata.py trains every classifier); copied in Stage 0, removed later",
     f"{P1}/train_lowdata.py.orig": "pre-LOO-patch backup; the patched file is the one that ran",
 }
 

@@ -1,6 +1,6 @@
 # Names used in tables and figures
 
-Generated from `src/registry.py` by `scripts/gen_names.py`. Do not edit by hand.
+Generated from `src/registry.py` by `src/gen_names.py`. Do not edit by hand.
 Every table and figure uses the **plain name**; code names appear only in file names and the technical appendix.
 
 ## Classifiers (memory experiments)

@@ -15,10 +15,6 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-SRC = os.path.join(ROOT, "src")
-sys.path.insert(0, HERE)
-sys.path.insert(0, SRC)
 
 import prepare_data  # noqa: E402
 import registry as R  # noqa: E402
@@ -124,7 +120,7 @@ class Builder:
         self.P, self.device, self.smoke, self.jobs = P, device, smoke, []
 
     def script(self, name, *args):
-        return [PY, os.path.join(SRC, name), *map(str, args)]
+        return [PY, os.path.join(HERE, name), *map(str, args)]
 
     def data(self, dataset):
         return self.P.dataset_dir(dataset) + "/"

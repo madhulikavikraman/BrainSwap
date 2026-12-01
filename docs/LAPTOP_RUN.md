@@ -79,24 +79,24 @@ Otherwise, keep going. After each stage, send the user a short update on what fi
 ```bash
 python -m pytest
 python -m pytest tests/test_gpu.py -v -s
-python scripts/smoke.py --stage 0
-python scripts/smoke.py --stage 1
-python scripts/smoke.py --stage 7
+python src/smoke.py --stage 0
+python src/smoke.py --stage 1
+python src/smoke.py --stage 7
 ```
 
 - `test_gpu.py` must show **10 passed and none skipped**. Four tests print peak memory, and each must be under 80% of the GPU's total.
 - In the full test run, only tests that need an Apple chip should be skipped.
-- Before training, run `git status --short -- src scripts configs requirements.txt`. It must show nothing.
+- Before training, run `git status --short -- src configs requirements.txt`. It must show nothing.
 
 ## Step 3: Run Stages 1–3
 
 Run these in order. After each stage, do the rerun check below.
 
 ```bash
-python scripts/run_all.py --stage 1 --part gen --device cuda
-python scripts/run_all.py --stage 1 --device cuda
-python scripts/run_all.py --stage 2 --device cuda
-python scripts/run_all.py --stage 3 --device cuda
+python src/run_all.py --stage 1 --part gen --device cuda
+python src/run_all.py --stage 1 --device cuda
+python src/run_all.py --stage 2 --device cuda
+python src/run_all.py --stage 3 --device cuda
 ```
 
 After the first run finishes, use its time to estimate how long the rest of Stage 1 will take, and tell the user. Update the estimate at each new kind of task. Earlier estimates were rough, and nothing has been timed on this laptop.
@@ -106,9 +106,9 @@ After Stage 1, read `results/stage1/REPRO_REPORT.md`. Every row must say `PASS`.
 ### Rerun check (after every stage except 6 and 7)
 
 ```bash
-python scripts/decide_pivot.py
-python scripts/run_all.py --stage <N> --pivots --list
-python scripts/run_all.py --stage <N> --pivots --device cuda
+python src/decide_pivot.py
+python src/run_all.py --stage <N> --pivots --list
+python src/run_all.py --stage <N> --pivots --device cuda
 ```
 
 1. Run the last two commands for **every stage that has finished training** (1, 2, 4 or 5), not just the latest one. One rule can need reruns from several stages. For example, Stages 1 and 2 share comparisons. Finished jobs are skipped.
@@ -120,8 +120,8 @@ Estimate how long large reruns will take before starting them. Reruns required b
 ## Step 4: Run Stage 4, starting with its two checks
 
 ```bash
-python scripts/run_all.py --stage 4 --part check --device cuda
-python scripts/run_all.py --stage 4 --dataset agnews --device cuda
+python src/run_all.py --stage 4 --part check --device cuda
+python src/run_all.py --stage 4 --dataset agnews --device cuda
 ```
 
 **Don't start the rest of Stage 4 until you've looked at both results.** The launcher only checks that AG News has been scored, not whether the score is in range.
@@ -139,7 +139,7 @@ python scripts/run_all.py --stage 4 --dataset agnews --device cuda
 When both checks pass, or the user decides to continue after an AG News result outside its range, run:
 
 ```bash
-python scripts/run_all.py --stage 4 --device cuda
+python src/run_all.py --stage 4 --device cuda
 ```
 
 Then do the rerun check.
@@ -149,15 +149,15 @@ Then do the rerun check.
 Run the required tasks, then do the rerun check:
 
 ```bash
-python scripts/run_all.py --stage 5 --task H1 H2 S2 --device cuda
+python src/run_all.py --stage 5 --task H1 H2 S2 --device cuda
 ```
 
 If there's time, run the extras **in this order**: H3, H4, S3, S4. Do the rerun check after each one:
 
 ```bash
-python scripts/run_all.py --stage 5 --task H3 --device cuda
-python scripts/run_all.py --stage 5 --task H4 --device cuda
-python scripts/run_all.py --stage 5 --task S3 --part bench --device cuda
+python src/run_all.py --stage 5 --task H3 --device cuda
+python src/run_all.py --stage 5 --task H4 --device cuda
+python src/run_all.py --stage 5 --task S3 --part bench --device cuda
 ```
 
 **Don't start S3's accuracy training yet.** Use the times in `results/stage5/scaling.json` to estimate it. Multiply `seconds_per_example` by 22,500 training texts for each model and length, then add time for validation and test scoring. These times use batches of 4, so shorter lengths may run faster than the estimate. Training may be far too slow at 2,048 and 4,096 tokens.
@@ -165,8 +165,8 @@ python scripts/run_all.py --stage 5 --task S3 --part bench --device cuda
 Show the user the estimate and ask whether to run it or leave it out. S3's main results are its time and memory measurements, so **it can have a verdict without the accuracy runs**. If they're left out, say so in S3's explanation and the final summary. Don't list S3 as dropped.
 
 ```bash
-python scripts/run_all.py --stage 5 --task S3 --device cuda   # only if the user says yes
-python scripts/run_all.py --stage 5 --task S4 --device cuda
+python src/run_all.py --stage 5 --task S3 --device cuda   # only if the user says yes
+python src/run_all.py --stage 5 --task S4 --device cuda
 ```
 
 If the user drops a whole extra task, add it to `dropped` in `docs/report_notes.yaml` with the date and reason.
@@ -176,8 +176,8 @@ If the user drops a whole extra task, add it to `dropped` in `docs/report_notes.
 Close other programs that use the GPU, then run:
 
 ```bash
-python scripts/run_all.py --stage 6 --device cuda
-python scripts/run_all.py --stage 7
+python src/run_all.py --stage 6 --device cuda
+python src/run_all.py --stage 7
 ```
 
 Check these before writing anything:
@@ -195,7 +195,7 @@ Check these before writing anything:
    - what the controls rule out;
    - what the diagnostics show about why, and how sure we can be. Say "this suggests" unless a control or diagnostic directly tests the cause. If nothing explains it, say so;
    - an analogy, if it helps.
-2. **Add the explanations to the results.** Run `python scripts/run_all.py --stage 7` again, then check that `RESULTS_SUMMARY.md` includes them.
+2. **Add the explanations to the results.** Run `python src/run_all.py --stage 7` again, then check that `RESULTS_SUMMARY.md` includes them.
 3. **Write `docs/FINAL_SUMMARY.md`.** Keep it to about two pages, so someone new to the project can understand it. Stage 7 doesn't create or overwrite this file. Use the plain names from `docs/NAMES.md`, define every term, and include:
    - **The short answer:** where each idea helped, where it didn't, and where the results are unclear. This is the project's main contribution, and its response to the "not novel enough" feedback.
    - **What we did:** the two ideas, the matched comparisons, and the difference between standard and targeted tests.

@@ -20,7 +20,7 @@ Families
     control  non-trainable or post-hoc baselines (kNN, prototype, TF-IDF, ...)
 
 status "ready" = constructible now; "planned:<stage>" = name reserved, built in that stage.
-NAMES.md is generated from this file (scripts/gen_names.py); a test keeps them in sync.
+NAMES.md is generated from this file (src/gen_names.py); a test keeps them in sync.
 """
 import os
 import sys

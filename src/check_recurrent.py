@@ -1,7 +1,7 @@
 """
 Work-log learning check: can both recurrent modes reach 100% on 128 AG News examples?
 
-    python scripts/check_recurrent.py --device cuda
+    python src/check_recurrent.py --device cuda
 
 Uses 32 examples per class, the full-size models, AdamW at 3e-4 and a gradient clip of 1.0,
 for up to 300 steps. PROVENANCE.md compares the speed with the work log.
@@ -17,8 +17,6 @@ import sys
 import torch
 import torch.nn.functional as F
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), "src"))
 
 import ckpt  # noqa: E402
 import data_pipeline  # noqa: E402

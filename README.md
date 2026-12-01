@@ -8,14 +8,17 @@ CSCI-544 (Applied NLP), Group 27. BrainSwap tests whether two brain-inspired ide
 
 ```
 PLAN.md           the only implementation plan
-src/              models, training, scoring, metrics, benchmark and energy tools
-scripts/          launcher (run_all.py), job list (stage_jobs.py), data preparation,
+src/              all the code: models, training, scoring, metrics and speed tests, plus
+                  the launcher (run_all.py), job list (stage_jobs.py), data preparation,
                   rerun rules (decide_pivot.py), final results (collect.py) and smoke tests
 tests/            automated tests
-configs/          local and Colab paths
-notebooks/        Colab launcher
+configs/          where data, results and logs are stored
 checksums/        file and data checksums used by the tests
+results/          saved settings, scores and measurements from every run
+final-results/    generated tables, figures and results summary
 docs/
+├── FINAL_SUMMARY.md        detailed summary of every result; start here for the report
+├── AI_PROMPTS.md           the AI prompts, combined and edited
 ├── PREDICTIONS.md          task setup, predictions and decision rules
 ├── PIVOTS.md               rules for failed runs and certain results
 ├── NAMES.md                plain names for every model (generated from src/registry.py)
@@ -43,7 +46,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name())"
 for d in 20ng banking77 agnews clinc150 sst2 imdb imdb-bytes banking77-seen; do
-  python scripts/prepare_data.py --dataset $d
+  python src/prepare_data.py --dataset $d
 done
 ```
 
@@ -54,9 +57,9 @@ Run all commands from the main project folder with the virtual environment activ
 ```bash
 python -m pytest
 python -m pytest tests/test_gpu.py -v -s   # NVIDIA: every test must pass, with none skipped
-python scripts/smoke.py --stage 0
-python scripts/smoke.py --stage 1
-python scripts/smoke.py --stage 7          # tiny versions of Stages 1-7 (about 15-25 min)
+python src/smoke.py --stage 0
+python src/smoke.py --stage 1
+python src/smoke.py --stage 7          # tiny versions of Stages 1-7 (about 15-25 min)
 ```
 
 `test_gpu.py` checks that every training script can resume, and reports peak memory for the models that use the most. On Apple laptops, the peak-memory tests are skipped. To test one later stage, use `--stage 2` to `--stage 6`. It also runs tiny versions of any earlier stages it needs. Smoke tests use tiny CPU models, so their scores aren't real results.
@@ -67,34 +70,34 @@ Before starting, make sure the GPU tests pass and commit the code. Run the stage
 
 ```bash
 # Stage 1: Phase 1 memory models (77 jobs)
-python scripts/run_all.py --stage 1 --part gen --device cuda
-python scripts/run_all.py --stage 1 --device cuda
+python src/run_all.py --stage 1 --part gen --device cuda
+python src/run_all.py --stage 1 --device cuda
 
 # Stage 2: controls, and memory vs sharpness (45 jobs)
-python scripts/run_all.py --stage 2 --device cuda
+python src/run_all.py --stage 2 --device cuda
 
 # Stage 3: what the memories do; no training (3 jobs)
-python scripts/run_all.py --stage 3 --device cuda
+python src/run_all.py --stage 3 --device cuda
 
 # Stage 4: spiking network (37 jobs). Run these two checks first.
-python scripts/run_all.py --stage 4 --part check --device cuda
-python scripts/run_all.py --stage 4 --dataset agnews --device cuda
-python scripts/run_all.py --stage 4 --device cuda
+python src/run_all.py --stage 4 --part check --device cuda
+python src/run_all.py --stage 4 --dataset agnews --device cuda
+python src/run_all.py --stage 4 --device cuda
 
 # Stage 5: required tasks first (93 jobs in total)
-python scripts/run_all.py --stage 5 --task H1 H2 S2 --device cuda
+python src/run_all.py --stage 5 --task H1 H2 S2 --device cuda
 # Extras, in this order, if there's time
-python scripts/run_all.py --stage 5 --task H3 --device cuda
-python scripts/run_all.py --stage 5 --task H4 --device cuda
-python scripts/run_all.py --stage 5 --task S3 --part bench --device cuda
-python scripts/run_all.py --stage 5 --task S3 --device cuda
-python scripts/run_all.py --stage 5 --task S4 --device cuda
+python src/run_all.py --stage 5 --task H3 --device cuda
+python src/run_all.py --stage 5 --task H4 --device cuda
+python src/run_all.py --stage 5 --task S3 --part bench --device cuda
+python src/run_all.py --stage 5 --task S3 --device cuda
+python src/run_all.py --stage 5 --task S4 --device cuda
 
 # Stage 6: speed, size and memory use (6 jobs)
-python scripts/run_all.py --stage 6 --device cuda
+python src/run_all.py --stage 6 --device cuda
 
 # Stage 7: rerun decisions, then every final table and figure (2 jobs)
-python scripts/run_all.py --stage 7
+python src/run_all.py --stage 7
 ```
 
 - S1 and S5 training won't start until both Stage 4 checks have finished and the learning check has passed. You still need to judge the AG News result yourself.
@@ -110,8 +113,8 @@ python scripts/run_all.py --stage 7
 After each stage, check whether `docs/PIVOTS.md` requires any reruns:
 
 ```bash
-python scripts/decide_pivot.py
-python scripts/run_all.py --stage 1 --pivots --device cuda   # use the stage you just ran
+python src/decide_pivot.py
+python src/run_all.py --stage 1 --pivots --device cuda   # use the stage you just ran
 ```
 
 Copy new rows from `results/PIVOT_DECISIONS.md` into the log in `docs/PIVOTS.md`. If a spiking model fails to train, the first `--pivots` command tests 27 settings. Run both commands again to rerun both modes with the best one. Reruns use separate folders and never replace the original runs.
@@ -121,7 +124,3 @@ Copy new rows from `results/PIVOT_DECISIONS.md` into the log in `docs/PIVOTS.md`
 Stage 7 writes everything to `final-results/`. **Start with `MAIN_TABLE.md` and `RESULTS_SUMMARY.md`.** You can run Stage 7 at any time, and anything unfinished will say "pending".
 
 Put your explanations and any dropped tasks in `docs/report_notes.yaml`, then run Stage 7 again to add them to the final files.
-
-## Use Colab instead
-
-Open `notebooks/colab_runner.ipynb` from the `phase2-final` branch on GitHub. The notebook runs Stage 1. For later stages, use the commands above with `--paths colab`. Choose a GPU and run the setup cells before starting training. Results and checkpoints are saved to Google Drive. The branch must be on GitHub first.

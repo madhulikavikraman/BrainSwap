@@ -98,7 +98,8 @@ This table shows inference with batches of 64 on the RTX 5060, as ranges over th
   - Stages 1–2: `98487b9`; Stage 3: `1594c74`; Stage 4: `f687ffc`
   - Stage 5: `e04fdc0` (CLINC150, H2 and S2), `1051e45` (H3), `92e6297` (H4), `24a8976` (S3) and `808654c` (S4)
   - Stage 6: `1e20924`
-- **Recreate the tables and figures:** `python scripts/run_all.py --stage 7`. To rerun the experiments, follow [`LAPTOP_RUN.md`](LAPTOP_RUN.md).
+- **Code layout:** after the results were final, we moved `scripts/` into `src/` and removed the unused Colab files and `src/train.py`. The models and training code didn't change. The commits above still use `scripts/`, so to run one of them, use the commands in that commit's `docs/LAPTOP_RUN.md`. `2fa0630` is the last commit before the move.
+- **Recreate the tables and figures:** `python src/run_all.py --stage 7`. To rerun the experiments, follow [`LAPTOP_RUN.md`](LAPTOP_RUN.md).
 
 ## AI use
 

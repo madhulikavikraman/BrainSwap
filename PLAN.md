@@ -50,7 +50,7 @@ Plans 2, 3, 5 and 8 cover these. The rest explains the results or responds to th
 | --- | --- |
 | `docs/PREDICTIONS.md` | Setup, predictions, controls and decision rules for H1–H5 and S1–S5 |
 | `docs/PIVOTS.md` | What to do when a run fails or a result meets a fixed rule |
-| `scripts/stage_jobs.py` | Every experiment in each stage, with its training limits |
+| `src/stage_jobs.py` | Every experiment in each stage, with its training limits |
 | `src/registry.py` | Model names, settings and plain names; it generates `docs/NAMES.md` |
 | `docs/PROVENANCE.md` | Sources for the code and data, and the spiking model's parameter breakdown |
 | `docs/spiking-work-log.pdf` | Original spiking design and AG News results |
@@ -71,13 +71,13 @@ Plans 2, 3, 5 and 8 cover these. The rest explains the results or responds to th
 - Add no other new mechanisms. After Plan 8, two exploratory extras are allowed: a k-winners-take-all sparsity sweep and one sparse-encoder + memory 2×2 comparison.
 
 **Code and hardware**
-- Use one codebase. `run_all.py` launches every experiment, and notebooks only call scripts.
+- Use one codebase. `run_all.py` launches every experiment.
 - Every training script must support exact resume. Record the device, GPU name, hostname and git commit for each run.
 - Run on the RTX 5060 laptop. Use Colab only if a whole comparison can run on one GPU type. Never mix hardware within a comparison, and run all benchmarks on one GPU type.
 - If a task doesn't fit in 8 GB, use smaller micro-batches with gradient accumulation for **every** model in that comparison. Keep the effective batch size the same. Record out-of-memory points for S3.
 - Set paths with flags or `configs/`. Never edit or rename run folders.
 - Each plan that adds experiments must also add its launcher jobs, a CPU smoke test under 15 minutes, exact run commands in `README.md`, and a results table and figure. Tests, the smoke test and a high-effort code review must pass before real training starts. The table and figure code can be written while training runs. Commit the code before training, so each run records the exact version used.
-- After intentionally editing a copied file, run `python scripts/provenance.py mark <file> "<reason>"`.
+- After intentionally editing a copied file, run `python src/provenance.py mark <file> "<reason>"`.
 - Load only checkpoints created by this project, because they are pickle files.
 - Save the AI prompts used, because the course requires AI use to be disclosed with prompts. The Phase 2 setup prompts are in `final_implementation/` at commit `6ba4f42`.
 
@@ -276,7 +276,7 @@ Plans 2, 3, 5 and 8 cover these. The rest explains the results or responds to th
 **Work**
 - Benchmark every model used in the final results on one GPU. Record parameter count, examples per second and peak memory. Use batch size 64, one warm-up pass and the mean of three timed passes.
 - Create a firing-rate and estimated-energy table.
-- Run `scripts/collect.py` to create these files in `final-results/`:
+- Run `src/collect.py` to create these files in `final-results/`:
   - one table and one figure per task;
   - one main table with each task's prediction, result, difference and interval, and verdict;
   - `RESULTS_SUMMARY.md`, with a plain-language explanation, control, diagnostic and source file for each task. Say what was tested, what happened and why, and add an analogy where helpful;

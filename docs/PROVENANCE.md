@@ -1,6 +1,6 @@
 # Provenance: where Phase 2's code and data come from
 
-Machine-checked record: `checksums/provenance.json` (run `python scripts/provenance.py check`, also part of `pytest`).
+Machine-checked record: `checksums/provenance.json` (run `python src/provenance.py check`, also part of `pytest`).
 
 ## Code
 
@@ -11,8 +11,8 @@ Machine-checked record: `checksums/provenance.json` (run `python scripts/provena
 
 Also copied: `tests/test_bank_zero.py` from the handoff, which passes 6 of 6 checks on torch 2.15 CPU.
 
-At Stage 0, all 14 copied files are byte-identical to their origins. Two files were not copied:
-- `make_smoke_data.py`: it hard-codes `data/`. It is replaced by `scripts/make_tiny_data.py`.
+At Stage 0, all 14 copied files were byte-identical to their origins. Phase 2 never used `train.py`, so its copy was removed after the results were final. The original is still in `phase1/code/`. Two files were not copied:
+- `make_smoke_data.py`: it hard-codes `data/`. It is replaced by `src/make_tiny_data.py`.
 - `train_lowdata.py.orig`: the backup from before the leave-one-out patch. It is untracked in git.
 
 Everything in `phase1/` is read-only. Its git-tracked files are hash-snapshotted, so `pytest` fails if one changes.
@@ -65,7 +65,7 @@ Running `patch_loo.py` on a copy prints "already patched". `tests/test_loo.py` a
 - The CSV route gives 2,260.
 - The Hugging Face Hub route (`PolyAI/banking77`) gives 2,254. Its label order is not sorted: `Refund_not_showing_up` is id 51 there but id 0 when sorted. A different label order changes the stratified validation split and the per-seed subsets.
 
-The legacy `load_dataset("banking77")` id that `data_pipeline_banking77.py` calls no longer resolves with `datasets` 5.x. That is consistent with the CSV fallback having been needed on CARC. So `scripts/prepare_data.py` defaults to the CSV source. The Hub manifest is kept, marked as rejected, in `checksums/banking77-hf_manifest_REJECTED.json`.
+The legacy `load_dataset("banking77")` id that `data_pipeline_banking77.py` calls no longer resolves with `datasets` 5.x. That is consistent with the CSV fallback having been needed on CARC. So `src/prepare_data.py` defaults to the CSV source. The Hub manifest is kept, marked as rejected, in `checksums/banking77-hf_manifest_REJECTED.json`.
 
 Reference manifests (split sizes, content hashes, vocabulary hash) are in `checksums/data_manifests/`. `tests/test_splits.py` fails if a fresh preparation on another machine produces different data. For 20 Newsgroups this catches scikit-learn cleaning drift across versions; the reference was made with scikit-learn 1.9.1.
 

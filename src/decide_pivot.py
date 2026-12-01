@@ -1,7 +1,7 @@
 """
 Apply the rules in docs/PIVOTS.md to the finished runs.
 
-    python scripts/decide_pivot.py
+    python src/decide_pivot.py
 
 Writes results/pivots.json, with notes plus the reruns that `run_all.py --pivots` launches, and
 results/PIVOT_DECISIONS.md, with rows to copy into the PIVOTS.md log. Only validation numbers
@@ -20,8 +20,6 @@ from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(ROOT, "src"))
 
 import ckpt  # noqa: E402
 import data_pipeline  # noqa: E402
@@ -277,7 +275,7 @@ def main():
         f.write("\n".join(lines) + "\n")
     print("\n".join(lines))
     print(f"\n{len(reruns)} rerun entries. For each stage that has runs listed above, run:\n"
-          "  python scripts/run_all.py --stage <N> --pivots" if reruns else "\nNo reruns needed.")
+          "  python src/run_all.py --stage <N> --pivots" if reruns else "\nNo reruns needed.")
 
 
 if __name__ == "__main__":

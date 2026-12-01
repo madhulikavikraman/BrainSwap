@@ -397,7 +397,7 @@ def sha256_file(path):
 
 
 def _data_fingerprint(data_dir):
-    """Content hashes from data_manifest.json (written by scripts/prepare_data.py), if present."""
+    """Content hashes from data_manifest.json (written by src/prepare_data.py), if present."""
     p = os.path.join(data_dir, "data_manifest.json")
     if not os.path.exists(p):
         return None

@@ -15,7 +15,7 @@ def test_split_sizes_and_manifest(ds):
     d = P.dataset_dir(ds)
     man_path = os.path.join(d, "data_manifest.json")
     if not os.path.exists(man_path):
-        pytest.skip(f"{ds} not prepared (python scripts/prepare_data.py --dataset {ds})")
+        pytest.skip(f"{ds} not prepared (python src/prepare_data.py --dataset {ds})")
     from data_pipeline import load_split, load_vocab
     man = json.load(open(man_path))
     sizes = tuple(len(load_split(d, s)[0]) for s in ("train", "val", "test"))

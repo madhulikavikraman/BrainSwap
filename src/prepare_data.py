@@ -1,10 +1,10 @@
 """
 Prepare a dataset once, verify its split sizes, and write data_manifest.json with hashes.
 
-    python scripts/prepare_data.py --dataset 20ng                 # sklearn bydate (Phase 1 default)
-    python scripts/prepare_data.py --dataset 20ng --source mirror # qwone archive, checksum-checked
-    python scripts/prepare_data.py --dataset banking77 --source csv
-    python scripts/prepare_data.py --dataset banking77 --source hf
+    python src/prepare_data.py --dataset 20ng                 # sklearn bydate (Phase 1 default)
+    python src/prepare_data.py --dataset 20ng --source mirror # qwone archive, checksum-checked
+    python src/prepare_data.py --dataset banking77 --source csv
+    python src/prepare_data.py --dataset banking77 --source hf
 
 The split seed (544), split rule and file format are Phase 1's. 20ng and banking77 also use
 Phase 1's own prepare() functions, unchanged, with the right raw-data loader.
@@ -43,9 +43,6 @@ import urllib.request
 import zipfile
 from collections import Counter
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(os.path.dirname(HERE), "src")
-sys.path.insert(0, SRC)
 
 from paths import add_paths_arg, load_paths  # noqa: E402
 

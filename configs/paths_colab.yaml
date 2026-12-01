@@ -1,8 +1,0 @@
-# Google Colab: results and checkpoints live on Drive so a disconnect loses nothing.
-# The notebook mounts Drive at /content/drive and clones the repo to /content/BrainSwap.
-# Override the Drive folder with: %env BRAINSWAP_DRIVE=/content/drive/MyDrive/<folder>
-data_dir: ${BRAINSWAP_DRIVE:-/content/drive/MyDrive/brainswap}/data
-results_dir: ${BRAINSWAP_DRIVE:-/content/drive/MyDrive/brainswap}/results
-final_results_dir: ${BRAINSWAP_DRIVE:-/content/drive/MyDrive/brainswap}/final-results
-logs_dir: ${BRAINSWAP_DRIVE:-/content/drive/MyDrive/brainswap}/logs
-hf_cache: /content/.hf_cache

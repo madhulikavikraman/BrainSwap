@@ -3,14 +3,14 @@ One launcher for every platform (laptop, Colab). It loops over a stage's experim
 skips finished work (summary.json or an up-to-date result file), resumes partial ones (ckpt.pt present), and refuses
 to mix hardware inside one comparison group.
 
-    python scripts/run_all.py --stage 1 --list                  # what will run, and what is done
-    python scripts/run_all.py --stage 1 --part cls --device cpu # all classification training
-    python scripts/run_all.py --stage 1 --part gen --device cuda
-    python scripts/run_all.py --stage 1 --part score            # test scoring (after training)
-    python scripts/run_all.py --stage 1 --part compare          # reproduction report vs Phase 1
-    python scripts/run_all.py --stage 1 --part cls --shard 2/8  # this machine's share (k of n)
-    python scripts/run_all.py --stage 5 --task H1 H2 S2         # only these Stage 5 tasks
-    python scripts/run_all.py --stage 1 --pivots                # reruns from decide_pivot.py
+    python src/run_all.py --stage 1 --list                  # what will run, and what is done
+    python src/run_all.py --stage 1 --part cls --device cpu # all classification training
+    python src/run_all.py --stage 1 --part gen --device cuda
+    python src/run_all.py --stage 1 --part score            # test scoring (after training)
+    python src/run_all.py --stage 1 --part compare          # reproduction report vs Phase 1
+    python src/run_all.py --stage 1 --part cls --shard 2/8  # this machine's share (k of n)
+    python src/run_all.py --stage 5 --task H1 H2 S2         # only these Stage 5 tasks
+    python src/run_all.py --stage 1 --pivots                # reruns from decide_pivot.py
 
 Safe to stop and rerun at any time: rerunning the same command continues where it stopped.
 Splitting work across people/machines: give each a different --shard k/n with the same n,
@@ -27,9 +27,6 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SRC = os.path.join(ROOT, "src")
-sys.path.insert(0, HERE)
-sys.path.insert(0, SRC)
 
 import stage_jobs  # noqa: E402
 from paths import add_paths_arg, load_paths  # noqa: E402
@@ -97,7 +94,7 @@ def main():
     if a.pivots:
         decisions = P.results("pivots.json")
         if not os.path.exists(decisions):
-            ap.error("no results/pivots.json yet: run python scripts/decide_pivot.py first")
+            ap.error("no results/pivots.json yet: run python src/decide_pivot.py first")
         with open(decisions) as f:
             jobs = stage_jobs.pivot_jobs(jobs, json.load(f)["reruns"])
     if a.task:

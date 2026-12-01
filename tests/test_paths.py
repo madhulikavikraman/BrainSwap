@@ -13,14 +13,6 @@ def test_local_profile_resolves_inside_repo():
     assert p.dataset_dir("banking77").endswith(os.path.join("data", "banking77"))
 
 
-def test_colab_profile_uses_drive(monkeypatch):
-    monkeypatch.delenv("BRAINSWAP_DRIVE", raising=False)
-    p = P.load_paths("colab")
-    assert p["results_dir"].startswith("/content/drive/MyDrive/brainswap")
-    monkeypatch.setenv("BRAINSWAP_DRIVE", "/content/drive/MyDrive/other")
-    assert P.load_paths("colab")["results_dir"] == "/content/drive/MyDrive/other/results"
-
-
 def test_unset_variable_is_rejected(tmp_path, monkeypatch):
     cfg = tmp_path / "p.yaml"
     cfg.write_text("data_dir: ${BS_ROOT}/data\nresults_dir: r\nfinal_results_dir: f\n"

@@ -5,7 +5,7 @@ Unlike Phase 1's make_smoke_data.py (random words, fixed path data/), each class
 most of its words from its own slice of the vocabulary, so a model can actually learn it and
 a smoke run shows loss going down. Never used for any reported number.
 
-    python scripts/make_tiny_data.py --out_dir /tmp/tiny --num_classes 5 --per_class_train 30
+    python src/make_tiny_data.py --out_dir /tmp/tiny --num_classes 5 --per_class_train 30
 """
 import argparse
 import json

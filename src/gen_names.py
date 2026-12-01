@@ -1,8 +1,8 @@
 """
 Generate NAMES.md (code name -> plain-language name) from src/registry.py.
 
-    python scripts/gen_names.py           # rewrite NAMES.md
-    python scripts/gen_names.py --check   # exit 1 if NAMES.md is out of date (used by tests)
+    python src/gen_names.py           # rewrite NAMES.md
+    python src/gen_names.py --check   # exit 1 if NAMES.md is out of date (used by tests)
 
 collect.py uses registry.plain() directly; NAMES.md is the human-readable copy for the
 report writers. Edit names in registry.py, never in NAMES.md.
@@ -13,7 +13,6 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(ROOT, "src"))
 import registry as R  # noqa: E402
 
 OUT = os.path.join(ROOT, "docs", "NAMES.md")
@@ -29,7 +28,7 @@ def render() -> str:
     lines = [
         "# Names used in tables and figures",
         "",
-        "Generated from `src/registry.py` by `scripts/gen_names.py`. Do not edit by hand.",
+        "Generated from `src/registry.py` by `src/gen_names.py`. Do not edit by hand.",
         "Every table and figure uses the **plain name**; code names appear only in file names and the technical appendix.",
         "",
     ]
@@ -55,7 +54,7 @@ def main():
     if a.check:
         cur = open(OUT).read() if os.path.exists(OUT) else ""
         if cur != text:
-            sys.exit("NAMES.md is out of date: run python scripts/gen_names.py")
+            sys.exit("NAMES.md is out of date: run python src/gen_names.py")
         print("NAMES.md up to date")
         return
     with open(OUT, "w") as f:

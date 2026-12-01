@@ -2,12 +2,11 @@
 All filesystem locations come from configs/paths_{profile}.yaml. Nothing is hard-coded.
 
     from paths import load_paths, add_paths_arg
-    add_paths_arg(parser)                 # --paths {auto,local,colab} or a yaml path
+    add_paths_arg(parser)                 # --paths {auto,local} or a yaml path
     P = load_paths(args.paths)            # P["data_dir"], P["results_dir"], ...
     P.dataset_dir("banking77")            # <data_dir>/banking77/
 
-Profile resolution (auto): $BRAINSWAP_PATHS if set; Colab if running in Colab;
-else local.
+Profile resolution (auto): $BRAINSWAP_PATHS if set, else local.
 
 Values may use ${ENV_VAR} and ~. Relative paths are relative to the repository root.
 A value still containing "TODO" raises, so an unedited config fails loudly.
@@ -18,7 +17,7 @@ import sys
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG_DIR = os.path.join(ROOT_DIR, "configs")
-PROFILES = ("local", "colab")
+PROFILES = ("local",)
 REQUIRED_KEYS = ("data_dir", "results_dir", "final_results_dir", "logs_dir", "hf_cache")
 _ENV_RE = re.compile(r"\$\{([^}:]+)(?::-([^}]*))?\}")
 
@@ -39,12 +38,7 @@ class Paths(dict):
 
 
 def detect_profile() -> str:
-    env = os.environ.get("BRAINSWAP_PATHS")
-    if env:
-        return env
-    if "google.colab" in sys.modules or "COLAB_RELEASE_TAG" in os.environ:
-        return "colab"
-    return "local"
+    return os.environ.get("BRAINSWAP_PATHS") or "local"
 
 
 def _expand(value: str) -> str:
@@ -97,7 +91,7 @@ def load_paths(profile_or_file: str = "auto", create: bool = False) -> Paths:
 
 def add_paths_arg(parser, default: str = "auto"):
     parser.add_argument("--paths", default=default,
-                        help="paths profile (local/colab/auto) or a yaml file")
+                        help="paths profile (local/auto) or a yaml file")
     return parser
 
 

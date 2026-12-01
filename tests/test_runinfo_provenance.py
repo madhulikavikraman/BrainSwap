@@ -20,7 +20,7 @@ def test_readonly_phase1_unchanged_and_copies_traceable():
 
 
 def test_names_md_in_sync():
-    out = subprocess.run([sys.executable, f"{ROOT}/scripts/gen_names.py", "--check"],
+    out = subprocess.run([sys.executable, f"{ROOT}/src/gen_names.py", "--check"],
                          capture_output=True, text=True)
     assert out.returncode == 0, out.stderr
 

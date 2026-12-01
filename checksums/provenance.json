@@ -75,13 +75,6 @@
       "status": "unmodified"
     },
     {
-      "file": "src/train.py",
-      "origin": "phase1/code/train.py",
-      "origin_sha256": "0e71fcd697bcf8a252eb7ad064cb0f71659e85eaa6261d254349ca3cdfcdf4dc",
-      "stage0_sha256": "0e71fcd697bcf8a252eb7ad064cb0f71659e85eaa6261d254349ca3cdfcdf4dc",
-      "status": "unmodified"
-    },
-    {
       "file": "src/train_generation.py",
       "origin": "phase1/code_update/train_generation.py",
       "origin_sha256": "2097a88a386e3050f33d2069cb4e6a4e9fed31e73aeb8ade1606c7fb1127a872",
@@ -95,7 +88,7 @@
       "origin_sha256": "7b40db6907eb0cc3cf8eba836aeb30d596f7ca33475bf214d15b9a3373d330c8",
       "stage0_sha256": "7b40db6907eb0cc3cf8eba836aeb30d596f7ca33475bf214d15b9a3373d330c8",
       "status": "modified: supports the recurrent models, new datasets and test scoring; see PLAN.md",
-      "current_sha256": "581a413cd5313e62c51f9e1ce6c1c7c266badaac1e107d6796e669f978f3a35e"
+      "current_sha256": "bda202e97a52df5b244960aba7b5b295371c35824713082444f78dfd95881ea6"
     },
     {
       "file": "tests/test_bank_zero.py",
@@ -106,7 +99,8 @@
     }
   ],
   "dropped": {
-    "phase1/code/make_smoke_data.py": "replaced by scripts/make_tiny_data.py (Phase 1 version hard-codes data/)",
+    "phase1/code/make_smoke_data.py": "replaced by src/make_tiny_data.py (Phase 1 version hard-codes data/)",
+    "phase1/code/train.py": "unused in Phase 2 (train_lowdata.py trains every classifier); copied in Stage 0, removed later",
     "phase1/code/train_lowdata.py.orig": "pre-LOO-patch backup; the patched file is the one that ran"
   },
   "readonly_snapshot": {

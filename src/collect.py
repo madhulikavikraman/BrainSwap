@@ -1,7 +1,7 @@
 """
 Create every final table, figure and summary from the saved results.
 
-    python scripts/collect.py
+    python src/collect.py
 
 Writes to final-results/:
   <task>.md, <task>-comparisons.csv, <task>-scores.csv and <task>.png for each task
@@ -22,7 +22,6 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(ROOT, "src"))
 
 import energy  # noqa: E402
 import report_figures  # noqa: E402
