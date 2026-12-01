@@ -1,0 +1,342 @@
+{
+  "per_class": 0,
+  "recurrent_tag": "p2tuned",
+  "runs": [
+    {
+      "variant": "baseline",
+      "seed": 27,
+      "ckpt_sha256": "4323c505c7a859ba225dbc37e53c1a470317e47f729d64e73d5fc8931fc55ae0",
+      "train_device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "accuracy": {
+        "0.1": 0.65404,
+        "0.25": 0.71532,
+        "0.5": 0.7678,
+        "0.75": 0.7966,
+        "1.0": 0.79084
+      },
+      "cost": {
+        "0.1": {
+          "tokens": 13,
+          "seconds": [
+            0.0013655832000949886,
+            0.00137562939999043,
+            0.001375126899802126
+          ],
+          "operations": 41240576
+        },
+        "1.0": {
+          "tokens": 128,
+          "seconds": [
+            0.016379196100024272,
+            0.01629372460010927,
+            0.016268212599970865
+          ],
+          "operations": 436207616
+        }
+      }
+    },
+    {
+      "variant": "spiking",
+      "seed": 27,
+      "ckpt_sha256": "a6ce0adb78d75b68255b2e05c9c653369794ae5b7679146753483cb0d65e2e15",
+      "train_device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "accuracy": {
+        "0.1": 0.58176,
+        "0.25": 0.6658,
+        "0.5": 0.72976,
+        "0.75": 0.76016,
+        "1.0": 0.78148
+      },
+      "cost": {
+        "0.1": {
+          "tokens": 13,
+          "seconds": [
+            0.00042246410012012345,
+            0.0004168692001258023,
+            0.0004189513994788285
+          ],
+          "operations": 3145728
+        },
+        "1.0": {
+          "tokens": 128,
+          "seconds": [
+            0.00041726769995875657,
+            0.0004342101005022414,
+            0.0004144218000874389
+          ],
+          "operations": 3145728
+        }
+      }
+    },
+    {
+      "variant": "analog",
+      "seed": 27,
+      "ckpt_sha256": "c0bf0b3de98af55a4e656561c2076e6d8af343e9a959d494fed162e348120284",
+      "train_device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "accuracy": {
+        "0.1": 0.5512,
+        "0.25": 0.61736,
+        "0.5": 0.69228,
+        "0.75": 0.72248,
+        "1.0": 0.74144
+      },
+      "cost": {
+        "0.1": {
+          "tokens": 13,
+          "seconds": [
+            0.0004119784003705718,
+            0.0004089014000783209,
+            0.00041298549986095167
+          ],
+          "operations": 3145728
+        },
+        "1.0": {
+          "tokens": 128,
+          "seconds": [
+            0.0004093201001523994,
+            0.0004084610001882538,
+            0.00041344010023749436
+          ],
+          "operations": 3145728
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "seed": 28,
+      "ckpt_sha256": "eb0a9e2f9a24f07edb2ff7b271066395ced1850cae0cf2bbeeecc40c8d9b22e0",
+      "train_device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "accuracy": {
+        "0.1": 0.65468,
+        "0.25": 0.70208,
+        "0.5": 0.74916,
+        "0.75": 0.78748,
+        "1.0": 0.803
+      },
+      "cost": {
+        "0.1": {
+          "tokens": 13,
+          "seconds": [
+            0.001687518000107957,
+            0.0015517227999225724,
+            0.0014852257001621183
+          ],
+          "operations": 41240576
+        },
+        "1.0": {
+          "tokens": 128,
+          "seconds": [
+            0.0162188841997704,
+            0.01630929609964369,
+            0.016412366200529504
+          ],
+          "operations": 436207616
+        }
+      }
+    },
+    {
+      "variant": "spiking",
+      "seed": 28,
+      "ckpt_sha256": "74778df2764f428941f27a03fc5e7e7fdd77d60215dea991a381f52777eaa92e",
+      "train_device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "accuracy": {
+        "0.1": 0.56452,
+        "0.25": 0.59304,
+        "0.5": 0.60184,
+        "0.75": 0.60476,
+        "1.0": 0.61228
+      },
+      "cost": {
+        "0.1": {
+          "tokens": 13,
+          "seconds": [
+            0.0004240513997501694,
+            0.00042020100008812735,
+            0.00044005780000588857
+          ],
+          "operations": 3145728
+        },
+        "1.0": {
+          "tokens": 128,
+          "seconds": [
+            0.00042114919997402465,
+            0.00041873609952745026,
+            0.0004369759000837803
+          ],
+          "operations": 3145728
+        }
+      }
+    },
+    {
+      "variant": "analog",
+      "seed": 28,
+      "ckpt_sha256": "93db99fcb1dadf37c1cbc9c1f10242d93eac758668427d0b9a1c491294c881b2",
+      "train_device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "accuracy": {
+        "0.1": 0.5,
+        "0.25": 0.5,
+        "0.5": 0.5,
+        "0.75": 0.5,
+        "1.0": 0.5
+      },
+      "cost": {
+        "0.1": {
+          "tokens": 13,
+          "seconds": [
+            0.0004070476003107615,
+            0.00040528769968659615,
+            0.00040562490030424667
+          ],
+          "operations": 3145728
+        },
+        "1.0": {
+          "tokens": 128,
+          "seconds": [
+            0.0004282171998056583,
+            0.0004077181001775898,
+            0.0004079067999555264
+          ],
+          "operations": 3145728
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "seed": 29,
+      "ckpt_sha256": "155daaf0dd142e9d13c6c4daa7fe07466ef1d1555672acced073dedfc8090bd6",
+      "train_device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "accuracy": {
+        "0.1": 0.66044,
+        "0.25": 0.70684,
+        "0.5": 0.75512,
+        "0.75": 0.7928,
+        "1.0": 0.81644
+      },
+      "cost": {
+        "0.1": {
+          "tokens": 13,
+          "seconds": [
+            0.0017320705999736674,
+            0.0015508500000578351,
+            0.0014601458999095485
+          ],
+          "operations": 41240576
+        },
+        "1.0": {
+          "tokens": 128,
+          "seconds": [
+            0.016109792799397837,
+            0.016291110800375465,
+            0.01634850699992967
+          ],
+          "operations": 436207616
+        }
+      }
+    },
+    {
+      "variant": "spiking",
+      "seed": 29,
+      "ckpt_sha256": "0f0b7b0a49ca8baa919f181b3d31791509b68cce4841dc2e35e005975acf0021",
+      "train_device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "accuracy": {
+        "0.1": 0.55116,
+        "0.25": 0.5742,
+        "0.5": 0.65664,
+        "0.75": 0.69336,
+        "1.0": 0.70328
+      },
+      "cost": {
+        "0.1": {
+          "tokens": 13,
+          "seconds": [
+            0.00042360939987702296,
+            0.00042350259973318317,
+            0.00043564619991229845
+          ],
+          "operations": 3145728
+        },
+        "1.0": {
+          "tokens": 128,
+          "seconds": [
+            0.00041714649996720253,
+            0.00041832800052361564,
+            0.00043544040017877704
+          ],
+          "operations": 3145728
+        }
+      }
+    },
+    {
+      "variant": "analog",
+      "seed": 29,
+      "ckpt_sha256": "13d2e1520b83b0708733c8604c991839b345061cad7d47326b419068c441af3e",
+      "train_device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "accuracy": {
+        "0.1": 0.60956,
+        "0.25": 0.6352,
+        "0.5": 0.64368,
+        "0.75": 0.65204,
+        "1.0": 0.6304
+      },
+      "cost": {
+        "0.1": {
+          "tokens": 13,
+          "seconds": [
+            0.00040888270013965665,
+            0.0004305166999984067,
+            0.00040715709983487616
+          ],
+          "operations": 3145728
+        },
+        "1.0": {
+          "tokens": 128,
+          "seconds": [
+            0.0004090166999958456,
+            0.0004074603995832149,
+            0.0004274214996257797
+          ],
+          "operations": 3145728
+        }
+      }
+    }
+  ],
+  "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "run_info": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "nvidia_smi": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "hostname": "arch",
+    "platform": "Linux-7.3.6-arch1-1-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "slurm_job_id": null,
+    "colab": false,
+    "utc_time": "2026-12-01T13:58:28+00:00",
+    "argv": [
+      "/home/saatwik/Documents/Projects/BrainSwap/src/cost_tests.py",
+      "streaming",
+      "--results_base",
+      "/home/saatwik/Documents/Projects/BrainSwap/results/lowdata-imdb/",
+      "--data_dir",
+      "/home/saatwik/Documents/Projects/BrainSwap/data/imdb/",
+      "--per_class",
+      "0",
+      "--seeds",
+      "27",
+      "28",
+      "29",
+      "--run_tag",
+      "p2",
+      "--tuned_tag",
+      "p2tuned",
+      "--device",
+      "cuda",
+      "--output",
+      "/home/saatwik/Documents/Projects/BrainSwap/results/stage5/streaming-imdb.json"
+    ],
+    "git_hash": "808654c33e2bce38f9a13a20142d33616828f819",
+    "git_dirty": false,
+    "git_branch": "phase2-final"
+  }
+}
