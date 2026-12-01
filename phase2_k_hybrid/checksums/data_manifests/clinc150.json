@@ -1,0 +1,43 @@
+{
+  "dataset": "clinc150",
+  "source": "json",
+  "source_info": {
+    "raw_url": "https://raw.githubusercontent.com/clinc/oos-eval/master/data/data_full.json",
+    "raw_sha256": "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0"
+  },
+  "split_seed": 544,
+  "num_classes": 150,
+  "classes_sha256": "99c5f251ce0a66c6ff21535e030ee5551bc801526330e7781c21377c7c611d44",
+  "vocab_size": 4865,
+  "vocab_sha256": "47f6e825f4d7a4b676ef6fffddff286a74da00829227322f7b6b911a368517b4",
+  "splits": {
+    "train": {
+      "n": 15000,
+      "content_sha256": "238cb978f37493af1a787147ffc6cc720f17dc4ca0f2825bb674c800f5c43708",
+      "ids_sha256": "a5d5300d98f7dc50b4ba5049036fd2d2beb75544b5e006227034d4c35d215d47"
+    },
+    "val": {
+      "n": 3000,
+      "content_sha256": "b8e01b9c2814a99703bbb1b9f8a1f139daf2358c6fe72940f315333eff7482f1",
+      "ids_sha256": "e2cc33c68f18ebf538c4bc974cd8eff9bcdfa0d5f191e42e1760687fa720f465"
+    },
+    "test": {
+      "n": 4500,
+      "content_sha256": "7552fdfd6c160a3fd6ce356bcd18037f179205c740f92f090aba6601c85f7df3",
+      "ids_sha256": "04bb466ac9edacdacef3f141d50746b9f49b2fa90da5f1f4a9b96101441b9bfb"
+    }
+  },
+  "files_sha256": {
+    "config.json": "60642ac8f2e5a5ba2bc53a9032f2b619eeb3ef7ff061d4cdfcd65a7250f3346b",
+    "test_ids.pkl": "b31d7ef5eb32366f138597cf1dfef0a7d726169af9758fa836176a7075727be0",
+    "test_labels.pkl": "793d32f83e1f36febb3dc8383efb640c29c4caea3c52aa61520fcdef001e5b41",
+    "test_texts.pkl": "5186956f62df914481a6af2f684e3837d5e39c3203117f4e57a3b5f5785946e1",
+    "train_ids.pkl": "118bff14f06af112796320cef36ea2e2752953e21897d071d0d26e6d58ab9674",
+    "train_labels.pkl": "4082e7da545ccdd15c65e5ad9e22d993b7cbd0f524a733cea88f9d5cb6a44bc5",
+    "train_texts.pkl": "88a037d76a668d9d9c606628cd75a264ec2f41bb8a2b3837977499b9ee83783b",
+    "val_ids.pkl": "69e962ddfb51b147c5cdd94b3c71126ed3b3109fce478846c3626b59ec798164",
+    "val_labels.pkl": "8b80804952590be1d774cf2ff24e9aff3f78e2cebe58149dc8d7417aa4ad234f",
+    "val_texts.pkl": "043bba5bc8a98447e7e30bc148ae13925e98bd6a404f7ed357d049ca6455cb5d",
+    "vocab.json": "47f6e825f4d7a4b676ef6fffddff286a74da00829227322f7b6b911a368517b4"
+  }
+}

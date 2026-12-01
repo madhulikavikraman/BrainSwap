@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.orig
+
+# data and model checkpoints (large; prepared or trained locally)
+data/
+*.pt
+.hf_cache/
+pylib/
+
+# Phase 2
+.venv/
+.pytest_cache/
+logs/

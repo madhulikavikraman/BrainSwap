@@ -1,0 +1,11 @@
+# Exploratory kWTA / hybrid run (docs/PROMPT_K_HYBRID.md). Points at the EXISTING Phase 2 data and
+# results, so the H1 transformer and memory runs are reused instead of retrained:
+#   export BRAINSWAP_DATA=/path/to/phase2-final/data
+#   export BRAINSWAP_RESULTS=/path/to/phase2-final/results
+# New run folders and results/exploratory/ are added there; nothing existing is changed.
+# Tables go to this folder's final-results/exploratory/.
+data_dir: ${BRAINSWAP_DATA}
+results_dir: ${BRAINSWAP_RESULTS}
+final_results_dir: final-results
+logs_dir: logs
+hf_cache: .hf_cache

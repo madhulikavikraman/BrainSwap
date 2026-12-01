@@ -1,0 +1,145 @@
+# Notes that collect.py adds to the final results. It never overwrites this file.
+#
+# explanations: after the results are in, explain why each task turned out as it did.
+#   H1: "Plain-language explanation, with an analogy if it helps."
+# dropped: tasks dropped under rule P5, with the date and reason.
+#   S3: {date: "YYYY-MM-DD", reason: "Not enough GPU time."}
+explanations:
+  H1: >-
+    We tested whether a transformer that can look up its labeled training examples classifies
+    better when labels are scarce. It didn't: the five differences from the transformer ranged
+    from -0.38 to +0.40 accuracy points, every interval included 0, and all five were negligible
+    in size, so this is not evidence of a gain. The size-matched wider transformer scored about
+    the same, so we saw no sign that extra parameters helped, and on 20 Newsgroups simple
+    word-frequency features beat the memory model by about 13 points. The diagnostics show the
+    models barely used their memory: the top retrieved example had the correct label about as
+    often as random guessing would (1.1-1.3% on Banking77, 5.3-5.4% on 20 Newsgroups and 0.3% on
+    CLINC150), retrieval spread its weight over almost every stored example, and clearing the
+    memory or shuffling its labels changed average accuracy by less than 0.1 points (at most
+    0.23 for any one seed). Those memory changes test this directly, so we can say the trained
+    models made almost no use of what was stored, but we can't say why training didn't teach
+    them to use it. It's like an open-book exam where the student never opens the book.
+  H2: >-
+    We tested whether a memory model could recognise intents it never trained on after a few
+    examples of each were added to its memory. It did better than 0% on unseen intents (16.3%,
+    26.6% and 31.7% accuracy with 1, 5 and 10 new examples), so the prediction is supported, but
+    that is a low bar because the plain transformer can't output these labels at all. The more
+    useful comparison is with nearest-neighbor lookup on frozen transformer features, and we
+    found no advantage: the differences were +4.8, -3.7 and -10.9 points, all with intervals
+    that include 0, and with longer training the memory was 9.4 points worse at 10 examples
+    (interval -17.9 to -0.8). Briefly fine-tuning the transformer reached 49.3% at 5 examples
+    and 67.7% at 10, though only the difference at 10 is clear from its interval, and the memory
+    model was also less accurate on the seen intents (about 69-71%, against 85% for the
+    transformer). Unlike in H1, the model clearly used its memory: clearing it cut accuracy over
+    all intents to about 1.3%, and swapping two intents' labels nearly removed accuracy on them.
+    Its retrieval was often wrong, though (with 10 new examples, the top result came from the
+    correct intent 29.5% of the time), which suggests that poor matches limit accuracy, but we
+    didn't test that directly.
+  H3: >-
+    We tested whether looking up stored examples makes the model more robust when words are
+    missing, misspelled or cut off. None of the six main comparisons shows the memory's
+    advantage growing with damage, because every interval includes 0. The largest result was
+    +2.5 points for typos on 20 Newsgroups (interval -0.1 to +5.1). Against the size-matched
+    wider transformer it was +1.9 points with a very wide interval (-4.6 to +8.4), so we can't
+    credit the memory for it. One control comparison was supported (Banking77 typos, +3.2 points
+    against the wider transformer), but the memory's gain over the standard transformer was only
+    +0.4, so this mostly reflects the wider transformer losing more accuracy. At every damage
+    level, the top retrieved example had the correct label only about as often as random
+    guessing would (about 1% on Banking77 and 5% on 20 Newsgroups), which suggests that
+    retrieval wasn't restoring the damaged text.
+  H4: >-
+    We tested whether memory slots or repeated lookups lose less accuracy as a list of key-value
+    pairs grows from 4 to 256. Neither prediction was supported, and the planned measure (the
+    drop from 4 to 256 pairs) can mislead: every model scored below 1% at 256 pairs, so a model
+    that starts lower has less to lose. With longer training (rule P3, a secondary result that
+    doesn't change the verdict), the two-round model's smaller drop was supported, but this
+    doesn't show better recall, because its average accuracy at 4 pairs was only 53.0%, against
+    84.0% for the transformer. By contrast, 64 memory slots with one lookup round had the
+    highest average accuracy at 4, 16 and 64 pairs (98.9%, 32.1% and 7.3%, against 84.0%, 9.3%
+    and 2.3% for the transformer), yet had a larger drop because it started higher; that
+    comparison is exploratory because we chose it after seeing the results, so it needs its own
+    planned test. The three models had matched parameter counts, so size is unlikely to explain
+    the differences. The plan had no separate diagnostic for this task, so we don't know why the
+    models behaved this way.
+  H5: >-
+    We tested whether learned memory slots improve next-word prediction. They made it worse:
+    perplexity rose by 11.5 with fixed sharpness and 11.4 with learned sharpness (about 8%, and
+    both intervals are above 0), which is the opposite of the prediction. Separating the effects
+    shows that learned sharpness made almost no difference (+0.07 without slots and -0.07 with
+    them). Our memory-layer code without slots was 7.1 worse than the transformer, but that gap
+    nearly disappeared (-0.9, with an interval that includes 0) when we used the transformer's
+    starting weights, which suggests that most of it comes from the starting weights rather than
+    from the code. Slots clearly received attention (about 64% of it with 64 slots) and none
+    were unused, so the problem isn't that the model ignored them. Perplexity also rose as we
+    added slots, which suggests they draw attention away from the text, but we didn't test that
+    directly.
+  S1: >-
+    We tested whether the spiking network is about as accurate as its non-spiking twin when
+    labels are scarce (tie margin 2 points), and we can't show a tie in any of the four main
+    comparisons. On Banking77 the spiking network was lower by 4.8 points at 10 examples per
+    class and 2.5 points at 25, and both intervals are below 0, but they reach inside the
+    2-point margin, so the rule's verdict is 'not supported' rather than 'opposite'. The 20
+    Newsgroups differences were small (-0.5 and +0.8) but their intervals were too wide to show
+    a tie, and longer training didn't show one either. Both networks were far less accurate than
+    the transformer (for example, 11.5% and 16.2% against 69.6% on Banking77 at 10 per class)
+    and the word-frequency baseline, so neither is competitive here. Gradients stayed small (at
+    most 50 before clipping) and the spiking units kept firing, so we found no sign of exploding
+    gradients or silent units, but that doesn't explain the low scores. Both networks reached
+    about 89.5-89.6% test accuracy on AG News, which has a much larger training set, so they may
+    need more data, but that is a different dataset and we didn't test this directly.
+  S2: >-
+    We tested whether the spiking network matches its non-spiking twin in accuracy (within 1
+    point) while using less than half of its estimated energy. We couldn't show a tie on either
+    dataset: the SST-2 difference was -1.3 points (interval -7.4 to +4.7) and the IMDB
+    difference was +7.5 points (interval -1.5 to +16.5), so both are uncertain. The energy
+    prediction was wrong: the estimated ratio (from operation counts, not measured on hardware)
+    was 0.86 on both datasets, a saving of about 14% rather than more than 50%. We expected this
+    before any results, because only about 15% of the network's operations can use spikes and
+    the feed-forward layers do full multiplications in both models. On IMDB the original
+    settings failed (five of six runs met rule P2), so we tested 27 settings using validation
+    data from one seed of the spiking network and then reran both models with the best one.
+    Because the spiking network chose the setting, the IMDB comparison may favor it, and results
+    still varied a lot between seeds: the twin stayed at 50% on one seed, so this doesn't show
+    that spiking is better.
+  S3: >-
+    We measured how training time and GPU memory grow with text length (up to 4,096 byte tokens)
+    for the transformer and the two recurrent models. The transformer ran out of memory at 4,096
+    tokens, so both of its predictions are supported by the planned out-of-memory rule, and the
+    tables show its slopes as 'pending' because they can't be calculated without that
+    measurement. The recurrent models' memory growth was within the predicted range (slope
+    0.91), although that rests on one measurement per length, but their time slopes weren't
+    supported because their intervals go above the limit of 1.2 (1.18 for the spiking network,
+    interval 1.11 to 1.24, and 1.21 for the twin, interval 1.17 to 1.26). The verdict is
+    therefore mixed. The recurrent models used less memory and could handle 4,096 tokens, but
+    they were about 41-44 times slower per training step than the transformer at 512 tokens and
+    14-15 times slower at 2,048, and the spiking network and its twin behaved almost
+    identically, so spiking wasn't what saved memory. We left out the accuracy training because
+    it would have taken about 28 hours based on the measured times (batch size 4, training
+    only), so this task says nothing about accuracy on long texts.
+  S4: >-
+    We tested whether the recurrent models can update a decision at a constant cost as each word
+    arrives, while the transformer has to reread everything so far. All 12 main comparisons are
+    supported: the transformer's cost rose about 11 times between 10% and 100% of the text,
+    while the recurrent models' cost stayed the same (a ratio of about 1.0), both in measured
+    time and in operation counts. The spiking network and its twin behaved the same way, so this
+    benefit comes from carrying a state from word to word rather than from spiking. For a batch
+    of 64 texts, one recurrent update took about 0.42 ms, against about 16.3 ms for the
+    transformer to reread 128 tokens. Processing all 128 tokens one at a time would take roughly
+    54 ms (128 updates, a calculation rather than a measurement), so the benefit depends on
+    needing an answer after each new word, like keeping a running total instead of adding up the
+    whole list each time. Cheap updates didn't make the answers better: with the full text,
+    accuracy was 81.4% for the transformer, against 16.6% for the spiking network and 19.1% for
+    the twin on Banking77, and 80.3%, 69.9% and 62.4% on IMDB (with the IMDB setting chosen by
+    rule P2).
+  S5: >-
+    We tested whether the spiking network is worse than its non-spiking twin at predicting the
+    next word. Its average perplexity was 7.0 points higher (190.6 against 183.6), but the
+    interval runs from -7.6 to +21.7, so this result isn't supported and doesn't show a tie
+    either. With longer training (rule P3), the difference nearly disappeared (-0.02, interval
+    -15.1 to +15.1), but that interval is still too wide to show a tie. The same-size
+    transformer scored 134.6, much better than both recurrent models. The spiking network's
+    average loss was higher than the twin's, and the transformer's was lower than both, at every
+    text position we checked, so the gaps weren't limited to one part of the text. Between 26%
+    and 36% of units fired per token and gradients stayed small, which rules out silent units
+    and exploding gradients but doesn't explain the gap to the transformer.
+dropped: {}
