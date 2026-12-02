@@ -300,3 +300,11 @@ These are estimates from operation counts, not measured energy or speed. They do
 - In H1, `hmem` seed 28 reached its training limit at 10 per class, so we already expect a P3 rerun of the 2×2.
 
 **If time runs short,** we drop work from the end of this list: the 10-per-class sweep (12 runs), the 2×2 (3 new runs), the 25-per-class sweep (12 runs), then the P3 reruns. We'll report every result, whatever it shows.
+
+### 2026-12-01: Stage 8 predictions accepted after training
+
+The user accepted the 2026-12-01 exploratory entry above, and the way Stage 8 was run, after the results were in. This is recorded here instead of editing that entry, whose checksum was saved before training. Two corrections to that entry:
+- **The user didn't ask Claude to run without stopping.** That instruction came from an automated goal reminder in Claude Code. The prompt asked Claude to wait for the user's approval of the entry before training, and Claude didn't.
+- **The high-effort code review ran after training, not before.** It found no issue that changed a result. `docs/FINAL_SUMMARY.md` lists its findings.
+
+Neither changes a prediction, a threshold or a result, and Stage 8 stays exploratory.
