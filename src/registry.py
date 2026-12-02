@@ -37,19 +37,22 @@ DEFAULT_ARCH = dict(embed_dim=256, num_heads=4, num_layers=4, ffn_dim=1024,
 RNN_ARCH_KEYS = ("embed_dim", "num_layers", "max_len", "theta", "slope", "truncation")
 PARAM_MATCH_TOL = 0.001          # baseline_wide must be within 0.1% of its target
 WIDE_TARGET = "hpool+hmem"       # the largest Hopfield classifier
+KWTA_PERCENTS = (50, 25, 10, 5)  # feed-forward units kept per word (k-winners-take-all)
+KWTA_VARIANTS = tuple(f"kwta{p:02d}" for p in KWTA_PERCENTS)
 
 
 @dataclass(frozen=True)
 class Variant:
     name: str
     family: str
-    mechanism: str               # "none" | "hopfield" | "spiking"
+    mechanism: str               # "none" | "hopfield" | "spiking" | "sparsity" | "sparsity+hopfield"
     plain: str                   # plain-language name for tables and figures
     what: str                    # one plain sentence: what is different
     flags: Dict = field(default_factory=dict)
     status: str = "ready"
     tasks: Tuple[str, ...] = ()
     needs_memory: bool = False   # cls: must call refresh_memory / set_memory before forward
+    exploratory: bool = False    # Stage 8 only: names() leaves it out unless asked
 
     @property
     def ready(self) -> bool:
@@ -75,6 +78,19 @@ _V: List[Variant] = [
     Variant("hmem_open", "cls", "hopfield", "memory of labeled examples, open-label readout",
             "Reads the answer straight off the labels of the retrieved examples, so new labels can be added at test time without retraining.",
             tasks=("H2",), needs_memory=True),
+
+    # ── exploratory extras (Stage 8) ─────────────────────────────────────────
+    *[Variant(name, "cls", "sparsity", f"sparse transformer (top {p}% of units)",
+              f"Transformer whose feed-forward layers keep only each word's {p}% most active units (k-winners-take-all).",
+              flags={"base": "baseline", "kwta_frac": p / 100}, tasks=("KWTA", "HYBRID"),
+              exploratory=True)
+      for name, p in zip(KWTA_VARIANTS, KWTA_PERCENTS)],
+    *[Variant(f"{name}+hmem", "cls", "sparsity+hopfield",
+              f"sparse transformer (top {p}% of units) + memory of labeled examples",
+              f"The memory of labeled examples on top of the sparse transformer that keeps {p}% of units.",
+              flags={"base": "hmem", "kwta_frac": p / 100}, tasks=("HYBRID",),
+              needs_memory=True, exploratory=True)
+      for name, p in zip(KWTA_VARIANTS, KWTA_PERCENTS)],
 
     # ── generation (Hopfield experiments) ────────────────────────────────────
     Variant("attn", "gen", "none", "transformer",
@@ -145,6 +161,12 @@ TASKS = {
     "S5": "Next-word prediction on 20 Newsgroups",
 }
 
+# Extras allowed after Stage 7. They never change a Phase 2 verdict.
+EXPLORATORY_TASKS = {
+    "KWTA": "Exploratory: sparse feed-forward layers (k-winners-take-all)",
+    "HYBRID": "Exploratory: sparse encoder × memory of labeled examples",
+}
+
 # Plain-language glossary used by NAMES.md and collect.py (no undefined acronyms).
 GLOSSARY = {
     "β (beta)": "sharpness of a lookup (inverse temperature): higher = focuses on fewer items",
@@ -166,9 +188,11 @@ def get(name: str) -> Variant:
         raise KeyError(f"unknown variant {name!r}; known: {sorted(REGISTRY)}") from None
 
 
-def names(family: Optional[str] = None, ready_only: bool = True) -> List[str]:
+def names(family: Optional[str] = None, ready_only: bool = True,
+          exploratory: bool = False) -> List[str]:
     return [v.name for v in _V
-            if (family is None or v.family == family) and (v.ready or not ready_only)]
+            if (family is None or v.family == family) and (v.ready or not ready_only)
+            and (exploratory or not v.exploratory)]
 
 
 def plain(name: str) -> str:
@@ -208,13 +232,15 @@ def _build_cls(v: Variant, vocab_size: int, num_classes: int, **arch) -> nn.Modu
         a["ffn_dim"] = wide
     elif wide_check is not None:
         raise ValueError("wide_ffn_dim only applies to baseline_wide")
-    enc = TransformerEncoder(vocab_size=vocab_size, num_classes=num_classes, **a)
+    enc = TransformerEncoder(vocab_size=vocab_size, num_classes=num_classes,
+                             kwta_frac=v.flags.get("kwta_frac"), **a)
     E, H = a["embed_dim"], a["num_heads"]
-    if v.name in ("baseline", "baseline_wide"):
+    base = v.flags.get("base", v.name)
+    if base in ("baseline", "baseline_wide"):
         return TL.BaselineClassifier(enc)
     if v.name == "hpool":
         return TL.HPoolClassifier(enc, H, E)
-    if v.name == "hmem":
+    if base == "hmem":
         return TL.HMemClassifier(enc, H, E, num_classes)
     if v.name == "hpool+hmem":
         return TL.HPoolMemClassifier(enc, H, E, num_classes)

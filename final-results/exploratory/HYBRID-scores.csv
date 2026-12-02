@@ -1,0 +1,9 @@
+Setting,Model,Metric,Mean,SD,Seeds,Source
+"Exploratory, Banking77, 10 per class",transformer,accuracy (%),70.000,0.325,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",transformer,macro-F1 (%),69.753,0.283,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",transformer + memory of labeled examples,accuracy (%),70.238,0.582,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",transformer + memory of labeled examples,macro-F1 (%),70.009,0.633,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",sparse transformer (top 25% of units),accuracy (%),70.065,1.068,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",sparse transformer (top 25% of units),macro-F1 (%),69.831,1.066,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",sparse transformer (top 25% of units) + memory of labeled examples,accuracy (%),70.162,0.422,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",sparse transformer (top 25% of units) + memory of labeled examples,macro-F1 (%),69.994,0.445,3,stage8/lowdata-test-banking77.json

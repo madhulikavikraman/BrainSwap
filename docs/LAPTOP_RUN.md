@@ -55,6 +55,8 @@ Otherwise, keep going. After each stage, send the user a short update on what fi
 - If a job fails, read its log in `logs/stage<N>/`. Run the command once more before using stop point 3.
 - If this conversation ends, read this file again, check `logs/laptop.log`, and use `--list` to see what's done. Then continue.
 
+These steps cover Stages 1–7. For Stage 8 (the exploratory extras), follow "Exploratory extras" in `README.md` and the 2026-12-01 amendment in `PREDICTIONS.md`.
+
 ## Step 1: Set up the laptop
 
 1. Get the code and note the current commit:
@@ -84,7 +86,7 @@ python src/smoke.py --stage 1
 python src/smoke.py --stage 7
 ```
 
-- `test_gpu.py` must show **10 passed and none skipped**. Four tests print peak memory, and each must be under 80% of the GPU's total.
+- `test_gpu.py` must show **11 passed and none skipped**. Four tests print peak memory, and each must be under 80% of the GPU's total.
 - In the full test run, only tests that need an Apple chip should be skipped.
 - Before training, run `git status --short -- src configs requirements.txt`. It must show nothing.
 

@@ -191,7 +191,7 @@ def _labeled(a, device):
     runs = []
     for per_class in a.per_class_sizes:
         for seed in a.seeds:
-            for variant in ("hmem", "hpool+hmem"):
+            for variant in a.variants:
                 run_dir = lowdata_test._find_run_dir(a.results_base, variant, per_class, seed, a.run_tag)
                 if run_dir:
                     runs.append({"variant": variant, "per_class": per_class, "seed": seed,
@@ -221,6 +221,8 @@ def main():
     ap.add_argument("--data_dir", required=True)
     ap.add_argument("--seeds", nargs="+", type=int, default=[27, 28, 29])
     ap.add_argument("--per_class_sizes", nargs="+", type=int, default=[10, 25])
+    ap.add_argument("--variants", nargs="+", default=["hmem", "hpool+hmem"],
+                    help="labeled only: the memory models to check")
     ap.add_argument("--run_tag", default="p2")
     ap.add_argument("--output", required=True)
     add_device_arg(ap)

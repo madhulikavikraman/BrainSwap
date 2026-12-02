@@ -13,6 +13,14 @@ Every table and figure uses the **plain name**; code names appear only in file n
 | `hpool+hmem` | learned-query pooling + memory of labeled examples | Both additions above together. | H1 | ready |
 | `baseline_wide` | wider transformer (size-matched) | Transformer with a wider feed-forward layer so its parameter count matches the largest memory model. | H1 | ready |
 | `hmem_open` | memory of labeled examples, open-label readout | Reads the answer straight off the labels of the retrieved examples, so new labels can be added at test time without retraining. | H2 | ready |
+| `kwta50` | sparse transformer (top 50% of units) | Transformer whose feed-forward layers keep only each word's 50% most active units (k-winners-take-all). | KWTA, HYBRID | ready |
+| `kwta25` | sparse transformer (top 25% of units) | Transformer whose feed-forward layers keep only each word's 25% most active units (k-winners-take-all). | KWTA, HYBRID | ready |
+| `kwta10` | sparse transformer (top 10% of units) | Transformer whose feed-forward layers keep only each word's 10% most active units (k-winners-take-all). | KWTA, HYBRID | ready |
+| `kwta05` | sparse transformer (top 5% of units) | Transformer whose feed-forward layers keep only each word's 5% most active units (k-winners-take-all). | KWTA, HYBRID | ready |
+| `kwta50+hmem` | sparse transformer (top 50% of units) + memory of labeled examples | The memory of labeled examples on top of the sparse transformer that keeps 50% of units. | HYBRID | ready |
+| `kwta25+hmem` | sparse transformer (top 25% of units) + memory of labeled examples | The memory of labeled examples on top of the sparse transformer that keeps 25% of units. | HYBRID | ready |
+| `kwta10+hmem` | sparse transformer (top 10% of units) + memory of labeled examples | The memory of labeled examples on top of the sparse transformer that keeps 10% of units. | HYBRID | ready |
+| `kwta05+hmem` | sparse transformer (top 5% of units) + memory of labeled examples | The memory of labeled examples on top of the sparse transformer that keeps 5% of units. | HYBRID | ready |
 
 ## Next-word models (memory experiments)
 
@@ -59,6 +67,8 @@ Every table and figure uses the **plain name**; code names appear only in file n
 | S3 | Long inputs: accuracy, time and memory vs length |
 | S4 | Early decisions on partial input (streaming) |
 | S5 | Next-word prediction on 20 Newsgroups |
+| KWTA | Exploratory: sparse feed-forward layers (k-winners-take-all) |
+| HYBRID | Exploratory: sparse encoder × memory of labeled examples |
 
 ## Terms
 

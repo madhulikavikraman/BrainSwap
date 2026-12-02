@@ -5,7 +5,8 @@ Test-set evaluation for the low-label classifiers (run once per frozen configura
   - compares each variant with the transformer, and the size-matched one if present: per-seed
     differences, 95% paired-t interval, Wilcoxon, and a 95% bootstrap over test examples;
   - checks each checkpoint's SHA-256 against its summary.json before loading it;
-  - saves each example's prediction, plus firing rates for the spiking network and its twin;
+  - saves each example's prediction, plus firing rates for the spiking network and its twin,
+    and the share of active feed-forward units for the sparse transformers;
   - records each run's device and flags pairs that mix hardware.
 
 Usage:
@@ -105,15 +106,20 @@ def evaluate_run(run_dir, data_dir, device, test_ds=None):
     max_len = run_max_len(cfg)
     if test_ds is None or max_len != R.DEFAULT_ARCH["max_len"]:
         test_ds = load_dataset(data_dir, "test", max_len)
-    extra, kwargs = {}, {}
+    extra, kwargs, sparse_meter = {}, {}, None
     if R.get(cfg["variant"]).family == "rnn":
         kwargs["meter"] = energy.FiringRateMeter()
+    elif "kwta_frac" in R.get(cfg["variant"]).flags:
+        sparse_meter = energy.FiringRateMeter()
+        energy.record_active_units(model.encoder, sparse_meter)
     p, y = predict(model, test_ds, device, cfg.get("micro_batch") or 256, **kwargs)
     if kwargs:
         # every layer sees the same real tokens, so layer 1's slots give the token count
         tokens = kwargs["meter"].slots["layer1"] / cfg["arch"]["embed_dim"]
         extra = {"activity_rates": kwargs["meter"].rates(), "mean_tokens": tokens / len(y),
                  "arch": cfg["arch"]}
+    if sparse_meter:
+        extra = {"activity_rates": sparse_meter.rates(), "arch": cfg["arch"]}
     return {
         **extra,
         "acc": M.accuracy(y, p), "macro_f1": M.macro_f1(y, p, num_classes=num_classes),

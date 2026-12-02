@@ -30,10 +30,11 @@ Work on one plan at a time. "Stage" is the number used by `run_all.py`, `smoke.p
 | 6. Run the remaining required tasks | CLINC150 (H1), H2 and S2 | 5 | Done |
 | 7. Run the extra tasks if time allows | H3, H4, S3 and S4, in that order | 5 | Done: no task was dropped. S3's accuracy training was left out (about 28 hours) |
 | 8. Measure efficiency and collect the results | Final tables, figures and summary | 6–7 | Done: see `final-results/` and `docs/FINAL_SUMMARY.md` |
+| 9. Run the exploratory extras | `KWTA` and `HYBRID`, which don't change any Phase 2 verdict | 8 | Done: all 48 runs and the reruns finished; see `final-results/exploratory/` and `docs/FINAL_SUMMARY.md` |
 
-The code for all eight plans is built and tested before any real training starts. [`docs/LAPTOP_RUN.md`](docs/LAPTOP_RUN.md) tells Claude on the laptop how to do the real runs and write the final summary. Claude can go from one plan to the next without asking, except at the stop points listed there. Each plan's "Done when" list still applies.
+The code for Plans 1–8 was built and tested before any Phase 2 training started, and Plan 9's before its own training. [`docs/LAPTOP_RUN.md`](docs/LAPTOP_RUN.md) tells Claude on the laptop how to do the real runs and write the final summary. Claude can go from one plan to the next without asking, except at the stop points listed there. Each plan's "Done when" list still applies.
 
-**If time runs short:** H1, H2, H5, S1, S2 and S5 are required. Plan 7 can be dropped; Plan 8 can't. Record each drop, with its date and reason, in `docs/report_notes.yaml`. `collect.py` adds it to `PLANNED_VS_COMPLETED.md` (rule P5).
+**If time runs short:** H1, H2, H5, S1, S2 and S5 are required. Plans 7 and 9 can be dropped; Plan 8 can't. Record each drop, with its date and reason, in `docs/report_notes.yaml`. `collect.py` adds it to `PLANNED_VS_COMPLETED.md` (rule P5).
 
 **Promised in the midterm report:**
 
@@ -284,3 +285,17 @@ Plans 2, 3, 5 and 8 cover these. The rest explains the results or responds to th
 - `collect.py` rejects comparisons that mix hardware or use validation scores as headline results.
 
 **Done when:** one command recreates every final table and figure from saved results, and each reported number links to its source file. Freeze the results before writing the report.
+
+## Plan 9: Run the exploratory extras
+
+**Outcome:** find out how sparsity affects accuracy, and whether it helps a model use its memory. This is exploratory and doesn't change any Phase 2 verdict.
+
+**Needs:** Plan 8, plus the H1 transformer and memory checkpoints on the same GPU. Write the predictions before any sparse model is trained on real data.
+
+**Work**
+- **Sparse layers:** replace the GELU in each feed-forward layer with `TopKGELU`, which keeps each word's largest activations. It's off by default, so existing models don't change.
+- **`KWTA`:** compare top 50%, 25%, 10% and 5% models with the transformer on Banking77, using 10 and 25 examples per class and seeds 27–29.
+- **`HYBRID`:** use validation data to choose the share of units, then run the 2×2 test of sparsity and memory at 10 examples per class. Check whether the models use their memory.
+- Run Stage 8 twice, because the second run needs the first run's choice. Keep its scores, rerun decisions and tables separate from Phase 2.
+
+**Done when:** both experiments and their reruns are finished, every result has been reported, and the Phase 2 results haven't changed.

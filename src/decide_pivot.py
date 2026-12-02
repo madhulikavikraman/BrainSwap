@@ -2,6 +2,7 @@
 Apply the rules in docs/PIVOTS.md to the finished runs.
 
     python src/decide_pivot.py
+    python src/decide_pivot.py --exploratory   # Stage 8 only, saved in results/stage8/
 
 Writes results/pivots.json, with notes plus the reruns that `run_all.py --pivots` launches, and
 results/PIVOT_DECISIONS.md, with rows to copy into the PIVOTS.md log. Only validation numbers
@@ -202,7 +203,9 @@ def decide(jobs, results):
         failed, capped = {}, []
         for job, run in runs:
             name = os.path.basename(job.run_dir)
-            if job.variant in ("hpool", "hpool+hmem") and pooling_unstable(run):
+            can_be_unstable = (job.variant in ("hpool", "hpool+hmem")
+                               or stage_jobs.R.get(job.variant).exploratory)
+            if can_be_unstable and pooling_unstable(run):
                 s = run["summary"]
                 notes.append({"rule": "P1", "comparison": comparison, "run": name,
                               "what": f"best validation accuracy {s['best_val_acc']:.4f}, "
@@ -255,13 +258,19 @@ def _open_memory_notes(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--exploratory", action="store_true", help="Stage 8 instead of Stages 1-7")
     add_paths_arg(ap)
     a = ap.parse_args()
     _check_rules()
     P = load_paths(a.paths, create=True)
-    jobs = [j for stage in stage_jobs.STAGES for j in stage_jobs.jobs_for(stage, P)]
+    stages = [s for s in stage_jobs.STAGES if (s == stage_jobs.EXPLORATORY_STAGE) == a.exploratory]
+    jobs = [j for stage in stages for j in stage_jobs.jobs_for(stage, P)]
     notes, reruns, grids = decide(jobs, P["results_dir"])
-    with ckpt.atomic_open(P.results("pivots.json")) as f:
+    if a.exploratory:
+        notes = [n for n in notes if n["rule"] != "P4"]   # P4 is about H2
+    out = stage_jobs.pivots_dir(P, stages[0])
+    os.makedirs(out, exist_ok=True)
+    with ckpt.atomic_open(os.path.join(out, "pivots.json")) as f:
         json.dump({"notes": notes, "reruns": reruns, "grids": grids}, f, indent=2)
     lines = ["# Pivot decisions", "", "Copy new rows into the log in `docs/PIVOTS.md` and add the date.",
              "", "| Rule | Run(s) | What triggered it | What to do |", "| --- | --- | --- | --- |"]
@@ -271,7 +280,7 @@ def main():
               for comparison, grid in grids.items() if grid["choice"]]
     if not notes:
         lines.append("| none | | | |")
-    with open(P.results("PIVOT_DECISIONS.md"), "w") as f:
+    with open(os.path.join(out, "PIVOT_DECISIONS.md"), "w") as f:
         f.write("\n".join(lines) + "\n")
     print("\n".join(lines))
     print(f"\n{len(reruns)} rerun entries. For each stage that has runs listed above, run:\n"

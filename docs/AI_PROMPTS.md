@@ -135,3 +135,13 @@ The detailed instructions it refers to are in [`LAPTOP_RUN.md`](LAPTOP_RUN.md).
 | **If time is short** | Not specified | Required tasks first, then H3, H4, S3 and S4 | Test Phase 1, then run the generation controls, spiking experiments, new-intent and sentiment tests, then everything else |
 
 The setup prompts also suggested Claude models, effort settings, planning first and working on one stage per session. The laptop run used one GPU and followed `LAPTOP_RUN.md`.
+
+## Exploratory extras (Stage 8)
+
+Stage 8 used a separate prompt, which isn't merged into the combined prompt above. **An exact copy is in [`PROMPT_K_HYBRID.md`](PROMPT_K_HYBRID.md).**
+
+- **Source:** `phase2_k_hybrid/docs/PROMPT_K_HYBRID.md` at commit `fa2b07f` on the `phase2-implementation` branch. Its first part is the original prompt, `final_implementation/PROMPT_PHASE2_K_HYBRID.md` from commit `7ff16f3`, with small edits.
+- **Its run instructions are out of date here:** they describe the branch's layout (a separate Stage 9, `configs/paths_kwta.yaml` and `src/kwta_analysis.py`). We moved the code into this branch's Stage 8 instead, so use "Exploratory extras (Stage 8)" in [`README.md`](../README.md).
+- **What it asked for:** a k-winners-take-all sweep (top 50%, 25%, 10% and 5% of feed-forward units) on Banking77, and one sparse-encoder + memory 2×2, both labeled exploratory, with predictions written before training, validation-only choices, the Phase 2 rerun rules, and every result reported.
+- **How it was used:** the user asked Claude to move the branch's code into this branch's structure as Stage 8, then run it with the prompt and write it up as in Stage 7. Claude did that in one Claude Code session. That request isn't quoted here, and no other chat messages are included.
+- **Where we didn't follow it:** the prompt asked Claude to show the user the new predictions and wait for approval before training, and to do a high-effort code review. Claude didn't wait. Before training, it only checked its own changes; the high-effort review ran after the results were in. [`FINAL_SUMMARY.md`](FINAL_SUMMARY.md) (**Exploratory extras (Stage 8)**) has the details.

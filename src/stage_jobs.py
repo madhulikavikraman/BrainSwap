@@ -9,7 +9,9 @@ reads their logs to decide which ones PIVOTS.md says to rerun.
   5  remaining tasks: CLINC150 (H1), H2, S2, then the extras H3, H4, S3, S4
   6  speed, size and memory use
   7  pivot decisions, final tables and figures
+  8  exploratory extras: sparse feed-forward layers, then sparse encoder + memory
 """
+import json
 import math
 import os
 import sys
@@ -51,6 +53,9 @@ H2_SIZE = 25
 OPEN_VARIANTS = ["baseline", "hmem_open"]
 RECALL_VARIANTS = ["attn", "bank64", "bank64+steps2"]
 RECALL_MAX_STEPS = 4000
+EXPLORATORY_STAGE = 8
+EXPLORATORY_DATASET = "banking77"
+HYBRID_SIZE = 10
 
 TRAIN_PARTS = ("cls", "gen", "recall")
 
@@ -133,7 +138,8 @@ class Builder:
         return self.jobs[-1]
 
     def cls(self, dataset, variant, per_class, seed, flags=(), group=None, tag=RUN_TAG,
-            budget="classification", cap=CLS_MAX_STEPS, task=None, compare=True, needs=()):
+            budget="classification", cap=CLS_MAX_STEPS, task=None, compare=True, needs=(),
+            comparison=None):
         base = self.results(group or f"lowdata-{dataset}")
         rd = os.path.join(base, f"{R.run_prefix(variant, seed, per_class)}-{tag}")
         cmd = self.script("train_lowdata.py", "--variant", variant, "--seed", seed,
@@ -141,7 +147,8 @@ class Builder:
                           "--results_base", base, "--run_tag", tag, "--resume",
                           "--device", self.device, *flags)
         family = "/recurrent" if R.get(variant).family == "rnn" else ""
-        comparison = f"{os.path.basename(base[:-1])}/n{per_class}{family}" if compare else None
+        if compare and comparison is None:
+            comparison = f"{os.path.basename(base[:-1])}/n{per_class}{family}"
         return self.add("cls", f"{os.path.basename(base[:-1]).replace('lowdata-', '', 1)}/"
                         f"{os.path.basename(rd)}", cmd + (SMOKE_CLS if self.smoke else []), rd,
                         group=base, needs=list(needs), datasets=[dataset], task=task,
@@ -205,14 +212,16 @@ class Builder:
                 self.add("control", f"{dataset}/{os.path.basename(rd)}", cmd, rd,
                          needs=[source], datasets=[dataset], task=task)
 
-    def labeled_diagnostics(self, stage, dataset, sizes, task=None):
+    def labeled_diagnostics(self, stage, dataset, sizes, task=None,
+                            variants=("hmem", "hpool+hmem")):
         out = self.P.results(f"stage{stage}", f"memory-{dataset}.json")
         cmd = self.script("memory_diagnostics.py", "labeled", "--results_base",
                           self.results(f"lowdata-{dataset}"), "--data_dir", self.data(dataset),
-                          "--seeds", *SEEDS, "--per_class_sizes", *sizes, "--run_tag", RUN_TAG,
+                          "--seeds", *SEEDS, "--per_class_sizes", *sizes,
+                          "--variants", *variants, "--run_tag", RUN_TAG,
                           "--device", self.device, "--output", out)
         needs = [self.run_path(f"lowdata-{dataset}", v, s, n)
-                 for v in ("hmem", "hpool+hmem") for s in SEEDS for n in sizes]
+                 for v in variants for s in SEEDS for n in sizes]
         self.add("diagnostic", f"diagnostic/memory-{dataset}", cmd, out, needs=needs,
                  datasets=[dataset], task=task)
 
@@ -405,7 +414,46 @@ def stage7(b):
         b.add("report", f"report/{script[:-3]}", cmd)
 
 
-STAGES = {1: stage1, 2: stage2, 3: stage3, 4: stage4, 5: stage5, 6: stage6, 7: stage7}
+def kwta_choice_path(P):
+    return P.results(f"stage{EXPLORATORY_STAGE}", "kwta-choice.json")
+
+
+def _sparsity_sweep(b, per_class):
+    return [b.cls(EXPLORATORY_DATASET, v, per_class, s,
+                  comparison=f"kwta-{EXPLORATORY_DATASET}/n{per_class}")
+            for v in ("baseline", *R.KWTA_VARIANTS) for s in SEEDS]
+
+
+def stage8(b):
+    """Run this stage twice: the first run saves the choice that the remaining jobs need."""
+    runs = _sparsity_sweep(b, HYBRID_SIZE)
+    choice = kwta_choice_path(b.P)
+    b.add("report", "report/kwta-choice", b.script("choose_sparsity.py", "--paths", b.P["_config_file"]),
+          choice, needs=[j.run_dir for j in runs if j.variant in R.KWTA_VARIANTS])
+    if not os.path.exists(choice):
+        return
+    with open(choice) as f:
+        sparse = json.load(f)["chosen"]
+    hybrid = f"{sparse}+hmem"
+    runs += [b.cls(EXPLORATORY_DATASET, v, HYBRID_SIZE, s,
+                   comparison=f"hybrid-{EXPLORATORY_DATASET}/n{HYBRID_SIZE}")
+             for v in ("baseline", "hmem", sparse, hybrid) for s in SEEDS]
+    runs += _sparsity_sweep(b, 25)
+    b.score_cls(EXPLORATORY_STAGE, EXPLORATORY_DATASET,
+                ["baseline", *R.KWTA_VARIANTS, "hmem", hybrid], SIZES, runs)
+    b.labeled_diagnostics(EXPLORATORY_STAGE, EXPLORATORY_DATASET, [HYBRID_SIZE],
+                          variants=("hmem", hybrid))
+    b.add("report", "report/collect",
+          b.script("collect.py", "--exploratory", "--paths", b.P["_config_file"]))
+
+
+STAGES = {1: stage1, 2: stage2, 3: stage3, 4: stage4, 5: stage5, 6: stage6, 7: stage7,
+          EXPLORATORY_STAGE: stage8}
+
+
+def pivots_dir(P, stage):
+    """Stage 8 has its own rerun decisions, so it can't change the Phase 2 ones."""
+    return P.results(f"stage{stage}") if stage == EXPLORATORY_STAGE else P["results_dir"]
 
 
 def jobs_for(stage, P, device="auto", smoke=False):

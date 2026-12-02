@@ -28,9 +28,13 @@ def measure(values, device="gpu", **kwargs):
 
 def test_job_counts_and_unique_outputs(P):
     jobs = {n: stage_jobs.jobs_for(n, P) for n in stage_jobs.STAGES}
-    assert {n: len(j) for n, j in jobs.items()} == {1: 77, 2: 45, 3: 3, 4: 37, 5: 93, 6: 6, 7: 2}
-    outputs = [j.run_dir for stage in jobs.values() for j in stage if j.run_dir]
-    assert len(outputs) == len(set(outputs))
+    assert {n: len(j) for n, j in jobs.items()} == {1: 77, 2: 45, 3: 3, 4: 37, 5: 93, 6: 6, 7: 2, 8: 16}
+    outputs = {n: [j.run_dir for j in stage if j.run_dir] for n, stage in jobs.items()}
+    phase2 = [path for n in range(1, 8) for path in outputs[n]]
+    assert len(phase2) == len(set(phase2))
+    assert len(outputs[8]) == len(set(outputs[8]))
+    reused = set(outputs[8]) & set(phase2)   # Stage 8 reuses the H1 transformer runs
+    assert len(reused) == 3 and all("lowdata-baseline-n10" in path for path in reused)
 
 
 def test_every_input_is_made_by_the_same_or_an_earlier_stage(P):

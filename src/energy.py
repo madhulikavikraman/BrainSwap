@@ -84,14 +84,32 @@ def recurrent_layer_ops(d: int = 256, ffn_mult: int = 5, layers: int = 4,
     return out
 
 
-def transformer_encoder_ops(T: int, d: int = 256, ffn: int = 1024, layers: int = 4) -> int:
+def record_active_units(encoder: nn.Module, meter: FiringRateMeter):
+    """Make `meter` record each transformer layer's active feed-forward units on real words."""
+    for number, block in enumerate(encoder.layers, 1):
+        real_words = {}
+
+        def save_mask(_, args, kwargs, real_words=real_words):
+            real_words["mask"] = ~kwargs["key_padding_mask"]
+
+        def count_active(_, inputs, output, name=f"layer{number}", real_words=real_words):
+            meter.update(name, output != 0, real_words["mask"])
+
+        block.register_forward_pre_hook(save_mask, with_kwargs=True)
+        block.ff[1].register_forward_hook(count_active)
+
+
+def transformer_encoder_ops(T: int, d: int = 256, ffn: int = 1024, layers: int = 4,
+                            kept_units: Optional[int] = None) -> int:
     """Weight + attention multiplies per example (all real-valued -> MAC).
 
     Per layer: q/k/v/out projections 4*T*d^2, scores T^2*d, weighted sum T^2*d, FFN 2*T*d*ffn.
     The classification head (d x classes, once per example) is negligible and left out for
-    both families.
+    both families. `kept_units` (k-winners-take-all) shrinks only the second FFN layer, because
+    the first must compute every unit to find the largest.
     """
-    per_layer = 4 * T * d * d + 2 * T * T * d + 2 * T * d * ffn
+    kept_units = ffn if kept_units is None else kept_units
+    per_layer = 4 * T * d * d + 2 * T * T * d + T * d * (ffn + kept_units)
     return layers * per_layer
 
 

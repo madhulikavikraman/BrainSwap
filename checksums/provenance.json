@@ -57,15 +57,16 @@
       "origin": "phase1/code/lowdata_test.py",
       "origin_sha256": "e85ad560595d46f64abd28fe7e6347c3d0045c259c0a6add766b92cd002ee760",
       "stage0_sha256": "e85ad560595d46f64abd28fe7e6347c3d0045c259c0a6add766b92cd002ee760",
-      "status": "modified: supports the recurrent models, new datasets and test scoring; see PLAN.md",
-      "current_sha256": "ccc33b21df21e0144c9a7614aa92f7e0b8a711475b909f0f9aa592ec825905b1"
+      "status": "modified: supports the recurrent models, new datasets and test scoring, and Stage 8's active feed-forward units; see PLAN.md",
+      "current_sha256": "cf051e18d9e99748221ea76ae36d94385cfa84e3d77116925b3663ed3fdbdd0f"
     },
     {
       "file": "src/model.py",
       "origin": "phase1/code/model.py",
       "origin_sha256": "7038cdb6fb5a566e6afe1f17f342684ddce0a06cbb51f42168ded67573d63df2",
       "stage0_sha256": "7038cdb6fb5a566e6afe1f17f342684ddce0a06cbb51f42168ded67573d63df2",
-      "status": "unmodified"
+      "status": "modified: Stage 8: optional k-winners-take-all feed-forward layer; off by default",
+      "current_sha256": "e140c4845b49df7b641330e35a7908a9d407b2ae30d3633c6232c8ec0144eb32"
     },
     {
       "file": "src/prep_real_data.py",

@@ -120,3 +120,14 @@ scope_limits:
 | 2026-12-01 | P3 | recall / recall-bank64+steps2-seed28-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
 | 2026-12-01 | P3 | recall / recall-bank64-seed29-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
 | 2026-12-01 | P3 | recall / recall-bank64+steps2-seed29-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| 2026-12-01 | none (Stage 8 choice) | `kwta25` | Mean validation accuracy at 10 per class: kwta50 67.25%, kwta25 67.12%, kwta10 66.53%, kwta05 65.49%. Tied within 0.5 points: kwta50, kwta25 | Chose the smallest tied share, kwta25, before training kwta25+hmem (exploratory; `results/stage8/kwta-choice.json`) |
+| 2026-12-01 | P1 | hybrid-banking77/n10 / lowdata-kwta25-n10-seed27-p2 | best validation accuracy 0.6839, final 0.6301 | reported with an instability note; no rerun |
+| 2026-12-01 | P3 | hybrid-banking77/n10 / lowdata-hmem-n10-seed28-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |
+| 2026-12-01 | P1 | kwta-banking77/n10 / lowdata-kwta25-n10-seed27-p2 | best validation accuracy 0.6839, final 0.6301 | reported with an instability note; no rerun |
+| 2026-12-01 | P1 | kwta-banking77/n10 / lowdata-kwta05-n10-seed27-p2 | best validation accuracy 0.6663, final 0.5938 | reported with an instability note; no rerun |
+| 2026-12-01 | P1 | kwta-banking77/n10 / lowdata-kwta05-n10-seed28-p2 | best validation accuracy 0.6591, final 0.5896 | reported with an instability note; no rerun |
+| 2026-12-01 | P1 | hybrid-banking77/n10 / lowdata-kwta25+hmem-n10-seed28-p2 | best validation accuracy 0.6777, final 0.6249 | reported with an instability note; no rerun |
+| 2026-12-01 | P1 | kwta-banking77/n25 / lowdata-kwta50-n25-seed29-p2 | best validation accuracy 0.7845, final 0.7326 | reported with an instability note; no rerun |
+| 2026-12-01 | P1 | kwta-banking77/n25 / lowdata-kwta10-n25-seed28-p2 | best validation accuracy 0.7855, final 0.6995 | reported with an instability note; no rerun |
+| 2026-12-01 | P1 | kwta-banking77/n25 / lowdata-kwta05-n25-seed28-p2 | best validation accuracy 0.7772, final 0.7098 | reported with an instability note; no rerun |
+| 2026-12-01 | P3 | kwta-banking77/n25 / lowdata-kwta10-n25-seed27-p2 | best result came at the training limit | rerun the whole comparison with a higher limit |

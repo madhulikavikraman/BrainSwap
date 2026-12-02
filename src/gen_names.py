@@ -35,12 +35,12 @@ def render() -> str:
     for fam, title in FAMILY_TITLES.items():
         lines += [f"## {title}", "", "| Code name | Plain name | What is different | Tasks | Status |",
                   "| --- | --- | --- | --- | --- |"]
-        for n in R.names(fam, ready_only=False):
+        for n in R.names(fam, ready_only=False, exploratory=True):
             v = R.get(n)
             lines.append(f"| `{n}` | {v.plain} | {v.what} | {', '.join(v.tasks)} | {v.status} |")
         lines.append("")
     lines += ["## Tasks", "", "| Id | Plain description |", "| --- | --- |"]
-    lines += [f"| {k} | {v} |" for k, v in R.TASKS.items()]
+    lines += [f"| {k} | {v} |" for k, v in {**R.TASKS, **R.EXPLORATORY_TASKS}.items()]
     lines += ["", "## Terms", "", "| Term | Plain meaning |", "| --- | --- |"]
     lines += [f"| {k} | {v} |" for k, v in R.GLOSSARY.items()]
     return "\n".join(lines) + "\n"

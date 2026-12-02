@@ -33,7 +33,7 @@ def tiny(tmp_path_factory):
     return str(d) + "/"
 
 
-@pytest.mark.parametrize("variant", ["hmem", "baseline", "spiking"])
+@pytest.mark.parametrize("variant", ["hmem", "baseline", "spiking", "kwta10", "kwta10+hmem"])
 def test_classification_resume_is_exact(tiny, tmp_path, variant):
     # 4 batches of 16 per pass over 50 examples: stopping at step 90 is mid-pass, and the
     # resumed half crosses the step-200 memory refresh.

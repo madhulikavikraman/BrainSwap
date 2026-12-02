@@ -2,8 +2,9 @@
 Create every final table, figure and summary from the saved results.
 
     python src/collect.py
+    python src/collect.py --exploratory   # Stage 8 only, saved in final-results/exploratory/
 
-Writes to final-results/:
+The first command writes to final-results/:
   <task>.md, <task>-comparisons.csv, <task>-scores.csv and <task>.png for each task
   MAIN_TABLE.md            each main comparison: prediction, result, interval and verdict
   RESULTS_SUMMARY.md       what was tested, what happened, controls, diagnostics and sources
@@ -27,13 +28,17 @@ import energy  # noqa: E402
 import report_figures  # noqa: E402
 import results_analysis as RA  # noqa: E402
 from paths import add_paths_arg, load_paths  # noqa: E402
-from registry import GLOSSARY, TASKS  # noqa: E402
+from registry import EXPLORATORY_TASKS, GLOSSARY, TASKS  # noqa: E402
 
 NOTES_FILE = os.path.join(ROOT, "docs", "report_notes.yaml")
 REQUIRED = ("H1", "H2", "H5", "S1", "S2", "S5")
 STANDARD = ("H1", "H5", "S1", "S5")
 BLANK = "pending"
 NEGATIVE = ("not supported", "opposite")
+TITLES = {**TASKS, **EXPLORATORY_TASKS}
+EXPLORATORY_NOTE = ("These results are exploratory and don't change any Phase 2 verdict. Scores come "
+                    "from the test set. Energy values are estimates and were not measured. Nothing is "
+                    "corrected for multiple comparisons.")
 
 
 def load_notes(path=NOTES_FILE):
@@ -41,7 +46,7 @@ def load_notes(path=NOTES_FILE):
     with open(path) as f:
         notes = yaml.safe_load(f)
     for section in ("explanations", "dropped"):
-        unknown = set(notes[section]) - set(TASKS)
+        unknown = set(notes[section]) - set(TITLES)
         if unknown:
             sys.exit(f"unknown tasks in {path}: {sorted(unknown)}")
     needed = set(REQUIRED) & set(notes["dropped"])
@@ -129,13 +134,18 @@ def write_csv(path, headers, rows):
         writer.writerows(rows)
 
 
+def kind_sentence(task):
+    if task in EXPLORATORY_TASKS:
+        return EXPLORATORY_NOTE
+    return f"This is a {'standard benchmark' if task in STANDARD else 'targeted capability test'}."
+
+
 def write_task(out, task, report, notes):
-    title = f"{task}. {TASKS[task]}"
-    kind = "standard benchmark" if task in STANDARD else "targeted capability test"
+    title = f"{task}. {TITLES[task]}"
     comparisons, scores = comparison_rows(report["cells"]), score_rows(report["scores"])
     write_csv(os.path.join(out, f"{task}-comparisons.csv"), COMPARISON_HEADERS, comparisons)
     write_csv(os.path.join(out, f"{task}-scores.csv"), SCORE_HEADERS, scores)
-    lines = [f"# {title}", "", f"This is a {kind}. Verdict: **{task_status(task, report, notes)}**", ""]
+    lines = [f"# {title}", "", f"{kind_sentence(task)} Verdict: **{task_status(task, report, notes)}**", ""]
     figure = os.path.join(out, f"{task}.png")
     if report_figures.draw_task(title, report, figure):
         lines += [f"![{title}]({task}.png)", ""]
@@ -174,11 +184,10 @@ def _overview(reports, notes):
     return "Every task that wasn't dropped has a verdict."
 
 
-def write_summary(out, reports, notes):
-    lines = ["# Results summary", "", _overview(reports, notes), ""]
+def write_summary(path, title, overview, reports, notes):
+    lines = [f"# {title}", "", overview, ""]
     for task, report in reports.items():
-        kind = "standard benchmark" if task in STANDARD else "targeted capability test"
-        lines += [f"## {task}. {TASKS[task]}", "", f"This is a {kind}. "
+        lines += [f"## {task}. {TITLES[task]}", "", f"{kind_sentence(task)} "
                   f"Verdict: **{task_status(task, report, notes)}**", ""]
         if task in notes["dropped"]:
             lines += [f"Dropped: {notes['dropped'][task]['reason']}", ""]
@@ -195,7 +204,7 @@ def write_summary(out, reports, notes):
                   f"**Why:** {notes['explanations'].get(task, 'not written yet (docs/report_notes.yaml)')}",
                   "", f"Full results: [{task}.md]({task}.md)", ""]
     lines += ["## Terms", "", *(f"- **{term}:** {meaning}" for term, meaning in GLOSSARY.items())]
-    write_lines(os.path.join(out, "RESULTS_SUMMARY.md"), lines)
+    write_lines(path, lines)
 
 
 def write_planned(out, reports, notes):
@@ -261,16 +270,24 @@ def write_energy(out, P):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--exploratory", action="store_true", help="Stage 8 instead of Stages 1-7")
     add_paths_arg(ap)
     a = ap.parse_args()
     P, notes = load_paths(a.paths, create=True), load_notes()
-    out = P["final_results_dir"]
-    reports = RA.analyse(P)
+    out = P.final_results("exploratory") if a.exploratory else P["final_results_dir"]
+    os.makedirs(out, exist_ok=True)
+    reports = RA.analyse_exploratory(P) if a.exploratory else RA.analyse(P)
     for task, report in reports.items():
         write_task(out, task, report, notes)
         print(f"  {task}: {task_status(task, report, notes)}")
+    if a.exploratory:
+        write_summary(os.path.join(out, "EXPLORATORY_SUMMARY.md"), "Exploratory summary",
+                      EXPLORATORY_NOTE, reports, notes)
+        print(f"written: {out}")
+        return
     write_main_table(out, reports, notes)
-    write_summary(out, reports, notes)
+    write_summary(os.path.join(out, "RESULTS_SUMMARY.md"), "Results summary",
+                  _overview(reports, notes), reports, notes)
     write_planned(out, reports, notes)
     write_efficiency(out, P)
     write_energy(out, P)

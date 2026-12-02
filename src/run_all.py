@@ -71,7 +71,7 @@ def main():
                     choices=stage_jobs.REQUIRED_TASKS + stage_jobs.EXTRA_TASKS,
                     help="Stage 5 only: restrict to these tasks")
     ap.add_argument("--pivots", action="store_true",
-                    help="run this stage's reruns from results/pivots.json instead")
+                    help="run this stage's reruns from decide_pivot.py instead")
     ap.add_argument("--dataset", nargs="*", default=None, help="restrict cls/score jobs to these datasets")
     ap.add_argument("--shard", default="1/1", help="k/n: run every n-th job starting at k (1-based)")
     ap.add_argument("--device", default="auto", choices=["auto", "cuda", "mps", "cpu"])
@@ -92,9 +92,10 @@ def main():
         ap.error("--task only applies to --stage 5")
     jobs = stage_jobs.jobs_for(a.stage, P, a.device, smoke=a.smoke)
     if a.pivots:
-        decisions = P.results("pivots.json")
+        decisions = os.path.join(stage_jobs.pivots_dir(P, a.stage), "pivots.json")
         if not os.path.exists(decisions):
-            ap.error("no results/pivots.json yet: run python src/decide_pivot.py first")
+            flag = " --exploratory" if a.stage == stage_jobs.EXPLORATORY_STAGE else ""
+            ap.error(f"no {decisions} yet: run python src/decide_pivot.py{flag} first")
         with open(decisions) as f:
             jobs = stage_jobs.pivot_jobs(jobs, json.load(f)["reruns"])
     if a.task:

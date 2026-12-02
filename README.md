@@ -60,9 +60,10 @@ python -m pytest tests/test_gpu.py -v -s   # NVIDIA: every test must pass, with 
 python src/smoke.py --stage 0
 python src/smoke.py --stage 1
 python src/smoke.py --stage 7          # tiny versions of Stages 1-7 (about 15-25 min)
+python src/smoke.py --stage 8          # exploratory extras
 ```
 
-`test_gpu.py` checks that every training script can resume, and reports peak memory for the models that use the most. On Apple laptops, the peak-memory tests are skipped. To test one later stage, use `--stage 2` to `--stage 6`. It also runs tiny versions of any earlier stages it needs. Smoke tests use tiny CPU models, so their scores aren't real results.
+`test_gpu.py` checks that every training script can resume, and reports peak memory for the models that use the most. On Apple laptops, the peak-memory tests are skipped. To test one later stage, use `--stage 2` to `--stage 8`. It also runs tiny versions of any earlier stages it needs. Smoke tests use tiny CPU models, so their scores aren't real results.
 
 ## Run the experiments
 
@@ -100,6 +101,8 @@ python src/run_all.py --stage 6 --device cuda
 python src/run_all.py --stage 7
 ```
 
+For Stage 8, see "Exploratory extras" below.
+
 - S1 and S5 training won't start until both Stage 4 checks have finished and the learning check has passed. You still need to judge the AG News result yourself.
 - **Stop after the Stage 4 checks and look at the results.** `results/stage4/recurrent-check.json` must exist. If you see `recurrent-check-failed.json` instead, stop: the check failed. `lowdata-test-agnews.json` should show about 88.99 ± 0.16% for the non-spiking twin and 89.05 ± 0.48% for the spiking network. Explain any result outside those ranges before running S1 or S5.
 - **S3 accuracy training is very slow.** The recurrent models read up to 4,096 tokens one at a time. Run the quick `--part bench` command first, then use its times to decide whether to continue.
@@ -124,3 +127,24 @@ Copy new rows from `results/PIVOT_DECISIONS.md` into the log in `docs/PIVOTS.md`
 Stage 7 writes everything to `final-results/`. **Start with `MAIN_TABLE.md` and `RESULTS_SUMMARY.md`.** You can run Stage 7 at any time, and anything unfinished will say "pending".
 
 Put your explanations and any dropped tasks in `docs/report_notes.yaml`, then run Stage 7 again to add them to the final files.
+
+### Exploratory extras (Stage 8)
+
+Stage 8 runs the two extras that `docs/PIVOTS.md` allows after Stage 7. They're **exploratory and never change a Phase 2 verdict**. It reuses the H1 transformer and memory runs, so use the same GPU and keep their `best.pt` files.
+
+- **`KWTA`:** transformers that keep only each word's top 50%, 25%, 10% or 5% of feed-forward units. Uses Banking77 with 10 and 25 examples per class.
+- **`HYBRID`:** the sparse transformer with and without a memory of labeled examples, compared with the H1 models. Uses 10 examples per class and the share of units chosen on validation data.
+
+**Run Stage 8 twice.** The first run trains 12 models and saves the chosen share. Add that choice to the log in `docs/PIVOTS.md` before the second run. The second run trains the other 15 models, scores and checks them, then creates the tables and figures.
+
+```bash
+python src/run_all.py --stage 8 --device cuda          # sweep at 10 per class, then the choice
+cat results/stage8/kwta-choice.json                    # add this to the log in docs/PIVOTS.md
+python src/run_all.py --stage 8 --device cuda          # everything else
+
+python src/decide_pivot.py --exploratory               # repeat these two until no jobs are left
+python src/run_all.py --stage 8 --pivots --device cuda
+python src/collect.py --exploratory                    # add any reruns to the tables and figures
+```
+
+Tables and figures are saved in `final-results/exploratory/`; start with `EXPLORATORY_SUMMARY.md`. Scores, rerun decisions and the chosen share are in `results/stage8/`. Stages 1–7 don't use any of these files.

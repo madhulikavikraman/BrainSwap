@@ -253,3 +253,50 @@ No Phase 2 model had been trained on real data for a result. These entries fill 
 - The first p% of a text is its first ⌈p·L⌉ real tokens. Banking77 uses the 25-per-class S1 and H1 checkpoints, and IMDB uses the S2 checkpoints.
 - Cost is measured on full 128-token inputs, using batch 64, one warm-up pass and three timed passes of 10 decisions. The 10% prefix is 13 tokens. Each recurrent decision starts from the saved state just before that point.
 - Measured time and operation counts are separate main comparisons, and both must be supported.
+
+### 2026-12-01: Exploratory: kWTA sweep and sparse-encoder + memory 2×2
+
+Written after the Phase 2 results were final, but before any sparse model was trained on real data. The design and rules come from the exploratory prompt on the `phase2-implementation` branch (commit `fa2b07f`, `phase2_k_hybrid/docs/PROMPT_K_HYBRID.md`). The user asked Claude to run everything without stopping, so they didn't review this entry separately. It wasn't committed before training. `results/stage8/code-checksums.txt` has its checksum and the code's, saved before the first run.
+
+**These results are exploratory and can't change any Phase 2 verdict.** Both experiments are part of Stage 8. We already know the Phase 2 test results, including the H1 results below. We chose these two extras before any Phase 2 result (see `PIVOTS.md`), but wrote their detailed predictions afterwards.
+
+**Why we're testing this.** In H1, the memory model barely used its memory. On Banking77 with 10 examples per class, its top retrieved example had the right label 1.1% of the time (chance is 1.3%). Clearing the memory or shuffling its labels left average accuracy at 70.2%. One possible reason is that the stored examples look too similar. *k-winners-take-all* (kWTA) keeps only each word's largest feed-forward activations, which might make them easier to tell apart. It doesn't make the final averaged text vector sparse, and that vector is what the memory compares, so it may not help.
+
+**Setup**
+- After the GELU in every feed-forward layer, each word keeps its k = ⌈f × 1,024⌉ largest activations and the rest become 0: 512, 256, 103 and 52 units for f = 0.50, 0.25, 0.10 and 0.05. Gradients only pass through the kept units. This adds no parameters.
+- Everything else matches H1: Banking77 training subsets, seeds 27–29, batch order, optimizer, limit of 1,500 steps, early stopping and GPU. The existing `baseline` and `hmem` runs are reused, not retrained. Their saved checkpoints are scored again with the sparse models, and the scores must match H1's.
+- The share of active units is measured for each layer over the full test set, without padding. It should equal k ÷ 1,024.
+
+**Estimated computation, calculated before any results.** At 128 tokens, each layer uses 67,108,864 multiply-accumulates in the feed-forward layers (33,554,432 in each), 33,554,432 in the attention projections and 8,388,608 for the attention scores and weighted sum: 109,051,904 in total. Only the second feed-forward layer can shrink, because the first must calculate every activation to find the largest. **The most any setting could save is 30.77%.**
+
+| Share kept (f) | Units kept (k) | Estimated energy ÷ transformer | Estimated saving |
+| --- | --- | --- | --- |
+| 0.50 | 512 | 0.8462 | 15.38% |
+| 0.25 | 256 | 0.7692 | 23.08% |
+| 0.10 | 103 | 0.7233 | 27.67% |
+| 0.05 | 52 | 0.7079 | 29.21% |
+
+These are estimates from operation counts, not measured energy or speed. They don't include the work of finding the largest activations. Our code still does the full calculation, so it doesn't save this computation.
+
+**Experiment A (`KWTA`): how sparsity affects accuracy**
+- **Prediction:** sparse − dense test accuracy is a tie within ±2.0 points (the S1 margin) at f = 0.25 and f = 0.10.
+- **Main comparisons:** these two shares at 10 and 25 examples per class (four in total). f = 0.50 and f = 0.05 have no prediction or verdict.
+- The shared verdict rules above apply, using 95% paired-t intervals over seeds. With 3 seeds a tie is hard to show, and "not supported" isn't a tie.
+
+**Experiment B (`HYBRID`): whether sparsity helps memory, at 10 examples per class**
+- **Models:** `baseline`, `hmem`, `kwta_best` and `kwta_best+hmem`.
+- **Choosing `kwta_best`, using validation only:** find the best mean validation accuracy in Experiment A at 10 per class. Of the shares within 0.5 points of it, choose the smallest. Record the choice in the `PIVOTS.md` log before training `kwta_best+hmem`.
+- **Main comparison:** (`kwta_best+hmem` − `kwta_best`) − (`hmem` − `baseline`) in test accuracy, predicted above 0.
+- **Secondary comparison:** `kwta_best+hmem` − `kwta_best` in test accuracy, predicted above 0.
+- **Is the memory used?** (Descriptive, but the main point of the write-up.) For `kwta_best+hmem`, we check two things, using averages over the 3 seeds:
+  - whether the top retrieved example has the right label more often than chance (10 ÷ 770 = 1.30%);
+  - whether clearing the memory or shuffling its labels lowers accuracy by at least 1 point.
+
+  Each seed's retrieval rate is also reported, because an average just above chance isn't strong evidence. We compare the results with `hmem`'s, and also report accuracy with two intents' labels swapped.
+
+**Reruns**
+- P1 and P3 from `PIVOTS.md` apply with the same thresholds. P1 also covers the sparse models. P2 doesn't apply, because nothing spikes.
+- Stage 8's rerun decisions are saved in `results/stage8/`, separately from Phase 2's. The sweep at each size and the 2×2 are separate P3 comparisons. The original 1,500-step runs stay the headline.
+- In H1, `hmem` seed 28 reached its training limit at 10 per class, so we already expect a P3 rerun of the 2×2.
+
+**If time runs short,** we drop work from the end of this list: the 10-per-class sweep (12 runs), the 2×2 (3 new runs), the 25-per-class sweep (12 runs), then the P3 reruns. We'll report every result, whatever it shows.

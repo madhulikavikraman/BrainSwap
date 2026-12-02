@@ -28,7 +28,7 @@ def test_names_unique_and_plain_names_present():
     for v in R.REGISTRY.values():
         assert v.plain and v.what and v.family in ("cls", "gen", "rnn", "control")
         assert v.status == "ready" or v.status.startswith("planned:")
-        assert set(v.tasks) <= set(R.TASKS)
+        assert set(v.tasks) <= {*R.TASKS, *(R.EXPLORATORY_TASKS if v.exploratory else ())}
 
 
 def test_phase1_variant_lists_are_in_registry():
@@ -131,7 +131,7 @@ def _train_few_steps(model, name, ds, steps=4):
     return loss.item()
 
 
-@pytest.mark.parametrize("name", R.names("cls") + R.names("gen") + R.names("rnn"))
+@pytest.mark.parametrize("name", R.names("cls", exploratory=True) + R.names("gen") + R.names("rnn"))
 def test_round_trip_train_save_load_test(name, tmp_path):
     from train_lowdata import refresh_memory
     ds = _tiny_cls_data()
@@ -157,7 +157,7 @@ def test_round_trip_train_save_load_test(name, tmp_path):
         p.numel() for p in m2.parameters() if p.requires_grad)
 
 
-@pytest.mark.parametrize("name", R.names("cls") + R.names("gen") + R.names("rnn"))
+@pytest.mark.parametrize("name", R.names("cls", exploratory=True) + R.names("gen") + R.names("rnn"))
 def test_example_batch_and_random_memory_run(name):
     torch.manual_seed(0)
     m = R.build(name, vocab_size=V, num_classes=C, **TINY).eval()

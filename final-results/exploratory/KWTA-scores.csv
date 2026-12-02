@@ -1,0 +1,21 @@
+Setting,Model,Metric,Mean,SD,Seeds,Source
+"Exploratory, Banking77, 10 per class",transformer,accuracy (%),70.000,0.325,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",transformer,macro-F1 (%),69.753,0.283,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",sparse transformer (top 50% of units),accuracy (%),70.216,0.996,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",sparse transformer (top 50% of units),macro-F1 (%),70.002,1.001,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",sparse transformer (top 25% of units),accuracy (%),70.065,1.068,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",sparse transformer (top 25% of units),macro-F1 (%),69.831,1.066,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",sparse transformer (top 10% of units),accuracy (%),69.167,1.468,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",sparse transformer (top 10% of units),macro-F1 (%),68.858,1.483,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",sparse transformer (top 5% of units),accuracy (%),68.214,1.014,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 10 per class",sparse transformer (top 5% of units),macro-F1 (%),67.955,1.046,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 25 per class",transformer,accuracy (%),81.385,1.803,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 25 per class",transformer,macro-F1 (%),81.281,1.881,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 25 per class",sparse transformer (top 50% of units),accuracy (%),81.342,1.546,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 25 per class",sparse transformer (top 50% of units),macro-F1 (%),81.333,1.546,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 25 per class",sparse transformer (top 25% of units),accuracy (%),81.634,1.543,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 25 per class",sparse transformer (top 25% of units),macro-F1 (%),81.657,1.475,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 25 per class",sparse transformer (top 10% of units),accuracy (%),80.249,1.114,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 25 per class",sparse transformer (top 10% of units),macro-F1 (%),80.209,1.112,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 25 per class",sparse transformer (top 5% of units),accuracy (%),79.221,2.451,3,stage8/lowdata-test-banking77.json
+"Exploratory, Banking77, 25 per class",sparse transformer (top 5% of units),macro-F1 (%),79.146,2.500,3,stage8/lowdata-test-banking77.json

@@ -1,0 +1,101 @@
+{
+  "notes": [
+    {
+      "rule": "P1",
+      "comparison": "hybrid-banking77/n10",
+      "run": "lowdata-kwta25-n10-seed27-p2",
+      "what": "best validation accuracy 0.6839, final 0.6301",
+      "action": "reported with an instability note; no rerun"
+    },
+    {
+      "rule": "P1",
+      "comparison": "hybrid-banking77/n10",
+      "run": "lowdata-kwta25+hmem-n10-seed28-p2",
+      "what": "best validation accuracy 0.6777, final 0.6249",
+      "action": "reported with an instability note; no rerun"
+    },
+    {
+      "rule": "P3",
+      "comparison": "hybrid-banking77/n10",
+      "run": "lowdata-hmem-n10-seed28-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    },
+    {
+      "rule": "P1",
+      "comparison": "kwta-banking77/n10",
+      "run": "lowdata-kwta25-n10-seed27-p2",
+      "what": "best validation accuracy 0.6839, final 0.6301",
+      "action": "reported with an instability note; no rerun"
+    },
+    {
+      "rule": "P1",
+      "comparison": "kwta-banking77/n10",
+      "run": "lowdata-kwta05-n10-seed27-p2",
+      "what": "best validation accuracy 0.6663, final 0.5938",
+      "action": "reported with an instability note; no rerun"
+    },
+    {
+      "rule": "P1",
+      "comparison": "kwta-banking77/n10",
+      "run": "lowdata-kwta05-n10-seed28-p2",
+      "what": "best validation accuracy 0.6591, final 0.5896",
+      "action": "reported with an instability note; no rerun"
+    },
+    {
+      "rule": "P1",
+      "comparison": "kwta-banking77/n25",
+      "run": "lowdata-kwta50-n25-seed29-p2",
+      "what": "best validation accuracy 0.7845, final 0.7326",
+      "action": "reported with an instability note; no rerun"
+    },
+    {
+      "rule": "P1",
+      "comparison": "kwta-banking77/n25",
+      "run": "lowdata-kwta10-n25-seed28-p2",
+      "what": "best validation accuracy 0.7855, final 0.6995",
+      "action": "reported with an instability note; no rerun"
+    },
+    {
+      "rule": "P1",
+      "comparison": "kwta-banking77/n25",
+      "run": "lowdata-kwta05-n25-seed28-p2",
+      "what": "best validation accuracy 0.7772, final 0.7098",
+      "action": "reported with an instability note; no rerun"
+    },
+    {
+      "rule": "P3",
+      "comparison": "kwta-banking77/n25",
+      "run": "lowdata-kwta10-n25-seed27-p2",
+      "what": "best result came at the training limit",
+      "action": "rerun the whole comparison with a higher limit"
+    }
+  ],
+  "reruns": [
+    {
+      "rule": "P3",
+      "comparison": "hybrid-banking77/n10",
+      "tag": "p2long",
+      "flags": [
+        "--max_steps",
+        "3000"
+      ],
+      "seeds": null,
+      "variants": null,
+      "score": true
+    },
+    {
+      "rule": "P3",
+      "comparison": "kwta-banking77/n25",
+      "tag": "p2long",
+      "flags": [
+        "--max_steps",
+        "3000"
+      ],
+      "seeds": null,
+      "variants": null,
+      "score": true
+    }
+  ],
+  "grids": {}
+}

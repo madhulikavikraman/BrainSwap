@@ -6,8 +6,9 @@ stages it needs) must finish in < 15 min.
     python src/smoke.py --stage 0 --keep   # keep the temp folder to inspect outputs
     python src/smoke.py --stage 5          # tiny versions of the stages it needs, then Stage 5
     python src/smoke.py --stage 7          # the whole project: Stages 1-7
+    python src/smoke.py --stage 8          # the exploratory extras
 
-Stages 2-7 train in parallel shards to save time. The numbers produced mean nothing; the smoke test
+Stages 2-8 train in parallel shards to save time. The numbers produced mean nothing; the smoke test
 only shows that every script runs, finds its inputs and writes its outputs.
 """
 import argparse
@@ -101,8 +102,8 @@ def stage0(s: Smoke):
 
 
 SHARDS = 4
-# earlier stages whose runs each stage reads
-NEEDS = {2: (1,), 3: (1, 2), 4: (), 5: (1, 2, 4), 6: (), 7: (1, 2, 3, 4, 5, 6)}
+# what to run first; Stage 8 lists itself because its second run needs the first run's choice
+NEEDS = {2: (1,), 3: (1, 2), 4: (), 5: (1, 2, 4), 6: (), 7: (1, 2, 3, 4, 5, 6), 8: (1, 8)}
 
 
 def _write_paths(w):
@@ -149,6 +150,7 @@ def _run_shards(s, stage, cfg):
 
 
 def later_stage(s: Smoke, stage: int):
+    import results_analysis
     import stage_jobs
     from paths import load_paths
     cfg = _write_paths(s.work)
@@ -168,7 +170,10 @@ def later_stage(s: Smoke, stage: int):
     if out.stdout.count("skip (done)") != repeatable:
         raise SystemExit(f"expected {repeatable} skips:\n{out.stdout[-2000:]}")
     if stage == 7:
-        _check_final_results(P)
+        _check_final_results(results_analysis.analyse(P), P["final_results_dir"])
+    if stage == stage_jobs.EXPLORATORY_STAGE:
+        _check_final_results(results_analysis.analyse_exploratory(P),
+                             P.final_results("exploratory"))
 
 
 def _check_stage4_waits(s, cmd, P):
@@ -181,16 +186,16 @@ def _check_stage4_waits(s, cmd, P):
           expect=[P.results("stage4", "lowdata-test-agnews.json")])
 
 
-def _check_final_results(P):
+def _check_final_results(reports, out):
     import results_analysis
-    pending = [(task, c["label"]) for task, report in results_analysis.analyse(P).items()
+    pending = [(task, c["label"]) for task, report in reports.items()
                # CPUs have no peak-memory counter, so S3's memory slopes stay pending
                for c in report["cells"] if c["verdict"] == results_analysis.PENDING
                and "peak memory slope" not in c["label"]]
     if pending:
         raise SystemExit(f"comparisons with no result: {pending}")
-    for task in results_analysis.TASKS:
-        if not os.path.exists(P.final_results(f"{task}.png")):
+    for task in reports:
+        if not os.path.exists(os.path.join(out, f"{task}.png")):
             raise SystemExit(f"no figure for {task}")
 
 
@@ -236,7 +241,7 @@ def stage1(s: Smoke):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", type=int, default=0, choices=range(8))
+    ap.add_argument("--stage", type=int, default=0, choices=range(9))
     ap.add_argument("--keep", action="store_true")
     a = ap.parse_args()
     work = tempfile.mkdtemp(prefix="brainswap-smoke-")

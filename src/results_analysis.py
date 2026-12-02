@@ -1,7 +1,8 @@
 """
 Turns saved results into the comparisons pre-registered in docs/PREDICTIONS.md.
 
-analyse(P) returns {task: report}. Each report has:
+analyse(P) returns {task: report} for Phase 2 (Stages 1-7), and analyse_exploratory(P) does the
+same for Stage 8, so neither can read the other's scores. Each report has:
   cells   one row per comparison: difference, intervals and verdict
   scores  one row per model and setting: mean and SD over seeds
   curves  line-chart data: score against damage, number of pairs, length and so on
@@ -22,6 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import energy  # noqa: E402
 import metrics  # noqa: E402
 import registry  # noqa: E402
+from model import kwta_k  # noqa: E402
 
 SEEDS = (27, 28, 29)
 HEADLINE_SEEDS = (27, 28, 29, 30, 31)
@@ -39,6 +41,8 @@ S1_SETTINGS = H1_SETTINGS[:4]
 CONTROLS = ("knn", "hopfield_readout", "tfidf_lr")
 SMALL_MARGIN, SENTIMENT_MARGIN = 2.0, 1.0   # PREDICTIONS.md tie margins, in points
 ENERGY_TARGET = 0.5
+KWTA_PRIMARY = ("kwta25", "kwta10")
+MEMORY_USE_DROP = 1.0   # points lost when the memory is wiped or shuffled
 AGNEWS_REFERENCE = {"analog": (88.99, 0.16), "spiking": (89.05, 0.48)}
 
 
@@ -63,8 +67,8 @@ class Measure:
 # ── loading saved results ────────────────────────────────────────────────────
 
 class Results:
-    def __init__(self, P):
-        self.P, self.root = P, P["results_dir"]
+    def __init__(self, P, stages="stage[1-7]"):
+        self.P, self.root, self.stages = P, P["results_dir"], stages
         self._cache = {}
 
     def path(self, *parts):
@@ -96,7 +100,7 @@ class Results:
         """Test accuracy or macro-F1 in points. The run may have been scored in any stage."""
         out = Measure()
         suffix = "" if tag == TAG else f"-{tag}"
-        for path in sorted(glob.glob(self.path("stage*", f"lowdata-test-{dataset}{suffix}.json"))):
+        for path in sorted(glob.glob(self.path(self.stages, f"lowdata-test-{dataset}{suffix}.json"))):
             block = self.load(self.relative(path))["by_per_class"].get(str(per_class), {})
             for seed, run in block.get("variants", {}).get(variant, {}).get("runs", {}).items():
                 seed = int(seed)
@@ -113,7 +117,7 @@ class Results:
         """{seed: raw scoring record}, for firing rates and token counts."""
         out = {}
         suffix = "" if tag == TAG else f"-{tag}"
-        for path in sorted(glob.glob(self.path("stage*", f"lowdata-test-{dataset}{suffix}.json"))):
+        for path in sorted(glob.glob(self.path(self.stages, f"lowdata-test-{dataset}{suffix}.json"))):
             block = self.load(self.relative(path))["by_per_class"].get(str(per_class), {})
             for seed, run in block.get("variants", {}).get(variant, {}).get("runs", {}).items():
                 out[int(seed)] = {**run, "source": self.relative(path)}
@@ -143,7 +147,7 @@ class Results:
     def decoder(self, variant, metric="test_ppl", tag=TAG):
         out = Measure()
         suffix = "" if tag == TAG else f"-{tag}"
-        for path in sorted(glob.glob(self.path("stage*", f"generation-test-20ng{suffix}.json"))):
+        for path in sorted(glob.glob(self.path(self.stages, f"generation-test-20ng{suffix}.json"))):
             for seed, runs in self.load(self.relative(path))["per_seed"].items():
                 if variant not in runs:
                     continue
@@ -279,21 +283,21 @@ def h1(r):
     return report(cells, scores, facts=facts + _instability_facts(r))
 
 
-def _instability_facts(r):
+def _instability_facts(r, source="pivots.json"):
     """Rule P1's notes, saved by decide_pivot.py."""
-    pivots = r.load("pivots.json", test=False) or {"notes": []}
+    pivots = r.load(source, test=False) or {"notes": []}
     return [f"Unstable training (rule P1, validation scores): {note['run']} in {note['comparison']}: "
-            f"{note['what']} (source: pivots.json)."
+            f"{note['what']} (source: {source})."
             for note in pivots["notes"] if note["rule"] == "P1"]
 
 
-def _memory_facts(r, stage, dataset):
+def _memory_facts(r, stage, dataset, variant="hmem", label=""):
     data = r.load(f"stage{stage}", f"memory-{dataset}.json")
     if data is None:
         return []
     facts = []
     for n in sorted({run["per_class"] for run in data["runs"]}):
-        runs = [x for x in data["runs"] if x["variant"] == "hmem" and x["per_class"] == n]
+        runs = [x for x in data["runs"] if x["variant"] == variant and x["per_class"] == n]
         if not runs:
             continue
 
@@ -306,7 +310,7 @@ def _memory_facts(r, stage, dataset):
             return 100 * float(np.mean(values))
 
         facts.append(
-            f"{setting_name(dataset, n)}: the most-retrieved example has the true label "
+            f"{label}{setting_name(dataset, n)}: the most-retrieved example has the true label "
             f"{mean('retrieval', 'top_label_is_true'):.1f}% of the time and the predicted label "
             f"{mean('retrieval', 'top_label_is_predicted'):.1f}%. The average retrieval spreads "
             f"its weight over about {mean('retrieval', 'effective_items') / 100:.0f} of "
@@ -315,9 +319,9 @@ def _memory_facts(r, stage, dataset):
             f"memory zeroed and {mean('changes', 'shuffled'):.1f}% with labels shuffled. "
             + _swap_text([x["changes"]["swapped"] for x in runs])
             + f" (source: stage{stage}/memory-{dataset}.json).")
-    first = next((x for x in data["runs"] if x["variant"] == "hmem"), None)
+    first = next((x for x in data["runs"] if x["variant"] == variant), None)
     if first:
-        facts += [_example_text(x, dataset, first) for x in first["examples"]]
+        facts += [label + _example_text(x, dataset, first) for x in first["examples"]]
     return facts
 
 
@@ -882,6 +886,126 @@ TASKS = {"H1": h1, "H2": h2, "H3": h3, "H4": h4, "H5": h5,
          "S1": s1, "S2": s2, "S3": s3, "S4": s4, "S5": s5}
 
 
+# ── Stage 8: exploratory extras ──────────────────────────────────────────────
+
+def estimated_compute_ratio(variant):
+    """Estimated energy ÷ the transformer's. Every operation costs the same, so this compares counts."""
+    arch = registry.DEFAULT_ARCH
+    sizes = [arch[k] for k in ("max_len", "embed_dim", "ffn_dim", "num_layers")]
+    kept = kwta_k(arch["ffn_dim"], registry.get(variant).flags["kwta_frac"])
+    return energy.transformer_encoder_ops(*sizes, kept) / energy.transformer_encoder_ops(*sizes)
+
+
+def _active_units_fact(r, name, variant, per_class):
+    runs = list(r.classifier_runs("banking77", variant, per_class).values())
+    if not runs:
+        return []
+    layers = sorted(runs[0]["activity_rates"])
+    shares = [100 * float(np.mean([x["activity_rates"][layer] for x in runs])) for layer in layers]
+    return [f"{name}, {registry.plain(variant)}: {' / '.join(f'{x:.2f}' for x in shares)}% of "
+            f"feed-forward units were active by layer, without padding (source: {runs[0]['source']})."]
+
+
+def kwta(r):
+    cells, scores, facts, charts = [], [], [], []
+    shares = {v: 100 * registry.get(v).flags["kwta_frac"] for v in registry.KWTA_VARIANTS}
+    for n in (10, 25):
+        name = f"Exploratory, {setting_name('banking77', n)}"
+        base, base_long = (r.classifier("banking77", "baseline", n, tag=tag)
+                           for tag in (TAG, LONG_TAGS[TAG]))
+        accuracy = {100: list(base.values.values())}
+        for variant in registry.KWTA_VARIANTS:
+            sparse, sparse_long = (r.classifier("banking77", variant, n, tag=tag)
+                                   for tag in (TAG, LONG_TAGS[TAG]))
+            primary = variant in KWTA_PRIMARY
+            label = f"{name}: {registry.plain(variant)} − transformer"
+            cells.append(cell(label, sparse, base, "≈", SMALL_MARGIN,
+                              kind="primary" if primary else "exploratory"))
+            if sparse_long.values:
+                cells.append(cell(f"{label}, longer training (P3)", sparse_long, base_long, "≈",
+                                  SMALL_MARGIN, kind="secondary" if primary else "exploratory"))
+            accuracy[shares[variant]] = list(sparse.values.values())
+            facts += _active_units_fact(r, name, variant, n)
+        for variant in ("baseline", *registry.KWTA_VARIANTS):
+            for metric, title in (("acc", "accuracy (%)"), ("macro_f1", "macro-F1 (%)")):
+                scores.append(score_row(name, variant, r.classifier("banking77", variant, n, metric),
+                                        title))
+        charts.append(curve(f"{name}: accuracy", "Feed-forward units kept per word (%, log scale)",
+                            "Test accuracy (%)", {"baseline": accuracy}, log=True))
+    ratios = {v: estimated_compute_ratio(v) for v in registry.KWTA_VARIANTS}
+    facts += [f"Exploratory, {registry.plain(v)}: estimated energy ÷ transformer = {ratio:.4f}. "
+              "This is calculated from operation counts at 128 tokens, not measured (source: "
+              "src/energy.py)." for v, ratio in ratios.items()]
+    charts.append(curve("Exploratory: estimated energy (not measured)",
+                        "Feed-forward units kept per word (%, log scale)",
+                        "Estimated energy ÷ transformer",
+                        {"baseline": {100: [1.0], **{shares[v]: [x] for v, x in ratios.items()}}},
+                        log=True))
+    return report(cells, scores, charts, facts + _instability_facts(r, "stage8/pivots.json"))
+
+
+def _memory_use_fact(r, variant):
+    """The pre-registered check of whether a model uses its memory."""
+    data = r.load("stage8", "memory-banking77.json") or {"runs": []}
+    runs = [x for x in data["runs"] if x["variant"] == variant]
+    if not runs:
+        return []
+    chance = 100 * runs[0]["per_class"] / runs[0]["retrieval"]["memory_size"]
+    hits = [100 * x["retrieval"]["top_label_is_true"] for x in runs]
+    changes = {k: 100 * float(np.mean([x["changes"][k] for x in runs]))
+               for k in ("unchanged", "zeroed", "shuffled")}
+    drop = changes["unchanged"] - min(changes["zeroed"], changes["shuffled"])
+    return [f"Exploratory, memory use in {registry.plain(variant)}: the top retrieved example has "
+            f"the true label {np.mean(hits):.2f}% of the time on average "
+            f"({' / '.join(f'{x:.2f}' for x in hits)}% by seed; chance is {chance:.2f}%). Above chance: "
+            f"{'yes' if np.mean(hits) > chance else 'no'}. Wiping or shuffling the memory costs up "
+            f"to {drop:.2f} points. At least {MEMORY_USE_DROP:g} point: "
+            f"{'yes' if drop >= MEMORY_USE_DROP else 'no'} (source: stage8/memory-banking77.json)."]
+
+
+def hybrid(r):
+    choice = r.load("stage8", "kwta-choice.json", test=False)
+    if choice is None:
+        return report()
+    sparse = choice["chosen"]
+    models = ("baseline", "hmem", sparse, f"{sparse}+hmem")
+    name = f"Exploratory, {setting_name('banking77', 10)}"
+    labels = (f"{name}: memory gain with the {registry.plain(sparse)} − memory gain with the transformer",
+              f"{name}: {registry.plain(models[3])} − {registry.plain(sparse)}")
+
+    def comparisons(tag):
+        dense, memory, thin, both = (r.classifier("banking77", v, 10, tag=tag) for v in models)
+        return zip(labels, ((both.minus(thin), memory.minus(dense)), (both, thin)))
+
+    cells = [cell(label, a, b, kind=kind)
+             for kind, (label, (a, b)) in zip(("primary", "secondary"), comparisons(TAG))]
+    for label, (a, b) in comparisons(LONG_TAGS[TAG]):
+        cells += _longer_cells(label, a, b, ">", None)
+    scores = [score_row(name, v, r.classifier("banking77", v, 10, metric), title) for v in models
+              for metric, title in (("acc", "accuracy (%)"), ("macro_f1", "macro-F1 (%)"))]
+    accuracy = [list(r.classifier("banking77", v, 10).values.values()) for v in models]
+    share = 100 * registry.get(sparse).flags["kwta_frac"]
+    chart = curve(f"{name}: with and without memory",
+                  "Feed-forward units kept per word (%, log scale)", "Test accuracy (%)",
+                  {"baseline": {100: accuracy[0], share: accuracy[2]},
+                   "hmem": {100: accuracy[1], share: accuracy[3]}}, log=True)
+    facts = ["Exploratory: the share of units was chosen on validation accuracy ("
+             + ", ".join(f"{registry.plain(v)} {acc:.2f}%" for v, acc in choice["mean_val_acc"].items())
+             + f"). Chosen: {registry.plain(sparse)} (source: stage8/kwta-choice.json)."]
+    for variant in (models[1], models[3]):
+        facts += _memory_use_fact(r, variant)
+        facts += _memory_facts(r, 8, "banking77", variant, f"Exploratory, {registry.plain(variant)}: ")
+    return report(cells, scores, [chart], facts + _instability_facts(r, "stage8/pivots.json"))
+
+
+EXPLORATORY_TASKS = {"KWTA": kwta, "HYBRID": hybrid}
+
+
 def analyse(P):
     results = Results(P)
     return {task: build(results) for task, build in TASKS.items()}
+
+
+def analyse_exploratory(P):
+    results = Results(P, stages="stage8")
+    return {task: build(results) for task, build in EXPLORATORY_TASKS.items()}

@@ -206,7 +206,7 @@ def test_micro_batches_give_the_full_batch_gradient(name):
 
 # ── memory diagnostics ───────────────────────────────────────────────────────
 
-@pytest.mark.parametrize("name", [n for n in R.names("cls") if R.get(n).needs_memory])
+@pytest.mark.parametrize("name", [n for n in R.names("cls", exploratory=True) if R.get(n).needs_memory])
 def test_classifying_saved_embeddings_matches_forward(name):
     torch.manual_seed(0)
     model = R.build(name, vocab_size=30, num_classes=3, **TINY).eval()

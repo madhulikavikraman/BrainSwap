@@ -142,4 +142,24 @@ explanations:
     text position we checked, so the gaps weren't limited to one part of the text. Between 26%
     and 36% of units fired per token and gradients stayed small, which rules out silent units
     and exploding gradients but doesn't explain the gap to the transformer.
+  KWTA: >-
+    Exploratory. We tested whether a transformer that keeps only each word's largest
+    feed-forward activations scores within 2 points of the full transformer on Banking77. Only
+    one of the four predicted ties was supported: keeping the top 25% of units with 25 examples
+    per class (+0.25 points, interval -0.69 to +1.18, and +0.12 with longer training). With 10
+    examples per class the same setting scored about the same (+0.06), but with 3 seeds the
+    interval (-2.07 to +2.20) was slightly too wide to show a tie. Keeping only 10% or 5% of
+    units cost about 1-2 points on average, so accuracy started to fall below about a quarter of
+    the units. The top 25% setting has an estimated 23% lower energy, but that comes from
+    operation counts; our code still does the full calculation, so nothing was measured or saved.
+  HYBRID: >-
+    Exploratory. We tested whether a sparse transformer helps the memory model use its stored
+    examples. It didn't: adding memory to the sparse transformer changed accuracy by +0.10
+    points, and the extra gain compared with adding memory to the full transformer was -0.14
+    (interval -2.62 to +2.34). The memory was still unused: the top retrieved example had the
+    right label 1.14% of the time (chance is 1.30%), and clearing the memory or shuffling its
+    labels cost at most 0.05 points. A likely reason, which we didn't test, is that sparsity
+    only applies inside each word's feed-forward layer, while the memory compares the averaged
+    text vector, which stays dense. It's like sorting each page's notes more neatly when the
+    library only reads the cover.
 dropped: {}

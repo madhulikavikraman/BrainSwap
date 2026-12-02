@@ -46,7 +46,7 @@ def _loss(name, device):
 
 
 @pytest.mark.skipif(not mps_available(), reason="no MPS on this machine")
-@pytest.mark.parametrize("name", R.names("cls") + R.names("gen") + R.names("rnn"))
+@pytest.mark.parametrize("name", R.names("cls", exploratory=True) + R.names("gen") + R.names("rnn"))
 def test_mps_matches_cpu(name):
     l_cpu, g_cpu = _loss(name, "cpu")
     l_mps, g_mps = _loss(name, "mps")

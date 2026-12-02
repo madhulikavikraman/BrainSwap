@@ -16,15 +16,36 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 
+def kwta_k(ffn_dim, kwta_frac):
+    """Feed-forward units kept per token: the given share, rounded up."""
+    if not 0 < kwta_frac <= 1:
+        raise ValueError(f"kwta_frac must be above 0 and at most 1, got {kwta_frac}")
+    return math.ceil(kwta_frac * ffn_dim)
+
+
+class TopKGELU(nn.Module):
+    """GELU that keeps each token's k largest outputs and sets the rest to 0."""
+
+    def __init__(self, k):
+        super().__init__()
+        self.k = k
+
+    def forward(self, x):
+        activations = F.gelu(x)
+        kept = activations.topk(self.k, dim=-1).indices
+        return activations * torch.zeros_like(activations).scatter_(-1, kept, 1.0)
+
+
 class PreNormTransformerBlock(nn.Module):
-    def __init__(self, embed_dim, num_heads, ffn_dim, dropout, attn_cls, attn_kwargs):
+    def __init__(self, embed_dim, num_heads, ffn_dim, dropout, attn_cls, attn_kwargs,
+                 kwta_frac=None):
         super().__init__()
         self.norm1 = nn.LayerNorm(embed_dim)
         self.attn = attn_cls(embed_dim, num_heads, dropout=dropout, **attn_kwargs)
         self.norm2 = nn.LayerNorm(embed_dim)
         self.ff = nn.Sequential(
             nn.Linear(embed_dim, ffn_dim),
-            nn.GELU(),
+            nn.GELU() if kwta_frac is None else TopKGELU(kwta_k(ffn_dim, kwta_frac)),
             nn.Dropout(dropout),
             nn.Linear(ffn_dim, embed_dim),
             nn.Dropout(dropout),
@@ -57,6 +78,7 @@ class TransformerEncoder(nn.Module):
         num_classes: int = 20,
         attn_cls=None,
         attn_kwargs=None,
+        kwta_frac=None,
     ):
         super().__init__()
         if attn_cls is None:
@@ -71,7 +93,7 @@ class TransformerEncoder(nn.Module):
         self.dropout = nn.Dropout(dropout)
         self.layers = nn.ModuleList([
             PreNormTransformerBlock(embed_dim, num_heads, ffn_dim, dropout,
-                                    attn_cls, attn_kwargs)
+                                    attn_cls, attn_kwargs, kwta_frac)
             for _ in range(num_layers)
         ])
         self.norm = nn.LayerNorm(embed_dim)
